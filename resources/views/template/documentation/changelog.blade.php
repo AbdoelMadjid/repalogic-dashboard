@@ -168,6 +168,31 @@
                 </div>
                 <div class="card-body p-4">
                     <div class="timeline timeline-icon-bordered">
+                        <!-- Version 3.6.2 -->
+                        <div class="timeline-item d-flex align-items-stretch">
+                            <div class="timeline-dot">
+                                <i class="ti ti-user-circle fs-xl text-primary"></i>
+                            </div>
+                            <div class="timeline-content ps-3 pb-4 w-100">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
+                                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                                        <h5 class="fw-bold mb-0">v3.6.2</h5>
+                                        <span class="badge bg-success-subtle text-success fw-semibold fs-xs">Latest Release</span>
+                                        <span class="badge bg-success-subtle text-success border border-success-subtle fw-semibold fs-xs"><i class="ti ti-bug me-1"></i>Patch Release (Perbaikan Bug &amp; Optimasi)</span>
+                                        <span class="badge bg-secondary-subtle text-dark font-monospace fs-xs">Build: v3.6.2</span>
+                                    </div>
+                                    <span class="text-muted fs-13"><i class="ti ti-clock me-1"></i> 2026-10-21 15:10 WIB</span>
+                                </div>
+                                <h6 class="fw-semibold text-dark mb-2">Restrukturisasi Tata Letak &amp; Desain Antarmuka Halaman Profil Pengguna (*User Profile Redesign*), Integrasi Card Info Akun Style Seller Details, Tab Mandiri Vertikal, &amp; Penyelarasan Baseline</h6>
+                                <ul class="text-muted fs-14 mb-3 ps-3">
+                                    <li><strong class="text-dark">Redesain Card Profil Utama (<code>card-informasi-akun.blade.php</code>):</strong> Mengadopsi struktur visual gaya template <em>sellers/details</em> dengan banner foto sampul pengguna (180px), floating card body berlatar putih (<code>z-index: 10</code>), avatar bulat dinamis (<code>92x92</code>), nama &amp; email pengguna, serta 3 statistik vertikal (jumlah teman, jumlah suka, dan poin login).</li>
+                                    <li><strong class="text-dark">Penyematan Motto Hidup Langsung pada Banner:</strong> Teks motto profil disematkan elegan di atas foto sampul dan layer gradien overlay dengan sinkronisasi langsung (*real-time live typing &amp; color picker*) via <code>profil-pengguna.js</code>.</li>
+                                    <li><strong class="text-dark">Navigasi Tab Vertikal Terpadu (<code>nav-tabs.blade.php</code>):</strong> Mentransformasikan tab pengaturan mandiri profil dari horizontal atas menjadi susunan vertikal (<em>vertical nav-pills</em>) di dalam kartu informasi akun, menjaga URL tetap bersih (Rule 17) serta mempertahankan status tab aktif.</li>
+                                    <li><strong class="text-dark">Reposisi Widget Kelengkapan Profil &amp; Eliminasi Hero Banner (<code>profil-pengguna.blade.php</code>):</strong> Memindahkan widget status kelengkapan profil ke kolom kiri di bawah kartu informasi akun, menghapus banner hero atas yang redundan, serta menyelaraskan batas atas (<em>top baseline alignment</em>) antara kartu informasi akun kiri dan kartu isi tab kanan.</li>
+                                </ul>
+                            </div>
+                        </div>
+
                         <!-- Version 3.6.1 -->
                         <div class="timeline-item d-flex align-items-stretch">
                             <div class="timeline-dot">
@@ -177,7 +202,6 @@
                                 <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
                                     <div class="d-flex align-items-center gap-2 flex-wrap">
                                         <h5 class="fw-bold mb-0">v3.6.1</h5>
-                                        <span class="badge bg-success-subtle text-success fw-semibold fs-xs">Latest Release</span>
                                         <span class="badge bg-success-subtle text-success border border-success-subtle fw-semibold fs-xs"><i class="ti ti-bug me-1"></i>Patch Release (Perbaikan Bug &amp; Optimasi)</span>
                                         <span class="badge bg-secondary-subtle text-dark font-monospace fs-xs">Build: v3.6.1</span>
                                     </div>

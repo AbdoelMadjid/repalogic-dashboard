@@ -458,6 +458,7 @@ function initProfilPengguna() {
     // =========================================================================
     const mottoInput = document.getElementById('motto_input');
     const mottoDisplay = document.getElementById('main-motto-display');
+    const cardMottoDisplay = document.getElementById('card-main-motto-display');
     const mottoMiniPreviewText = document.getElementById('motto-mini-preview-text');
     const mottoColorInput = document.getElementById('motto_color_input');
     const mottoColorVal = document.getElementById('motto-color-val');
@@ -470,6 +471,10 @@ function initProfilPengguna() {
         if (mottoDisplay) {
             mottoDisplay.style.color = color;
             mottoDisplay.style.textShadow = isDark ? '0 2px 8px rgba(255, 255, 255, 0.7)' : '0 2px 8px rgba(0, 0, 0, 0.75)';
+        }
+        if (cardMottoDisplay) {
+            cardMottoDisplay.style.color = color;
+            cardMottoDisplay.style.textShadow = isDark ? '0 1px 4px rgba(255, 255, 255, 0.8)' : '0 1px 4px rgba(0, 0, 0, 0.8)';
         }
         if (mottoMiniPreviewText) {
             mottoMiniPreviewText.style.color = color;
@@ -516,6 +521,7 @@ function initProfilPengguna() {
         mottoInput.addEventListener('input', function() {
             const text = '"' + (this.value || 'Setiap hari adalah kesempatan baru untuk belajar dan berkarya.') + '"';
             if (mottoDisplay) mottoDisplay.textContent = text;
+            if (cardMottoDisplay) cardMottoDisplay.textContent = text;
             if (mottoMiniPreviewText) mottoMiniPreviewText.textContent = text;
         });
     }

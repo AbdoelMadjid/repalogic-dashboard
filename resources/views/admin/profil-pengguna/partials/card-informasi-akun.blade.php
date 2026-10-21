@@ -1,68 +1,68 @@
-<!-- Card Informasi Akun -->
-<div class="card shadow-sm border-0 mb-4">
-    <div class="card-header bg-primary text-white py-3">
-        <h5 class="card-title text-white mb-0 fw-bold"><i class="ti ti-user-circle me-1"></i> Informasi Akun</h5>
-    </div>
-    <div class="card-body">
-        <div class="d-flex align-items-center gap-2 mb-3">
-            <div class="avatar-sm bg-primary-subtle text-primary d-flex align-items-center justify-content-center rounded">
-                <i class="ti ti-user fs-18"></i>
-            </div>
-            <div>
-                <span class="fs-12 text-muted d-block">Nama Lengkap</span>
-                <span class="text-dark fw-semibold fs-14">{{ $user->name }}</span>
-            </div>
-        </div>
+@php
+    $hex = ltrim($user->cover_color ?: '#313a46', '#');
+    if (strlen($hex) == 3) {
+        $hex = $hex[0].$hex[0].$hex[1].$hex[1].$hex[2].$hex[2];
+    }
+    $r = hexdec(substr($hex, 0, 2));
+    $g = hexdec(substr($hex, 2, 2));
+    $b = hexdec(substr($hex, 4, 2));
+    $alpha = ($user->cover_opacity ?? 60) / 100;
+    $rgbaCover = "rgba({$r}, {$g}, {$b}, {$alpha})";
+    $rgbaTop = "rgba({$r}, {$g}, {$b}, " . max(0, $alpha - 0.25) . ")";
+    $blurPx = (int) ($user->cover_blur ?? 0);
+@endphp
 
-        <div class="d-flex align-items-center gap-2 mb-3">
-            <div class="avatar-sm bg-info-subtle text-info d-flex align-items-center justify-content-center rounded">
-                <i class="ti ti-mail fs-18"></i>
-            </div>
-            <div>
-                <span class="fs-12 text-muted d-block">Alamat Email</span>
-                <a href="mailto:{{ $user->email }}" class="text-primary fw-semibold fs-14">{{ $user->email }}</a>
-            </div>
-        </div>
-
-        <div class="d-flex align-items-center gap-2 mb-3">
-            <div class="avatar-sm bg-success-subtle text-success d-flex align-items-center justify-content-center rounded">
-                <i class="ti ti-brand-whatsapp fs-18"></i>
-            </div>
-            <div>
-                <span class="fs-12 text-muted d-block">Nomor Telepon / WhatsApp</span>
-                @if (!empty($user->detail?->telepon))
-                    <a href="{{ $user->detail->telepon_wa_url }}" target="_blank" class="text-success fw-semibold fs-14 text-decoration-none d-inline-flex align-items-center">
-                        {{ $user->detail->telepon }} <i class="ti ti-external-link fs-12 ms-1"></i>
-                    </a>
-                @else
-                    <span class="text-muted fst-italic fs-13">Belum diisi</span>
-                @endif
-            </div>
-        </div>
-
-        <div class="d-flex align-items-center gap-2 mb-3">
-            <div class="avatar-sm bg-warning-subtle text-warning d-flex align-items-center justify-content-center rounded">
-                <i class="ti ti-shield-lock fs-18"></i>
-            </div>
-            <div>
-                <span class="fs-12 text-muted d-block">Peran & Akumulasi Poin</span>
-                <div class="d-flex align-items-center gap-2 mt-1 flex-wrap">
-                    <span class="badge bg-primary-subtle text-primary fs-12 fw-semibold px-2 py-1">{{ $user->role_name }}</span>
-                    <span class="badge bg-warning-subtle text-warning fs-12 fw-semibold px-2 py-1" title="Total Poin Login (Maks 1 Poin per 24 Jam)">
-                        <i class="ti ti-award me-1"></i> {{ number_format($user->login_count ?? 0) }} Poin
-                    </span>
+<!-- Card Informasi Akun (Hardcode Style Template Seller Details) -->
+<div class="card shadow-sm mb-4 overflow-hidden">
+    <div class="card-body pt-0">
+        <article class="card card-out-of-container border-top-0" style="margin-top: 0 !important;">
+            <div class="position-relative card-side-img overflow-hidden rounded-top d-flex align-items-center justify-content-center text-center p-3" id="main-header-banner"
+                style="height: 180px; background-image: url('{{ $user->cover_bg_url }}'); background-position: center {{ $user->cover_position_y }}%; background-size: cover;">
+                <div class="position-absolute top-0 start-0 end-0 bottom-0 rounded-top hero-overlay-layer" id="main-header-overlay"
+                    style="background: linear-gradient(135deg, {{ $rgbaCover }}, {{ $rgbaTop }}); backdrop-filter: {{ $blurPx > 0 ? 'blur('.$blurPx.'px)' : 'none' }}; -webkit-backdrop-filter: {{ $blurPx > 0 ? 'blur('.$blurPx.'px)' : 'none' }}; pointer-events: none;">
+                </div>
+                <div class="position-relative fst-italic fw-medium px-2 main-motto-display-text" id="main-motto-display"
+                    style="z-index: 2; color: {{ $user->motto_color ?? '#ffffff' }}; font-size: 0.95rem; text-shadow: {{ in_array(strtolower($user->motto_color ?? '#ffffff'), ['#000000', '#111827', '#1f2937', '#0f172a']) ? '0 1px 4px rgba(255, 255, 255, 0.8)' : '0 1px 4px rgba(0, 0, 0, 0.8)' }}; margin-bottom: 35px;">
+                    "{{ $user->motto }}"
                 </div>
             </div>
-        </div>
 
-        <div class="d-flex align-items-center gap-2 mb-3">
-            <div class="avatar-sm bg-success-subtle text-success d-flex align-items-center justify-content-center rounded">
-                <i class="ti ti-calendar fs-18"></i>
+            <!-- Card Body -->
+            <div class="card-body pt-0 position-relative" style="margin-top: -40px; z-index: 10;">
+                <div
+                    class="d-flex justify-content-between align-items-center rounded border-light p-3 bg-white border shadow-sm position-relative" style="z-index: 10;">
+                    <div class="d-flex justify-content-start align-items-center gap-3">
+                        <div class="avatar avatar-xxl">
+                            <img src="{{ $user->avatar_url }}" alt="{{ $user->name }}"
+                                class="img-fluid img-thumbnail rounded-circle" style="object-fit: cover;" />
+                        </div>
+                        <div>
+                            <h4 class="text-nowrap fw-bold mb-1">{{ $user->name }}</h4>
+                            <p class="text-muted mb-0">{{ $user->email }}</p>
+                        </div>
+                    </div>
+                    <div class="d-flex flex-column gap-1 text-end text-nowrap fs-13">
+                        <div class="d-flex align-items-center justify-content-end gap-1 text-muted" title="Total Teman Terhubung">
+                            <i class="ti ti-friends text-info fs-15"></i>
+                            <span class="fw-semibold text-dark" id="header-profile-friends-count">{{ number_format($user->friends_count ?? 0) }}</span>
+                            <span class="fs-12">Teman</span>
+                        </div>
+                        <div class="d-flex align-items-center justify-content-end gap-1 text-muted" id="header-profile-likes-wrapper" title="Total Suka Profil yang Diterima">
+                            <i class="ti ti-heart-filled text-danger fs-15" id="header-profile-likes-icon"></i>
+                            <span class="fw-semibold text-dark" id="header-profile-likes-count">{{ number_format($user->profile_likes_count ?? 0) }}</span>
+                            <span class="fs-12">Suka</span>
+                        </div>
+                        <div class="d-flex align-items-center justify-content-end gap-1 text-muted" id="header-profile-login-points-wrapper" title="Total Poin Login">
+                            <i class="ti ti-award text-warning fs-15"></i>
+                            <span class="fw-semibold text-dark" id="header-profile-login-points">{{ number_format($user->login_count ?? 0) }}</span>
+                            <span class="fs-12">Poin Login</span>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div>
-                <span class="fs-12 text-muted d-block">Tanggal Terdaftar</span>
-                <span class="text-dark fw-semibold fs-14">{{ $user->created_at ? $user->created_at->format('d F Y (H:i)') : '-' }}</span>
-            </div>
-        </div>
+        </article>
+
+        <!-- Nav Tabs Vertikal Pengaturan Mandiri Profil -->
+        @include('admin.profil-pengguna.partials.nav-tabs')
     </div>
 </div>

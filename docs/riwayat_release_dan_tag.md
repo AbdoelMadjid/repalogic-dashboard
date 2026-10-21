@@ -2,8 +2,8 @@
 
 > **Lokasi File:** `docs/riwayat_release_dan_tag.md`  
 > **Aplikasi:** REPALOGIC Dashboard  
-> **Versi Terbaru:** `v3.6.1`  
-> **Terakhir Diperbarui:** 08 Oktober 2026 23:15 WIB
+> **Versi Terbaru:** `v3.6.2`  
+> **Terakhir Diperbarui:** 21 Oktober 2026 15:10 WIB
 
 ---
 
@@ -31,6 +31,13 @@ Setiap tag rilis pada **REPALOGIC Dashboard** mengikuti format penomoran baku **
   <tbody>
     <tr>
       <td align="center">1</td>
+      <td align="center"><strong><code>v3.6.2</code></strong></td>
+      <td align="center"><span style="color:#16a34a;font-weight:600;">🟢 Patch (Perbaikan)</span></td>
+      <td align="center"><code>2026-10-21 15:10 WIB</code></td>
+      <td>Restrukturisasi Tata Letak &amp; Desain Antarmuka Halaman Profil Pengguna (<code>admin/profil-pengguna</code>), Integrasi Card Info Akun Gaya Seller Details dengan Banner Cover 180px, Floating Card Body Berlatar Putih (<code>z-index: 10</code>), Avatar Bulat Presisi, 3 Statistik Vertikal (Teman, Suka, Poin Login), Penyematan Motto Hidup Langsung pada Banner dengan Sinkronisasi Real-Time (<code>profil-pengguna.js</code>), Navigasi Tab Vertikal Terpadu (<code>nav-tabs.blade.php</code>), Reposisi Widget Status Kelengkapan Profil, Eliminasi Banner Hero Redundan, Serta Penyelarasan Baseline Atas (<em>Top Edge Alignment</em>)</td>
+    </tr>
+    <tr>
+      <td align="center">2</td>
       <td align="center"><strong><code>v3.6.1</code></strong></td>
       <td align="center"><span style="color:#16a34a;font-weight:600;">🟢 Patch (Perbaikan)</span></td>
       <td align="center"><code>2026-10-08 23:15 WIB</code></td>

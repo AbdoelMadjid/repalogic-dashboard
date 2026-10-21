@@ -7,13 +7,11 @@
     <!-- Header Page Title -->
     @include('layouts.partials.page-title', ['title' => 'Profil Pengguna', 'subtitle' => 'Master Data'])
 
-    <!-- Hero Profile Overview Banner -->
-    @include('admin.profil-pengguna.partials.hero-overview')
-
     <div class="row">
         <!-- Sidebar Personal Info & Security Widgets -->
         <div class="col-xl-4 col-lg-5">
             @include('admin.profil-pengguna.partials.card-informasi-akun')
+            @include('admin.profil-pengguna.partials.widget-kelengkapan-profil')
             @include('admin.profil-pengguna.partials.card-edit-profil-singkat')
             @include('admin.profil-pengguna.partials.card-motto-hidup')
             @include('admin.profil-pengguna.partials.card-keamanan-2fa')
@@ -22,9 +20,6 @@
 
         <!-- Detail Profil & Self-Service Settings Tabs -->
         <div class="col-xl-8 col-lg-7">
-            @include('admin.profil-pengguna.partials.widget-kelengkapan-profil')
-            @include('admin.profil-pengguna.partials.nav-tabs')
-
             <!-- Tab Content Panels -->
             <div class="tab-content" id="profileTabsContent">
                 @include('admin.profil-pengguna.partials.tab-identitas-dan-ktp')
