@@ -2,7 +2,7 @@
 <div class="card shadow-sm border-0 mb-4">
     <div class="card-header bg-primary text-white py-3 d-flex align-items-center justify-content-between">
         <h5 class="card-title text-white mb-0 fw-bold fs-13 d-flex align-items-center gap-1.5">
-            <i class="ti ti-shield-lock me-1"></i> Keamanan Akun (2FA TOTP)
+            <i class="ti ti-shield-lock me-1"></i> <span class="card-title-text">Keamanan Akun (2FA TOTP)</span>
         </h5>
         @if ($user->hasEnabledTwoFactor())
             <span class="badge bg-success text-white font-monospace fs-11 px-2 py-1"><i class="ti ti-check me-1"></i>Aktif</span>

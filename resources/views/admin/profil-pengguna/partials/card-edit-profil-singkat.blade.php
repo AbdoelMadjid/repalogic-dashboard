@@ -1,7 +1,9 @@
 <!-- Card Edit Profil Singkat -->
 <div class="card shadow-sm border-0 mb-4">
     <div class="card-header bg-primary text-white py-3">
-        <h5 class="card-title text-white mb-0 fw-bold"><i class="ti ti-user-edit me-1"></i> Edit Profil Singkat</h5>
+        <h5 class="card-title text-white mb-0 fw-bold d-flex align-items-center gap-1.5">
+            <i class="ti ti-user-edit me-1"></i> <span class="card-title-text">Edit Profil Singkat</span>
+        </h5>
     </div>
     <div class="card-body">
         <form action="{{ route('admin.profil-pengguna.update-quick') }}" method="POST" enctype="multipart/form-data" id="form-quick-edit-profil">

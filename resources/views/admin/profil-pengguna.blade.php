@@ -2,7 +2,14 @@
 
 @section('content')
     <link href="{{ asset('assets/plugins/cropperjs/cropper.min.css') }}" rel="stylesheet" type="text/css" />
-    <link href="{{ asset('assets/css/admin/profil-pengguna.css') }}" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('assets/css/admin/profil-pengguna.css') }}?v={{ filemtime(public_path('assets/css/admin/profil-pengguna.css')) }}" rel="stylesheet" type="text/css" />
+    <script>
+        try {
+            if (['#tab-ktp', '#tab-quick-edit', '#tab-cover-theme', '#tab-motto', '#tab-konfigurasi', '#tab-chat-settings', '#tab-notifications', '#tab-privacy-security', '#tab-activity-logs'].includes(localStorage.getItem('repalogic_active_profile_tab'))) {
+                document.documentElement.classList.add('profile-tab-restore-pending');
+            }
+        } catch (error) {}
+    </script>
 
     <!-- Header Page Title -->
     @include('layouts.partials.page-title', ['title' => 'Profil Pengguna', 'subtitle' => 'Master Data'])
@@ -12,23 +19,65 @@
         <div class="col-xl-4 col-lg-5">
             @include('admin.profil-pengguna.partials.card-informasi-akun')
             @include('admin.profil-pengguna.partials.widget-kelengkapan-profil')
-            @include('admin.profil-pengguna.partials.card-edit-profil-singkat')
-            @include('admin.profil-pengguna.partials.card-motto-hidup')
-            @include('admin.profil-pengguna.partials.card-keamanan-2fa')
             @include('admin.profil-pengguna.partials.card-penonaktifan-akun')
         </div>
 
         <!-- Detail Profil & Self-Service Settings Tabs -->
         <div class="col-xl-8 col-lg-7">
+            <!-- Anchor Bagian Atas Content Tabs (Khusus Mode Mobile/HP) -->
+            <div id="profileTabsContentAnchor" class="profile-tabs-content-anchor" tabindex="-1" aria-hidden="true"></div>
+
             <!-- Tab Content Panels -->
             <div class="tab-content" id="profileTabsContent">
                 @include('admin.profil-pengguna.partials.tab-identitas-dan-ktp')
+                <div class="tab-pane fade" id="tab-quick-edit" role="tabpanel" aria-labelledby="tab-quick-edit-btn">
+                    @include('admin.profil-pengguna.partials.card-edit-profil-singkat')
+                </div>
                 @include('admin.profil-pengguna.partials.tab-sampul-dan-tema')
-                @include('admin.profil-pengguna.partials.tab-pesan-dan-chat')
-                @include('admin.profil-pengguna.partials.tab-notifikasi')
-                @include('admin.profil-pengguna.partials.tab-privasi-dan-sesi')
+                <div class="tab-pane fade" id="tab-motto" role="tabpanel" aria-labelledby="tab-motto-btn">
+                    @include('admin.profil-pengguna.partials.card-motto-hidup')
+                </div>
+                <div class="tab-pane fade" id="tab-konfigurasi" role="tabpanel" aria-labelledby="tab-konfigurasi-btn">
+                    @include('admin.profil-pengguna.partials.tab-pesan-dan-chat')
+                    @include('admin.profil-pengguna.partials.tab-notifikasi')
+                    @include('admin.profil-pengguna.partials.tab-privasi-dan-sesi')
+                    @include('admin.profil-pengguna.partials.card-keamanan-2fa')
+                </div>
                 @include('admin.profil-pengguna.partials.tab-aktivitas-saya')
             </div>
+            <script>
+                try {
+                    const savedTarget = localStorage.getItem('repalogic_active_profile_tab');
+                    const targetAliases = {
+                        '#tab-chat-settings': '#tab-konfigurasi',
+                        '#tab-notifications': '#tab-konfigurasi',
+                        '#tab-privacy-security': '#tab-konfigurasi'
+                    };
+                    const activeTarget = targetAliases[savedTarget] || savedTarget;
+                    const allowedTargets = ['#tab-ktp', '#tab-quick-edit', '#tab-cover-theme', '#tab-motto', '#tab-konfigurasi', '#tab-activity-logs'];
+                    if (allowedTargets.includes(activeTarget)) {
+                        const buttons = document.querySelectorAll('#profileTabs button[data-bs-toggle="tab"]');
+                        const panes = document.querySelectorAll('#profileTabsContent .tab-pane');
+                        const activeButton = Array.from(buttons).find(button => button.getAttribute('data-bs-target') === activeTarget);
+                        const activePane = document.querySelector(activeTarget);
+
+                        if (activeButton && activePane) {
+                            buttons.forEach(button => {
+                                const active = button === activeButton;
+                                button.classList.toggle('active', active);
+                                button.setAttribute('aria-selected', String(active));
+                            });
+                            panes.forEach(pane => {
+                                const active = pane === activePane;
+                                pane.classList.toggle('active', active);
+                                pane.classList.toggle('show', active);
+                            });
+                            localStorage.setItem('repalogic_active_profile_tab', activeTarget);
+                        }
+                    }
+                } catch (error) {}
+                document.documentElement.classList.remove('profile-tab-restore-pending');
+            </script>
         </div>
     </div>
 
@@ -61,5 +110,5 @@
         };
     </script>
     <script src="{{ asset('assets/plugins/cropperjs/cropper.min.js') }}"></script>
-    <script src="{{ asset('assets/js/admin/profil-pengguna.js') }}"></script>
+    <script src="{{ asset('assets/js/admin/profil-pengguna.js') }}?v={{ filemtime(public_path('assets/js/admin/profil-pengguna.js')) }}"></script>
 @endsection

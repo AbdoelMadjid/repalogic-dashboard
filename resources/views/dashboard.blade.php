@@ -21,7 +21,7 @@
     <div class="row mt-3 mb-4">
         <div class="col-12">
             <div class="card dashboard-hero-card border-0 shadow-sm position-relative overflow-hidden" id="dashboard-hero-banner"
-                style="min-height: {{ $user->cover_height }}px; background-image: url('{{ $user->cover_bg_url }}'); background-position: center {{ $user->cover_position_y }}%;">
+                style="min-height: {{ $user->cover_height }}px; background-image: url('{{ $user->cover_bg_url }}'); background-position: {{ $user->cover_position_x }}% {{ $user->cover_position_y }}%;">
                 <!-- Dynamic Overlay Layer (Color, Opacity & Blur Synchronization) -->
                 <div class="position-absolute top-0 start-0 end-0 bottom-0 hero-overlay-layer" id="dashboard-hero-overlay"
                     style="background: linear-gradient(135deg, {{ $rgbaCover }}, {{ $rgbaTop }}); backdrop-filter: {{ $blurPx > 0 ? 'blur('.$blurPx.'px)' : 'none' }}; -webkit-backdrop-filter: {{ $blurPx > 0 ? 'blur('.$blurPx.'px)' : 'none' }}; pointer-events: none; z-index: 1;"></div>
@@ -410,7 +410,7 @@
                                 <div class="card card-h-100 border shadow-sm rounded-3 overflow-hidden mb-0 contact-grid-card">
                                     <!-- Cover Banner Background -->
                                     <div class="position-relative contact-grid-cover overflow-hidden"
-                                        style="height: 115px; background-image: url('{{ $cUser->cover_bg_url }}'); background-position: center {{ $cUser->cover_position_y }}%;">
+                                        style="height: 115px; background-image: url('{{ $cUser->cover_bg_url }}'); background-position: {{ $cUser->cover_position_x }}% {{ $cUser->cover_position_y }}%;">
                                         <!-- Dynamic User-Configured Overlay Layer (Color, Opacity & Blur) -->
                                         <div class="position-absolute top-0 start-0 end-0 bottom-0 contact-grid-overlay-layer"
                                             style="background: linear-gradient(180deg, {{ $cRgbaCover }} 0%, {{ $cRgbaTop }} 100%); backdrop-filter: {{ $cBlurPx > 0 ? 'blur('.$cBlurPx.'px)' : 'none' }}; -webkit-backdrop-filter: {{ $cBlurPx > 0 ? 'blur('.$cBlurPx.'px)' : 'none' }}; pointer-events: none; z-index: 1;"></div>

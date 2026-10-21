@@ -234,7 +234,7 @@ function initProfilPengguna() {
     }
 
     // =========================================================================
-    // 2. Live Image Preview, Color, Opacity, Blur, Vertical Position & Height for Cover Header
+    // 2. Live Image Preview, Color, Opacity, Blur & Cover Image Position
     // =========================================================================
     const coverInput = document.getElementById('cover_bg_input');
     const coverPreview = document.getElementById('cover-preview-img');
@@ -253,9 +253,9 @@ function initProfilPengguna() {
     const coverBlurVal = document.getElementById('cover-blur-val');
 
     const coverPosRange = document.getElementById('cover-position-range');
-    const coverPosVal = document.getElementById('cover-pos-val');
-    const coverHeightRange = document.getElementById('cover-height-range');
-    const coverHeightVal = document.getElementById('cover-height-val');
+    const coverPosVal = document.getElementById('cover-position-val');
+    const coverPosXRange = document.getElementById('cover-position-x-range');
+    const coverPosXVal = document.getElementById('cover-position-x-val');
 
     let currentCoverColor = coverColorInput ? coverColorInput.value : '#313a46';
     let currentCoverOpacity = coverOpacityRange ? parseInt(coverOpacityRange.value, 10) : 60;
@@ -321,31 +321,52 @@ function initProfilPengguna() {
         });
     }
 
-    function syncCoverPreviewRatio() {
-        if (mainHeaderBanner && coverPreviewContainer && coverHeightRange) {
-            const bannerWidth = mainHeaderBanner.offsetWidth || 1140;
-            const currentHeight = parseInt(coverHeightRange.value, 10) || 320;
-            coverPreviewContainer.style.aspectRatio = `${bannerWidth} / ${currentHeight}`;
-        }
-    }
-
     function updateCoverPosition(pos) {
         const posPercent = pos + '%';
         if (coverPosVal) coverPosVal.textContent = posPercent;
         if (coverPosRange) coverPosRange.value = pos;
-        if (coverPreview) coverPreview.style.objectPosition = 'center ' + posPercent;
-        if (mainHeaderBanner) mainHeaderBanner.style.backgroundPosition = 'center ' + posPercent;
-        if (mottoPreviewContainer) mottoPreviewContainer.style.backgroundPosition = 'center ' + posPercent;
+        if (coverPreview) coverPreview.style.objectPosition = (coverPosXRange?.value ?? 50) + '% ' + posPercent;
+        if (mottoPreviewContainer) mottoPreviewContainer.style.backgroundPosition = (coverPosXRange?.value ?? 50) + '% ' + posPercent;
+        syncProfileCoverCrop();
     }
 
-    function updateCoverHeight(height) {
-        const heightPx = height + 'px';
-        if (coverHeightVal) coverHeightVal.textContent = heightPx;
-        if (coverHeightRange) coverHeightRange.value = height;
-        if (mainHeaderBanner) {
-            mainHeaderBanner.style.minHeight = heightPx;
-        }
-        syncCoverPreviewRatio();
+    function updateCoverPositionX(pos) {
+        const posPercent = pos + '%';
+        if (coverPosXVal) coverPosXVal.textContent = posPercent;
+        if (coverPosXRange) coverPosXRange.value = pos;
+        if (coverPreview) coverPreview.style.objectPosition = posPercent + ' ' + (coverPosRange?.value ?? 50) + '%';
+        if (mottoPreviewContainer) mottoPreviewContainer.style.backgroundPosition = posPercent + ' ' + (coverPosRange?.value ?? 50) + '%';
+        syncProfileCoverCrop();
+    }
+
+    function syncProfileCoverCrop() {
+        if (!coverPreview || !coverPreviewContainer || !mainHeaderBanner || !coverPreview.naturalWidth || !coverPreview.naturalHeight) return;
+
+        const imageWidth = coverPreview.naturalWidth;
+        const imageHeight = coverPreview.naturalHeight;
+        const previewWidth = coverPreview.clientWidth;
+        const previewHeight = coverPreview.clientHeight;
+        const bannerWidth = mainHeaderBanner.clientWidth;
+        const bannerHeight = mainHeaderBanner.clientHeight;
+        if (!previewWidth || !previewHeight || !bannerWidth || !bannerHeight) return;
+
+        const positionX = (parseInt(coverPosXRange?.value ?? '50', 10) || 0) / 100;
+        const positionY = (parseInt(coverPosRange?.value ?? '50', 10) || 0) / 100;
+        const previewScale = Math.max(previewWidth / imageWidth, previewHeight / imageHeight);
+        const previewCropX = Math.max(0, imageWidth - previewWidth / previewScale) * positionX;
+        const previewCropY = Math.max(0, imageHeight - previewHeight / previewScale) * positionY;
+        const minBannerScale = Math.max(bannerWidth / imageWidth, bannerHeight / imageHeight);
+        const scaleForMatchingCrop = Math.max(
+            bannerWidth / Math.max(1, imageWidth - previewCropX),
+            bannerHeight / Math.max(1, imageHeight - previewCropY)
+        );
+        const bannerScale = Math.max(minBannerScale, scaleForMatchingCrop);
+        const backgroundHeight = imageHeight * bannerScale;
+        const backgroundOffsetX = previewCropX * bannerScale;
+        const backgroundOffsetY = previewCropY * bannerScale;
+
+        mainHeaderBanner.style.backgroundSize = `auto ${backgroundHeight}px`;
+        mainHeaderBanner.style.backgroundPosition = `-${backgroundOffsetX}px -${backgroundOffsetY}px`;
     }
 
     // Color Input
@@ -379,10 +400,10 @@ function initProfilPengguna() {
         });
     }
 
-    // Height Range
-    if (coverHeightRange) {
-        coverHeightRange.addEventListener('input', function(e) {
-            updateCoverHeight(e.target.value);
+    // Horizontal Position Range
+    if (coverPosXRange) {
+        coverPosXRange.addEventListener('input', function(e) {
+            updateCoverPositionX(e.target.value);
         });
     }
 
@@ -418,10 +439,10 @@ function initProfilPengguna() {
             return;
         }
 
-        const heightBtn = e.target.closest('.btn-preset-height');
-        if (heightBtn) {
-            const h = heightBtn.getAttribute('data-height');
-            if (h !== null) updateCoverHeight(h);
+        const posXBtn = e.target.closest('.btn-preset-pos-x');
+        if (posXBtn) {
+            const p = posXBtn.getAttribute('data-pos-x');
+            if (p !== null) updateCoverPositionX(p);
             return;
         }
 
@@ -443,16 +464,19 @@ function initProfilPengguna() {
                     if (coverPreview) coverPreview.src = evt.target.result;
                     if (mainHeaderBanner) mainHeaderBanner.style.backgroundImage = 'url("' + evt.target.result + '")';
                     if (mottoPreviewContainer) mottoPreviewContainer.style.backgroundImage = 'url("' + evt.target.result + '")';
+                    if (coverPreview) coverPreview.onload = syncProfileCoverCrop;
+                    syncProfileCoverCrop();
                 };
                 reader.readAsDataURL(file);
             }
         });
     }
 
-    // Initial sync
-    syncCoverPreviewRatio();
-    window.addEventListener('resize', syncCoverPreviewRatio);
+    if (coverPreview) coverPreview.addEventListener('load', syncProfileCoverCrop);
+    window.addEventListener('resize', syncProfileCoverCrop);
+    syncProfileCoverCrop();
 
+    // Initial sync
     // =========================================================================
     // 3. Real-time Motto Typing & Text Color Preview
     // =========================================================================
@@ -462,6 +486,51 @@ function initProfilPengguna() {
     const mottoMiniPreviewText = document.getElementById('motto-mini-preview-text');
     const mottoColorInput = document.getElementById('motto_color_input');
     const mottoColorVal = document.getElementById('motto-color-val');
+    const mottoPositionInput = document.getElementById('motto-position-input');
+    const mottoPositionLabel = document.getElementById('motto-position-label');
+    const mottoFontSizeRange = document.getElementById('motto-font-size-range');
+    const mottoFontSizeVal = document.getElementById('motto-font-size-val');
+
+    function updateMottoFontSize(size) {
+        const fontSize = `${size}px`;
+        [mottoDisplay, mottoMiniPreviewText].forEach(function(element) {
+            if (element) element.style.fontSize = fontSize;
+        });
+        if (mottoFontSizeRange) mottoFontSizeRange.value = size;
+        if (mottoFontSizeVal) mottoFontSizeVal.textContent = fontSize;
+    }
+
+    if (mottoFontSizeRange) {
+        mottoFontSizeRange.addEventListener('input', function(e) {
+            updateMottoFontSize(e.target.value);
+        });
+    }
+
+    function updateMottoPosition(position, label, button) {
+        const positionClass = 'motto-position-' + position.replace(/_/g, '-');
+        [mottoDisplay, mottoMiniPreviewText].forEach(function(element) {
+            if (!element) return;
+            element.className = element.className
+                .split(/\s+/)
+                .filter(className => !className.startsWith('motto-position-'))
+                .join(' ');
+            element.classList.add('motto-placement', positionClass);
+        });
+        if (mottoPositionInput) mottoPositionInput.value = position;
+        if (mottoPositionLabel) mottoPositionLabel.textContent = label;
+        document.querySelectorAll('.btn-motto-position').forEach(function(positionButton) {
+            const isActive = positionButton === button;
+            positionButton.classList.toggle('active', isActive);
+            positionButton.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        });
+    }
+
+    document.addEventListener('click', function(e) {
+        const positionButton = e.target.closest('.btn-motto-position');
+        if (!positionButton) return;
+        const position = positionButton.getAttribute('data-motto-position');
+        if (position) updateMottoPosition(position, positionButton.textContent.trim(), positionButton);
+    });
 
     function applyMottoColor(color) {
         if (!color) return;
@@ -633,7 +702,7 @@ function initProfilPengguna() {
                 // 1. Update Friends Count
                 const friendsCountEl = document.getElementById('header-profile-friends-count');
                 if (friendsCountEl && data.friendsCount !== undefined) {
-                    friendsCountEl.textContent = `${Number(data.friendsCount).toLocaleString('id-ID')} Teman`;
+                    friendsCountEl.textContent = Number(data.friendsCount).toLocaleString('id-ID');
                 }
 
                 // 2. Update Likes Count & Heart Animation
@@ -641,7 +710,7 @@ function initProfilPengguna() {
                 const likesIconEl = document.getElementById('header-profile-likes-icon');
                 if (likesCountEl && data.profileLikesCount !== undefined) {
                     const currentLikes = Number(data.profileLikesCount);
-                    likesCountEl.textContent = `${currentLikes.toLocaleString('id-ID')} Suka`;
+                    likesCountEl.textContent = currentLikes.toLocaleString('id-ID');
 
                     if (previousLikes !== null && currentLikes > previousLikes) {
                         if (likesIconEl) {
@@ -1056,21 +1125,53 @@ function initProfilPengguna() {
         const profileTabButtons = document.querySelectorAll('#profileTabs button[data-bs-toggle="tab"]');
         const activeTabKey = 'repalogic_active_profile_tab';
 
-        if (profileTabButtons.length > 0) {
-            const savedTab = localStorage.getItem(activeTabKey);
-            if (savedTab) {
-                const targetBtn = document.querySelector(`#profileTabs button[data-bs-target="${savedTab}"]`);
-                if (targetBtn) {
-                    const tabInstance = bootstrap.Tab.getOrCreateInstance(targetBtn);
-                    tabInstance.show();
-                }
-            }
+        // Navigasi Responsif Tab: Desktop -> Scroll ke atas halaman, Mobile/HP -> Scroll ke anchor atas content tabs
+        let isTabClickScrolling = false;
 
+        function scrollToTabContentAnchor() {
+            // Mode mobile/hp atau layout tersusun bertingkat (< 992px)
+            const isMobileOrStacked = window.matchMedia('(max-width: 991.98px)').matches;
+            if (isMobileOrStacked) {
+                const anchor = document.getElementById('profileTabsContentAnchor') || document.getElementById('profileTabsContent');
+                if (anchor) {
+                    const topbar = document.querySelector('.app-topbar');
+                    const topbarHeight = topbar ? Math.ceil(topbar.getBoundingClientRect().height) : 70;
+                    const anchorTop = anchor.getBoundingClientRect().top + window.scrollY;
+                    const targetTop = Math.max(0, anchorTop - topbarHeight - 16);
+                    window.scrollTo({
+                        top: targetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            } else {
+                // Mode Desktop: Scroll otomatis ke bagian paling atas halaman
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            }
+        }
+
+        if (profileTabButtons.length > 0) {
             profileTabButtons.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    isTabClickScrolling = true;
+                    scrollToTabContentAnchor();
+                    setTimeout(() => {
+                        isTabClickScrolling = false;
+                    }, 600);
+                });
+
                 btn.addEventListener('shown.bs.tab', function(e) {
                     const target = e.target.getAttribute('data-bs-target');
                     if (target) {
                         localStorage.setItem(activeTabKey, target);
+                    }
+                    if (target === '#tab-cover-theme') {
+                        requestAnimationFrame(syncProfileCoverCrop);
+                    }
+                    if (!isTabClickScrolling) {
+                        scrollToTabContentAnchor();
                     }
                 });
             });

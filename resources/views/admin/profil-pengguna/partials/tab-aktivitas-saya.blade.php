@@ -2,8 +2,10 @@
 <div class="tab-pane fade" id="tab-activity-logs" role="tabpanel" aria-labelledby="tab-activity-logs-btn">
     <div class="card shadow-sm border-0 mb-4">
         <div class="card-header bg-primary text-white py-3 d-flex justify-content-between align-items-center">
-            <h5 class="card-title text-white mb-0 fw-bold"><i class="ti ti-history me-1.5"></i> Riwayat Aktivitas & Sesi Terkini Akun Anda</h5>
-            <span class="badge bg-white bg-opacity-25 text-white fs-11 font-monospace">15 Log Terakhir</span>
+            <h5 class="card-title text-white mb-0 fw-bold d-flex align-items-center gap-1.5">
+                <i class="ti ti-history me-1.5"></i> <span class="card-title-text">Riwayat Aktivitas & Sesi Terkini Akun Anda</span>
+            </h5>
+            <span class="badge bg-white bg-opacity-25 text-white fs-11 font-monospace px-2 py-1">15 Log Terakhir</span>
         </div>
         <div class="card-body p-0">
             <div class="table-responsive">

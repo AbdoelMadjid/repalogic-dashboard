@@ -1,8 +1,9 @@
-<!-- PANEL 4: NOTIFIKASI & SUARA (CLUSTER 4) -->
-<div class="tab-pane fade" id="tab-notifications" role="tabpanel" aria-labelledby="tab-notifications-btn">
+<!-- Widget Konfigurasi: Notifikasi & Suara -->
     <div class="card shadow-sm border-0 mb-4">
         <div class="card-header bg-primary text-white py-3">
-            <h5 class="card-title text-white mb-0 fw-bold"><i class="ti ti-bell me-1.5"></i> Preferensi Notifikasi & Pemberitahuan</h5>
+            <h5 class="card-title text-white mb-0 fw-bold d-flex align-items-center gap-1.5">
+                <i class="ti ti-bell me-1.5"></i> <span class="card-title-text">Preferensi Notifikasi & Pemberitahuan</span>
+            </h5>
         </div>
         <div class="card-body">
             <form action="{{ route('admin.profil-pengguna.update-settings') }}" method="POST" data-confirm="Simpan preferensi notifikasi Anda?">
@@ -102,4 +103,3 @@
             </form>
         </div>
     </div>
-</div>

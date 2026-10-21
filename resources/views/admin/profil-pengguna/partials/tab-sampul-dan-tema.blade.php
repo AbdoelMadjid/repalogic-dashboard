@@ -17,17 +17,19 @@
     <!-- Card Foto Sampul / Background Header -->
     <div class="card shadow-sm border-0 mb-4">
         <div class="card-header bg-primary text-white py-3">
-            <h5 class="card-title text-white mb-0 fw-bold"><i class="ti ti-photo me-1.5"></i> Foto Sampul Background Header</h5>
+            <h5 class="card-title text-white mb-0 fw-bold d-flex align-items-center gap-1.5">
+                <i class="ti ti-photo me-1.5"></i> <span class="card-title-text">Foto Sampul Background Header</span>
+            </h5>
         </div>
         <div class="card-body">
             <form action="{{ route('admin.profil-pengguna.update-cover') }}" method="POST" enctype="multipart/form-data" id="form-update-cover">
                 @csrf
                 <div class="mb-2 text-center">
                     <div id="cover-preview-container" class="position-relative mb-2 overflow-hidden rounded border shadow-sm w-100"
-                        style="min-height: 70px; max-height: 280px; transition: aspect-ratio 0.2s ease, height 0.2s ease;">
-                        <img src="{{ $user->cover_bg_url }}" id="cover-preview-img" alt="Background Header" class="w-100 h-100 object-fit-cover" style="object-fit: cover; object-position: center {{ $user->cover_position_y }}%;" />
+                        style="height: 180px;">
+                        <img src="{{ $user->cover_bg_url }}" id="cover-preview-img" alt="Background Header" class="w-100 h-100 object-fit-cover" style="object-fit: cover; object-position: {{ $user->cover_position_x }}% {{ $user->cover_position_y }}%;" />
                         <div id="cover-preview-overlay" class="position-absolute top-0 start-0 w-100 h-100"
-                            style="background: linear-gradient(to top, {{ $rgbaCover }}, {{ $rgbaTop }}); backdrop-filter: {{ $blurPx > 0 ? 'blur('.$blurPx.'px)' : 'none' }}; -webkit-backdrop-filter: {{ $blurPx > 0 ? 'blur('.$blurPx.'px)' : 'none' }}; pointer-events: none;"></div>
+                            style="background: linear-gradient(135deg, {{ $rgbaCover }}, {{ $rgbaTop }}); backdrop-filter: {{ $blurPx > 0 ? 'blur('.$blurPx.'px)' : 'none' }}; -webkit-backdrop-filter: {{ $blurPx > 0 ? 'blur('.$blurPx.'px)' : 'none' }}; pointer-events: none;"></div>
                     </div>
                     <label for="cover_bg_input" class="btn btn-sm btn-outline-primary fw-semibold cursor-pointer mb-0">
                         <i class="ti ti-camera me-1.5"></i> Pilih / Ganti Foto Sampul
@@ -95,22 +97,22 @@
                     </div>
                 </div>
 
-                <!-- Row Slider Tinggi Banner & Posisi Vertikal -->
+                <!-- Row Slider Posisi Horizontal & Vertikal -->
                 <div class="row g-3 mb-3">
-                    <!-- Slider Pengatur Tinggi Banner Sampul -->
+                    <!-- Slider Pengatur Posisi Kiri - Kanan -->
                     <div class="col-md-6">
                         <div class="p-2 bg-light rounded border h-100">
                             <div class="d-flex justify-content-between align-items-center mb-1">
-                                <label for="cover-height-range" class="form-label fs-12 fw-bold text-dark mb-0 d-flex align-items-center gap-1">
-                                    <i class="ti ti-arrows-maximize text-primary fs-15"></i> Tinggi Banner Sampul:
+                                <label for="cover-position-x-range" class="form-label fs-12 fw-bold text-dark mb-0 d-flex align-items-center gap-1">
+                                    <i class="ti ti-arrows-horizontal text-primary fs-15"></i> Posisi Kiri - Kanan:
                                 </label>
-                                <span id="cover-height-val" class="badge bg-primary-subtle text-primary font-monospace fs-12 fw-bold">{{ $user->cover_height }}px</span>
+                                <span id="cover-position-x-val" class="badge bg-primary-subtle text-primary font-monospace fs-12 fw-bold">{{ $user->cover_position_x }}%</span>
                             </div>
-                            <input type="range" class="form-range mb-2" id="cover-height-range" name="cover_height" min="180" max="600" step="10" value="{{ $user->cover_height }}">
+                            <input type="range" class="form-range mb-2" id="cover-position-x-range" name="cover_position_x" min="0" max="100" value="{{ $user->cover_position_x }}">
                             <div class="d-flex justify-content-between gap-1">
-                                <button type="button" class="btn btn-xs btn-outline-secondary py-0 px-2 btn-preset-height" data-height="220">Ringkas (220px)</button>
-                                <button type="button" class="btn btn-xs btn-outline-secondary py-0 px-2 btn-preset-height" data-height="320">Standar (320px)</button>
-                                <button type="button" class="btn btn-xs btn-outline-secondary py-0 px-2 btn-preset-height" data-height="450">Tinggi (450px)</button>
+                                <button type="button" class="btn btn-xs btn-outline-secondary py-0 px-2 btn-preset-pos-x" data-pos-x="0">Kiri (0%)</button>
+                                <button type="button" class="btn btn-xs btn-outline-secondary py-0 px-2 btn-preset-pos-x" data-pos-x="50">Tengah (50%)</button>
+                                <button type="button" class="btn btn-xs btn-outline-secondary py-0 px-2 btn-preset-pos-x" data-pos-x="100">Kanan (100%)</button>
                             </div>
                         </div>
                     </div>
@@ -144,7 +146,9 @@
     <!-- Card Preferensi Tampilan & Tema (Cluster 3) -->
     <div class="card shadow-sm border-0 mb-4">
         <div class="card-header bg-primary text-white py-3">
-            <h5 class="card-title text-white mb-0 fw-bold"><i class="ti ti-brush me-1.5"></i> Preferensi Tampilan & Antarmuka</h5>
+            <h5 class="card-title text-white mb-0 fw-bold d-flex align-items-center gap-1.5">
+                <i class="ti ti-brush me-1.5"></i> <span class="card-title-text">Preferensi Tampilan & Antarmuka</span>
+            </h5>
         </div>
         <div class="card-body">
             <form action="{{ route('admin.profil-pengguna.update-settings') }}" method="POST" data-confirm="Simpan preferensi tampilan antarmuka Anda?">

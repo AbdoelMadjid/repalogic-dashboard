@@ -1,8 +1,10 @@
 <!-- PANEL 5: PRIVASI, KEAMANAN SESI & REGIONAL (CLUSTER 5, 2, 6) -->
-<div class="tab-pane fade" id="tab-privacy-security" role="tabpanel" aria-labelledby="tab-privacy-security-btn">
+<!-- Widget Konfigurasi: Privasi, Keamanan & Sesi -->
     <div class="card shadow-sm border-0 mb-4">
         <div class="card-header bg-primary text-white py-3">
-            <h5 class="card-title text-white mb-0 fw-bold"><i class="ti ti-shield-lock me-1.5"></i> Privasi Profil, Keamanan Sesi & Format Regional</h5>
+            <h5 class="card-title text-white mb-0 fw-bold d-flex align-items-center gap-1.5">
+                <i class="ti ti-shield-lock me-1.5"></i> <span class="card-title-text">Privasi Profil, Keamanan Sesi & Format Regional</span>
+            </h5>
         </div>
         <div class="card-body">
             <form action="{{ route('admin.profil-pengguna.update-settings') }}" method="POST" data-confirm="Simpan pengaturan privasi & keamanan Anda?">
@@ -140,4 +142,3 @@
             </form>
         </div>
     </div>
-</div>

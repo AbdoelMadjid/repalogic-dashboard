@@ -4,21 +4,21 @@
         <i class="ti ti-id fs-18 me-2"></i>
         <span>Identitas & KTP</span>
     </button>
+    <button type="button" class="nav-link text-start fw-semibold d-flex align-items-center py-2 px-3" id="tab-quick-edit-btn" data-bs-toggle="tab" data-bs-target="#tab-quick-edit" role="tab" aria-controls="tab-quick-edit" aria-selected="false" title="Edit Profil Singkat">
+        <i class="ti ti-user-edit fs-18 me-2"></i>
+        <span>Edit Profil Singkat</span>
+    </button>
     <button type="button" class="nav-link text-start fw-semibold d-flex align-items-center py-2 px-3" id="tab-cover-theme-btn" data-bs-toggle="tab" data-bs-target="#tab-cover-theme" role="tab" aria-controls="tab-cover-theme" aria-selected="false" title="Foto Sampul & Tampilan">
         <i class="ti ti-palette fs-18 me-2"></i>
         <span>Sampul & Tema</span>
     </button>
-    <button type="button" class="nav-link text-start fw-semibold d-flex align-items-center py-2 px-3" id="tab-chat-settings-btn" data-bs-toggle="tab" data-bs-target="#tab-chat-settings" role="tab" aria-controls="tab-chat-settings" aria-selected="false" title="Pesan & Obrolan">
-        <i class="ti ti-message-circle fs-18 me-2"></i>
-        <span>Pesan & Chat</span>
+    <button type="button" class="nav-link text-start fw-semibold d-flex align-items-center py-2 px-3" id="tab-motto-btn" data-bs-toggle="tab" data-bs-target="#tab-motto" role="tab" aria-controls="tab-motto" aria-selected="false" title="Motto Hidup / Kutipan Profil">
+        <i class="ti ti-quote fs-18 me-2"></i>
+        <span>Motto Hidup</span>
     </button>
-    <button type="button" class="nav-link text-start fw-semibold d-flex align-items-center py-2 px-3" id="tab-notifications-btn" data-bs-toggle="tab" data-bs-target="#tab-notifications" role="tab" aria-controls="tab-notifications" aria-selected="false" title="Notifikasi & Suara">
-        <i class="ti ti-bell fs-18 me-2"></i>
-        <span>Notifikasi</span>
-    </button>
-    <button type="button" class="nav-link text-start fw-semibold d-flex align-items-center py-2 px-3" id="tab-privacy-security-btn" data-bs-toggle="tab" data-bs-target="#tab-privacy-security" role="tab" aria-controls="tab-privacy-security" aria-selected="false" title="Privasi & Keamanan Sesi">
-        <i class="ti ti-shield-lock fs-18 me-2"></i>
-        <span>Privasi & Sesi</span>
+    <button type="button" class="nav-link text-start fw-semibold d-flex align-items-center py-2 px-3" id="tab-konfigurasi-btn" data-bs-toggle="tab" data-bs-target="#tab-konfigurasi" role="tab" aria-controls="tab-konfigurasi" aria-selected="false" title="Konfigurasi Pesan, Notifikasi, Privasi & Sesi">
+        <i class="ti ti-settings fs-18 me-2"></i>
+        <span>Konfigurasi</span>
     </button>
     <button type="button" class="nav-link text-start fw-semibold d-flex align-items-center py-2 px-3" id="tab-activity-logs-btn" data-bs-toggle="tab" data-bs-target="#tab-activity-logs" role="tab" aria-controls="tab-activity-logs" aria-selected="false" title="Riwayat Aktivitas Saya">
         <i class="ti ti-history fs-18 me-2"></i>

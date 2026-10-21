@@ -6,12 +6,12 @@
 @endphp
 <div class="card shadow-sm border-0 mb-4">
     <div class="card-body py-3">
-        <div class="d-flex justify-content-between align-items-center mb-2">
-            <div class="d-flex align-items-center gap-2">
+        <div class="d-flex justify-content-between align-items-center mb-2 widget-completion-header">
+            <div class="d-flex align-items-center gap-2 widget-completion-title">
                 <i class="ti ti-chart-pie fs-20 text-primary"></i>
-                <h6 class="mb-0 fw-bold text-dark">Status Kelengkapan Data Profil</h6>
+                <h6 class="mb-0 fw-bold text-dark text-nowrap">Status Kelengkapan Data Profil</h6>
             </div>
-            <span class="badge {{ $badgeBg }} fs-12 fw-bold font-monospace px-2 py-1">{{ $completion }}% Terlengkap</span>
+            <span class="badge {{ $badgeBg }} fs-12 fw-bold font-monospace px-2 py-1 text-nowrap">{{ $completion }}% Terlengkap</span>
         </div>
         <div class="progress progress-sm rounded-pill mb-2" style="height: 10px;">
             <div class="progress-bar {{ $progressBg }} progress-bar-striped progress-bar-animated rounded-pill" role="progressbar" style="width: {{ $completion }}%;" aria-valuenow="{{ $completion }}" aria-valuemin="0" aria-valuemax="100"></div>

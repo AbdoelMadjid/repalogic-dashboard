@@ -16,7 +16,7 @@
 <div class="row mt-1 mb-4">
     <div class="col-12">
         <div class="card dashboard-hero-card border-0 shadow-sm position-relative overflow-hidden" id="main-header-banner"
-            style="min-height: {{ $user->cover_height }}px; background-image: url('{{ $user->cover_bg_url }}'); background-position: center {{ $user->cover_position_y }}%;">
+            style="min-height: {{ $user->cover_height }}px; background-image: url('{{ $user->cover_bg_url }}'); background-position: {{ $user->cover_position_x }}% {{ $user->cover_position_y }}%;">
             <!-- Dynamic Overlay Layer (Rule 15 - Live Color, Opacity & Blur Synchronization) -->
             <div class="position-absolute top-0 start-0 end-0 bottom-0 hero-overlay-layer" id="main-header-overlay"
                 style="background: linear-gradient(135deg, {{ $rgbaCover }}, {{ $rgbaTop }}); backdrop-filter: {{ $blurPx > 0 ? 'blur('.$blurPx.'px)' : 'none' }}; -webkit-backdrop-filter: {{ $blurPx > 0 ? 'blur('.$blurPx.'px)' : 'none' }}; pointer-events: none; z-index: 1;"></div>

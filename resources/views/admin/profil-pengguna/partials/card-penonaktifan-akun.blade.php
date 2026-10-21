@@ -1,10 +1,10 @@
 <!-- Card Permohonan Penonaktifan Akun (Danger Zone) -->
 <div class="card shadow-sm border border-danger-subtle mb-4">
     <div class="card-header bg-danger text-white py-3">
-        <h5 class="card-title text-white mb-0 fw-bold fs-13 d-flex align-items-center gap-1.5">
+        <h5 class="card-title text-white mb-0 fw-bold fs-13 d-flex align-items-center gap-1.5 flex-nowrap">
             <i class="ti ti-user-x me-1"></i>
-            <span>Permohonan Penonaktifan Akun</span>
-            <span class="badge bg-white bg-opacity-25 text-white font-monospace fs-10">Danger Zone</span>
+            <span class="card-title-text text-nowrap">Permohonan Penonaktifan Akun</span>
+            <span class="badge bg-white bg-opacity-25 text-white font-monospace fs-10 text-nowrap">Danger Zone</span>
         </h5>
     </div>
     <div class="card-body">

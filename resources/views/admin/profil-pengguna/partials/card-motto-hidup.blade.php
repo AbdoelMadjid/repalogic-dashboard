@@ -10,12 +10,22 @@
     $rgbaCover = "rgba({$r}, {$g}, {$b}, {$alpha})";
     $rgbaTop = "rgba({$r}, {$g}, {$b}, " . max(0, $alpha - 0.25) . ")";
     $blurPx = (int) ($user->cover_blur ?? 0);
+    $mottoPosition = old('motto_position', $user->motto_position);
+    $mottoFontSize = (int) old('motto_font_size', $user->motto_font_size);
+    $mottoPositionClass = 'motto-position-' . str_replace('_', '-', $mottoPosition);
+    $mottoPositions = [
+        'top_left' => 'Atas kiri', 'top_center' => 'Atas tengah', 'top_right' => 'Atas kanan',
+        'middle_left' => 'Tengah kiri', 'middle_center' => 'Tengah', 'middle_right' => 'Tengah kanan',
+        'bottom_left' => 'Bawah kiri', 'bottom_center' => 'Bawah tengah', 'bottom_right' => 'Bawah kanan',
+    ];
 @endphp
 
 <!-- Card Motto Hidup / Kutipan Profil -->
 <div class="card shadow-sm border-0 mb-4">
     <div class="card-header bg-primary text-white py-3">
-        <h5 class="card-title text-white mb-0 fw-bold"><i class="ti ti-quote me-1"></i> Motto Hidup / Kutipan Profil</h5>
+        <h5 class="card-title text-white mb-0 fw-bold d-flex align-items-center gap-1.5">
+            <i class="ti ti-quote me-1"></i> <span class="card-title-text">Motto Hidup / Kutipan Profil</span>
+        </h5>
     </div>
     <div class="card-body">
         <form action="{{ route('admin.profil-pengguna.update-motto') }}" method="POST" id="form-update-motto">
@@ -29,7 +39,7 @@
                     </button>
                 </div>
                 <textarea name="motto" id="motto_input" rows="3" class="form-control" placeholder="Tuliskan motto hidup Anda..." maxlength="255" required>{{ old('motto', $user->motto) }}</textarea>
-                <span class="fs-12 text-muted d-block mt-1">Motto ini akan ditampilkan di atas banner foto sampul Anda.</span>
+                <span class="fs-12 text-muted d-block mt-1">Pilih posisi motto pada banner foto sampul melalui pratinjau di bawah.</span>
             </div>
 
             <!-- Pratinjau Visual Motto (di atas Foto Sampul) -->
@@ -38,15 +48,41 @@
                     <i class="ti ti-eye text-primary fs-15"></i> Pratinjau Visual Motto:
                 </label>
                 <div id="motto-preview-container" class="position-relative overflow-hidden rounded border shadow-sm p-3 d-flex align-items-center justify-content-center text-center"
-                    style="min-height: 80px; background-image: url('{{ $user->cover_bg_url }}'); background-size: cover; background-position: center {{ $user->cover_position_y }}%;">
+                    style="height: 180px; background-image: url('{{ $user->cover_bg_url }}'); background-size: cover; background-position: {{ $user->cover_position_x }}% {{ $user->cover_position_y }}%;">
                     <div id="motto-preview-overlay" class="position-absolute top-0 start-0 w-100 h-100"
                         style="background: linear-gradient(to top, {{ $rgbaCover }}, {{ $rgbaTop }}); backdrop-filter: {{ $blurPx > 0 ? 'blur('.$blurPx.'px)' : 'none' }}; -webkit-backdrop-filter: {{ $blurPx > 0 ? 'blur('.$blurPx.'px)' : 'none' }}; pointer-events: none;"></div>
-                    <div id="motto-mini-preview-text" class="position-relative z-1 fst-italic fw-medium px-2"
-                        style="color: {{ old('motto_color', $user->motto_color) }}; font-size: 0.95rem; text-shadow: {{ in_array(strtolower(old('motto_color', $user->motto_color)), ['#000000', '#111827', '#1f2937', '#0f172a']) ? '0 1px 4px rgba(255, 255, 255, 0.8)' : '0 1px 4px rgba(0, 0, 0, 0.8)' }};">
+                    <div id="motto-mini-preview-text" class="motto-placement {{ $mottoPositionClass }} fst-italic fw-medium px-2"
+                        style="color: {{ old('motto_color', $user->motto_color) }}; font-size: {{ $mottoFontSize }}px; text-shadow: {{ in_array(strtolower(old('motto_color', $user->motto_color)), ['#000000', '#111827', '#1f2937', '#0f172a']) ? '0 1px 4px rgba(255, 255, 255, 0.8)' : '0 1px 4px rgba(0, 0, 0, 0.8)' }};">
                         "{{ old('motto', $user->motto ?? 'Setiap hari adalah kesempatan baru untuk belajar dan berkarya.') }}"
                     </div>
                 </div>
                 <span class="fs-11 text-muted d-block mt-1">Pratinjau langsung warna teks motto di atas foto sampul profil Anda.</span>
+            </div>
+
+            <div class="mb-3 p-2 bg-light rounded border">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <label class="form-label fs-12 fw-bold text-dark mb-0 d-flex align-items-center gap-1" for="motto-position-picker">
+                        <i class="ti ti-arrows-move text-primary fs-15"></i> Posisi Motto di Banner:
+                    </label>
+                    <span class="badge bg-primary-subtle text-primary" id="motto-position-label">{{ $mottoPositions[$mottoPosition] ?? 'Tengah' }}</span>
+                </div>
+                <input type="hidden" name="motto_position" id="motto-position-input" value="{{ $mottoPosition }}">
+                <div class="motto-position-grid" id="motto-position-picker" role="group" aria-label="Pilih posisi motto di banner">
+                    @foreach ($mottoPositions as $position => $label)
+                        <button type="button" class="btn btn-sm btn-outline-secondary btn-motto-position {{ $mottoPosition === $position ? 'active' : '' }}" data-motto-position="{{ $position }}" aria-pressed="{{ $mottoPosition === $position ? 'true' : 'false' }}">{{ $label }}</button>
+                    @endforeach
+                </div>
+            </div>
+
+            <div class="mb-3 p-2 bg-light rounded border">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                    <label for="motto-font-size-range" class="form-label fs-12 fw-bold text-dark mb-0 d-flex align-items-center gap-1">
+                        <i class="ti ti-text-size text-primary fs-15"></i> Ukuran Huruf Motto:
+                    </label>
+                    <span id="motto-font-size-val" class="badge bg-primary-subtle text-primary font-monospace fs-12 fw-bold">{{ $mottoFontSize }}px</span>
+                </div>
+                <input type="range" class="form-range mb-1" id="motto-font-size-range" name="motto_font_size" min="10" max="32" step="1" value="{{ $mottoFontSize }}" aria-label="Ukuran huruf motto">
+                <div class="d-flex justify-content-between fs-11 text-muted"><span>Kecil (10px)</span><span>Besar (32px)</span></div>
             </div>
 
             <!-- Pilihan Warna Teks Motto -->

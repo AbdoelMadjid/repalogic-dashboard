@@ -70,11 +70,14 @@ class User extends Authenticatable
         'role_name',
         'cover_bg_url',
         'cover_position_y',
+        'cover_position_x',
         'cover_height',
         'cover_color',
         'cover_opacity',
         'cover_blur',
         'motto',
+        'motto_position',
+        'motto_font_size',
         'profile_completion_percentage',
         'is_online',
         'last_seen_human',
@@ -416,6 +419,14 @@ class User extends Authenticatable
     }
 
     /**
+     * Accessor for cover background horizontal offset percentage (0 to 100).
+     */
+    public function getCoverPositionXAttribute(): int
+    {
+        return (int) ($this->config?->cover_position_x ?? 50);
+    }
+
+    /**
      * Accessor for user cover background banner height in pixels (default: 320px).
      */
     public function getCoverHeightAttribute(): int
@@ -493,6 +504,18 @@ class User extends Authenticatable
     public function getMottoColorAttribute(): string
     {
         return $this->config?->motto_color ?: '#ffffff';
+    }
+
+    /** Accessor for the selected position of the profile motto on the cover. */
+    public function getMottoPositionAttribute(): string
+    {
+        return $this->config?->motto_position ?: 'middle_center';
+    }
+
+    /** Accessor for profile motto font size in pixels. */
+    public function getMottoFontSizeAttribute(): int
+    {
+        return (int) ($this->config?->motto_font_size ?: 16);
     }
 
     /**

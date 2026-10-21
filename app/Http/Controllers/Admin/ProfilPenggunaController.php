@@ -161,6 +161,7 @@ class ProfilPenggunaController extends Controller
         $request->validate([
             'cover_image' => 'nullable|image|mimes:jpeg,jpg,png,webp,svg|max:2048',
             'cover_position_y' => 'nullable|integer|min:0|max:100',
+            'cover_position_x' => 'nullable|integer|min:0|max:100',
             'cover_height' => 'nullable|integer|min:150|max:800',
             'cover_color' => 'nullable|string|max:50',
             'cover_opacity' => 'nullable|integer|min:0|max:100',
@@ -169,6 +170,7 @@ class ProfilPenggunaController extends Controller
             'cover_image.image' => 'Berkas foto sampul harus berupa gambar.',
             'cover_image.max' => 'Ukuran gambar foto sampul tidak boleh melebihi 2MB.',
             'cover_position_y.integer' => 'Nilai posisi vertikal tidak valid.',
+            'cover_position_x.integer' => 'Nilai posisi horizontal tidak valid.',
             'cover_height.integer' => 'Nilai tinggi banner tidak valid.',
             'cover_height.min' => 'Tinggi banner minimal 150px.',
             'cover_height.max' => 'Tinggi banner maksimal 800px.',
@@ -195,6 +197,7 @@ class ProfilPenggunaController extends Controller
                 'description' => 'Pembaruan Foto Sampul Banner',
                 'meta_data' => [
                     'position_y' => (int) $request->input('cover_position_y', $config->cover_position_y ?? 50),
+                    'position_x' => (int) $request->input('cover_position_x', $config->cover_position_x ?? 50),
                     'height' => (int) $request->input('cover_height', $config->cover_height ?? 320),
                     'blur' => (int) $request->input('cover_blur', $config->cover_blur ?? 0),
                     'color' => $request->input('cover_color', $config->cover_color ?? '#313a46'),
@@ -204,6 +207,10 @@ class ProfilPenggunaController extends Controller
 
         if ($request->has('cover_position_y')) {
             $config->cover_position_y = (int) $request->input('cover_position_y');
+        }
+
+        if ($request->has('cover_position_x')) {
+            $config->cover_position_x = (int) $request->input('cover_position_x');
         }
 
         if ($request->has('cover_height')) {
@@ -237,6 +244,8 @@ class ProfilPenggunaController extends Controller
         $request->validate([
             'motto' => 'required|string|max:255',
             'motto_color' => ['nullable', 'string', 'max:50', 'regex:/^(#[a-fA-F0-9]{3,8}|rgba?\([\d\s,\.]+\)|[a-zA-Z]+)$/'],
+            'motto_position' => 'required|in:top_left,top_center,top_right,middle_left,middle_center,middle_right,bottom_left,bottom_center,bottom_right',
+            'motto_font_size' => 'required|integer|min:10|max:32',
         ], [
             'motto.required' => 'Motto hidup tidak boleh kosong.',
             'motto.max' => 'Motto hidup maksimal 255 karakter.',
@@ -247,6 +256,8 @@ class ProfilPenggunaController extends Controller
         $config = \App\Models\UserConfig::firstOrNew(['user_id' => $user->id]);
         $config->motto = $request->input('motto');
         $config->motto_color = $request->input('motto_color', '#ffffff') ?: '#ffffff';
+        $config->motto_position = $request->input('motto_position', 'middle_center');
+        $config->motto_font_size = (int) $request->input('motto_font_size', 16);
         $config->save();
 
         $this->notifySuccess('Motto hidup & warna teks berhasil diperbarui.', 'Berhasil!');

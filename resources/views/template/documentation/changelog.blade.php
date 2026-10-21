@@ -168,6 +168,32 @@
                 </div>
                 <div class="card-body p-4">
                     <div class="timeline timeline-icon-bordered">
+                        <!-- Version 3.7.0 -->
+                        <div class="timeline-item d-flex align-items-stretch">
+                            <div class="timeline-dot">
+                                <i class="ti ti-sparkles fs-xl text-primary"></i>
+                            </div>
+                            <div class="timeline-content ps-3 pb-4 w-100">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
+                                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                                        <h5 class="fw-bold mb-0">v3.7.0</h5>
+                                        <span class="badge bg-success-subtle text-success fw-semibold fs-xs">Latest Release</span>
+                                        <span class="badge bg-info-subtle text-info border border-info-subtle fw-semibold fs-xs"><i class="ti ti-sparkles me-1"></i>Minor Release (Fitur Baru &amp; Modul Tambahan)</span>
+                                        <span class="badge bg-secondary-subtle text-dark font-monospace fs-xs">Build: v3.7.0</span>
+                                    </div>
+                                    <span class="text-muted fs-13"><i class="ti ti-clock me-1"></i> 2026-10-22 00:15 WIB</span>
+                                </div>
+                                <h6 class="fw-semibold text-dark mb-2">Kustomisasi Interaktif Penempatan &amp; Tipografi Motto Profil, Slider Posisi Banner Horizontal, Navigasi Anchor Tab Responsif, Serta Standardisasi Header Mode Desktop &amp; Mobile</h6>
+                                <ul class="text-muted fs-14 mb-3 ps-3">
+                                    <li><strong class="text-dark">Kustomisasi Penempatan Motto Banner (9 Posisi Grid):</strong> Penambahan 9 preset penempatan teks motto pada banner cover (Atas Kiri/Tengah/Kanan, Tengah Kiri/Tengah/Kanan, Bawah Kiri/Tengah/Kanan) dengan preview live, selector interaktif, serta sinkronisasi skema basis data baru (<code>motto_position</code>).</li>
+                                    <li><strong class="text-dark">Pengatur Ukuran Tipografi Motto Banner (10px - 32px):</strong> Slider ukuran teks motto profil dengan rentang 10px hingga 32px, sinkronisasi live typing &amp; preview real-time, dan persistensi ke basis data (<code>motto_font_size</code>).</li>
+                                    <li><strong class="text-dark">Slider Posisi Banner Horizontal (0% - 100%):</strong> Penambahan slider pengatur posisi horizontal foto sampul (<code>cover_position_x</code>) dengan preset instan Kiri (0%), Tengah (50%), dan Kanan (100%) melengkapi kontrol posisi vertikal yang sudah ada.</li>
+                                    <li><strong class="text-dark">Navigasi Responsif Tab Mandiri (Desktop vs Mobile):</strong> Implementasi navigasi klik tab cerdas: pada mode desktop otomatis scroll mulus ke puncak halaman (<code>top: 0</code>), sedangkan pada mode mobile/HP (<code>&lt; 992px</code>) otomatis meluncur ke anchor bagian atas konten tab (<code>#profileTabsContentAnchor</code>).</li>
+                                    <li><strong class="text-dark">Standardisasi Header Card Mode Mobile &amp; Desktop (Rule 18 &amp; 19):</strong> Pada mode mobile, header card dan widget kelengkapan profil tersusun rapi 2 baris terpusat (Baris 1 Icon center, Baris 2 Judul center, Baris 3 Badge full-width). Pada mode desktop, layout header dan badge (Danger Zone &amp; Status Kelengkapan) diproteksi secara presisi (<code>flex-nowrap</code>, <code>text-nowrap</code>) sehingga tetap berdampingan horizontal 1 baris tanpa terlipat.</li>
+                                </ul>
+                            </div>
+                        </div>
+
                         <!-- Version 3.6.2 -->
                         <div class="timeline-item d-flex align-items-stretch">
                             <div class="timeline-dot">
@@ -177,7 +203,6 @@
                                 <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
                                     <div class="d-flex align-items-center gap-2 flex-wrap">
                                         <h5 class="fw-bold mb-0">v3.6.2</h5>
-                                        <span class="badge bg-success-subtle text-success fw-semibold fs-xs">Latest Release</span>
                                         <span class="badge bg-success-subtle text-success border border-success-subtle fw-semibold fs-xs"><i class="ti ti-bug me-1"></i>Patch Release (Perbaikan Bug &amp; Optimasi)</span>
                                         <span class="badge bg-secondary-subtle text-dark font-monospace fs-xs">Build: v3.6.2</span>
                                     </div>

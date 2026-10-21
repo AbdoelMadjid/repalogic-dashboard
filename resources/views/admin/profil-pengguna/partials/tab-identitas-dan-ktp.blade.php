@@ -2,7 +2,9 @@
 <div class="tab-pane fade show active" id="tab-ktp" role="tabpanel" aria-labelledby="tab-ktp-btn">
     <div class="card shadow-sm border-0 mb-4">
         <div class="card-header bg-primary text-white py-3">
-            <h5 class="card-title text-white mb-0 fw-bold"><i class="ti ti-id me-1.5"></i> Detail Kelengkapan Data KTP & Alamat</h5>
+            <h5 class="card-title text-white mb-0 fw-bold d-flex align-items-center gap-1.5">
+                <i class="ti ti-id me-1.5"></i> <span class="card-title-text">Detail Kelengkapan Data KTP & Alamat</span>
+            </h5>
         </div>
         <div class="card-body">
             @php

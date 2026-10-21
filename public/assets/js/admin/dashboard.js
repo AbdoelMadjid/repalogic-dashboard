@@ -1111,7 +1111,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     if (currentUser.cover_bg_url) {
                         heroCard.style.backgroundImage = `url("${currentUser.cover_bg_url}")`;
                     }
-                    heroCard.style.backgroundPosition = `center ${currentUser.cover_position_y || 50}%`;
+                    heroCard.style.backgroundPosition = `${currentUser.cover_position_x || 50}% ${currentUser.cover_position_y || 50}%`;
                     if (currentUser.cover_height) {
                         heroCard.style.minHeight = `${currentUser.cover_height}px`;
                     }
@@ -1173,7 +1173,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 const coverEl = card.querySelector('.contact-grid-cover');
                 if (coverEl && cData.cover_bg_url) {
                     coverEl.style.backgroundImage = `url("${cData.cover_bg_url}")`;
-                    coverEl.style.backgroundPosition = `center ${cData.cover_position_y || 50}%`;
+                    coverEl.style.backgroundPosition = `${cData.cover_position_x || 50}% ${cData.cover_position_y || 50}%`;
                 }
 
                 // 1b. Update Overlay Ketebalan Warna & Efek Blur Cover

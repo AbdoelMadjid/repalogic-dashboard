@@ -17,21 +17,26 @@ class UserConfig extends Model
         'user_id',
         'cover_image',
         'cover_position_y',
+        'cover_position_x',
         'cover_height',
         'cover_color',
         'cover_opacity',
         'cover_blur',
         'motto',
         'motto_color',
+        'motto_position',
+        'motto_font_size',
         'theme_mode',
         'settings',
     ];
 
     protected $casts = [
         'cover_position_y' => 'integer',
+        'cover_position_x' => 'integer',
         'cover_height' => 'integer',
         'cover_opacity' => 'integer',
         'cover_blur' => 'integer',
+        'motto_font_size' => 'integer',
         'settings' => 'array',
     ];
 
