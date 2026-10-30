@@ -21,11 +21,11 @@
     <div class="row mt-3 mb-4">
         <div class="col-12">
             <div class="card dashboard-hero-card border-0 shadow-sm position-relative overflow-hidden" id="dashboard-hero-banner"
-                style="min-height: {{ $user->cover_height }}px; background-image: url('{{ $user->cover_bg_url }}'); background-position: {{ $user->cover_position_x }}% {{ $user->cover_position_y }}%; background-size: cover;">
+                style="height: 260px; min-height: 260px; background-image: url('{{ $user->cover_bg_url }}'); background-position: {{ $user->cover_position_x }}% {{ $user->cover_position_y }}%; background-size: cover;">
                 <!-- Dynamic Overlay Layer (Color, Opacity & Blur Synchronization) -->
                 <div class="position-absolute top-0 start-0 end-0 bottom-0 hero-overlay-layer" id="dashboard-hero-overlay"
                     style="background: linear-gradient(135deg, {{ $rgbaCover }}, {{ $rgbaTop }}); backdrop-filter: {{ $blurPx > 0 ? 'blur('.$blurPx.'px)' : 'none' }}; -webkit-backdrop-filter: {{ $blurPx > 0 ? 'blur('.$blurPx.'px)' : 'none' }}; pointer-events: none; z-index: 1;"></div>
-                <div class="card-body p-3.5 p-sm-4 p-lg-4.5 d-flex align-items-center position-relative" style="z-index: 2;">
+                <div class="card-body p-3.5 p-sm-4 p-lg-4 d-flex align-items-center position-relative" style="z-index: 2;">
                     <div class="row align-items-center g-3 w-100 mx-0">
                         <div class="col-md-8 px-0">
                             <div class="d-flex flex-column flex-md-row align-items-center align-items-md-start gap-3">
@@ -57,7 +57,7 @@
 
                                     <!-- 4. Login Terakhir -->
                                     @if ($lastLoginRecord)
-                                        <p class="text-white-50 fs-13 mb-2.5">
+                                        <p class="text-white-50 fs-13 mb-2">
                                             Login terakhir Anda tercatat pada <span class="text-white fw-semibold">{{ \Carbon\Carbon::parse($lastLoginRecord->login_at)->translatedFormat('d M Y, H:i') }} WIB</span>
                                             dari IP <span class="badge bg-white bg-opacity-20 text-white font-monospace">{{ $lastLoginRecord->ip_address }}</span>.
                                         </p>
@@ -110,7 +110,7 @@
                                             $isDarkHeroMotto = in_array(strtolower($heroMottoColor), ['#000000', '#111827', '#1f2937', '#0f172a', 'black']);
                                             $heroMottoShadow = $isDarkHeroMotto ? '0 1px 6px rgba(255, 255, 255, 0.85)' : '0 1px 6px rgba(0, 0, 0, 0.85)';
                                         @endphp
-                                        <div class="pt-2 d-flex align-items-center justify-content-center justify-content-md-start gap-1.5 fs-12 fst-italic hero-user-motto"
+                                        <div class="pt-1.5 d-flex align-items-center justify-content-center justify-content-md-start gap-1.5 fs-12 fst-italic hero-user-motto"
                                             id="dashboard-hero-motto"
                                             style="color: {{ $heroMottoColor }}; text-shadow: {{ $heroMottoShadow }};"
                                             title="Motto Hidup: {{ $user->motto }}">

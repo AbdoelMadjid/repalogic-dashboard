@@ -9,6 +9,8 @@
     position: relative;
     overflow: hidden;
     border-radius: 1rem;
+    height: 260px;
+    min-height: 260px;
     background-size: cover;
     background-repeat: no-repeat;
     color: #ffffff;
@@ -87,6 +89,7 @@
 
 @media (max-width: 767.98px) {
     .dashboard-hero-card {
+        height: auto !important;
         min-height: auto !important;
     }
     .hero-avatar-img {

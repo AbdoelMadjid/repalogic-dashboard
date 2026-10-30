@@ -226,3 +226,14 @@
     });
     ```
 
+## 24. Direct Execution & Zero Unsolicited Over-Analysis Standard (Prinsip Eksekusi Langsung & Fokus)
+- **Eksekusi Langsung & Tepat Sasaran (*Pinpoint & Direct Action*)**:
+  - Ketika pengguna memberikan instruksi untuk melakukan perubahan spesifik (misalnya: mengubah ukuran, tinggi/lebar, style CSS, teks label, atau posisi elemen), asisten WAJIB langsung menuju target baris kode/file yang bersangkutan dan melakukan perubahan tanpa berbelit-belit.
+- **Larangan Analisa Melebar yang Tidak Perlu (*No Sprawling / Over-Analysis*)**:
+  - DILARANG KERAS melakukan audit, penelusuran, atau pengubahan file/komponen lain (Controller, Model, Migration, Database Seeder, atau skrip uji coba) yang sama sekali tidak ada kaitannya langsung dengan elemen yang diminta diubah.
+  - Jangan menghabiskan waktu berputar-putar dalam analisa yang tidak produktif dan membuat pengguna menunggu lama.
+- **Analisa Hanya Dilakukan Jika Diminta Eksplisit (*Analysis Only On Explicit Demand*)**:
+  - Analisa menyeluruh, investigasi arsitektur, atau perbandingan logika sistem HANYA dilakukan jika pengguna secara gamblang memerintahkan untuk menganalisa (contoh: *"analisa dulu..."*, *"tolong cari tahu kenapa..."*, *"cek alurnya..."*).
+  - Jika tidak ada perintah analisa dari pengguna, langsung terapkan perubahan secara cepat, praktis, dan terarah (*lean, fast & practical*).
+
+

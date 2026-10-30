@@ -1123,8 +1123,12 @@ document.addEventListener('DOMContentLoaded', function () {
                     const posY = (currentUser.cover_position_y !== undefined && currentUser.cover_position_y !== null) ? currentUser.cover_position_y : 50;
                     heroCard.style.backgroundPosition = `${posX}% ${posY}%`;
                     heroCard.style.backgroundSize = 'cover';
-                    if (currentUser.cover_height) {
-                        heroCard.style.minHeight = `${currentUser.cover_height}px`;
+                    if (window.innerWidth >= 768) {
+                        heroCard.style.height = '260px';
+                        heroCard.style.minHeight = '260px';
+                    } else {
+                        heroCard.style.height = 'auto';
+                        heroCard.style.minHeight = 'auto';
                     }
                 }
                 const heroOverlay = document.querySelector('#dashboard-hero-overlay');

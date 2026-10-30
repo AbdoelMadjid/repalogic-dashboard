@@ -2,8 +2,8 @@
 
 > **Lokasi File:** `docs/riwayat_release_dan_tag.md`  
 > **Aplikasi:** REPALOGIC Dashboard  
-> **Versi Terbaru:** `v3.7.1`  
-> **Terakhir Diperbarui:** 30 Oktober 2026 14:45 WIB
+> **Versi Terbaru:** `v3.7.2`  
+> **Terakhir Diperbarui:** 30 Oktober 2026 19:40 WIB
 
 ---
 
@@ -31,41 +31,48 @@ Setiap tag rilis pada **REPALOGIC Dashboard** mengikuti format penomoran baku **
   <tbody>
     <tr>
       <td align="center">1</td>
+      <td align="center"><strong><code>v3.7.2</code></strong></td>
+      <td align="center"><span style="color:#16a34a;font-weight:600;">🟢 Patch (Perbaikan)</span></td>
+      <td align="center"><code>2026-10-30 19:40 WIB</code></td>
+      <td>Harmonisasi Ketinggian Hero Sampul Dashboard (260px) Sesuai Proporsi Pratinjau Sampul Profil Pengguna &amp; Pembakuan Aturan Arsitektur Rule 24 (Direct Execution &amp; Zero Unsolicited Over-Analysis)</td>
+    </tr>
+    <tr>
+      <td align="center">2</td>
       <td align="center"><strong><code>v3.7.1</code></strong></td>
       <td align="center"><span style="color:#16a34a;font-weight:600;">🟢 Patch (Perbaikan)</span></td>
       <td align="center"><code>2026-10-30 14:45 WIB</code></td>
       <td>Penyelarasan Sinkronisasi Otomatis Sampul Banner Profil Pengguna Lintas Tab, Konsistensi Tampilan Sampul &amp; Motto pada Dashboard &amp; Direktori Pertemanan, Navigasi Pintas Tab Identitas &amp; KTP Bersih (Rule 17), Serta Optimalisasi Menu Dropdown Pengguna Navbar (Aksi Notifikasi Topbar, Tab Pengaturan Akun, Eliminasi Saldo, &amp; Penonaktifan Sementara Pusat Bantuan)</td>
     </tr>
     <tr>
-      <td align="center">2</td>
+      <td align="center">3</td>
       <td align="center"><strong><code>v3.7.0</code></strong></td>
       <td align="center"><span style="color:#0284c7;font-weight:600;">🔵 Minor (Fitur Baru)</span></td>
       <td align="center"><code>2026-10-22 00:15 WIB</code></td>
       <td>Kustomisasi Interaktif Penempatan &amp; Tipografi Motto Profil (9 Posisi Grid &amp; Slider 10-32px), Slider Posisi Horizontal Foto Sampul (0%-100%), Navigasi Tab Responsif (Desktop Scroll Top vs Mobile Scroll Anchor), Standardisasi Header Card Mobile Multi-Baris Terpusat (Rule 18 &amp; 19), Serta Proteksi Tata Letak Header Desktop Single-Line Rapat</td>
     </tr>
     <tr>
-      <td align="center">3</td>
+      <td align="center">4</td>
       <td align="center"><strong><code>v3.6.2</code></strong></td>
       <td align="center"><span style="color:#16a34a;font-weight:600;">🟢 Patch (Perbaikan)</span></td>
       <td align="center"><code>2026-10-21 15:10 WIB</code></td>
       <td>Restrukturisasi Tata Letak &amp; Desain Antarmuka Halaman Profil Pengguna (<code>admin/profil-pengguna</code>), Integrasi Card Info Akun Gaya Seller Details dengan Banner Cover 180px, Floating Card Body Berlatar Putih (<code>z-index: 10</code>), Avatar Bulat Presisi, 3 Statistik Vertikal (Teman, Suka, Poin Login), Penyematan Motto Hidup Langsung pada Banner dengan Sinkronisasi Real-Time (<code>profil-pengguna.js</code>), Navigasi Tab Vertikal Terpadu (<code>nav-tabs.blade.php</code>), Reposisi Widget Status Kelengkapan Profil, Eliminasi Banner Hero Redundan, Serta Penyelarasan Baseline Atas (<em>Top Edge Alignment</em>)</td>
     </tr>
     <tr>
-      <td align="center">4</td>
+      <td align="center">5</td>
       <td align="center"><strong><code>v3.6.1</code></strong></td>
       <td align="center"><span style="color:#16a34a;font-weight:600;">🟢 Patch (Perbaikan)</span></td>
       <td align="center"><code>2026-10-08 23:15 WIB</code></td>
       <td>Penyempurnaan Sinkronisasi Sesi Lock Screen (<code>LockScreenController.php</code>) Menggunakan <code>Auth::guard('web')->login($user, remember: true)</code>, Sinkronisasi Instan Cache Online Pengguna, Penambahan Penanda Global Status &amp; Waktu Unlock (<code>window.__repalogic_just_unlocked</code>), Eliminasi Race Condition Polling Topbar (<code>notification-dropdown-alert.blade.php</code> &amp; <code>simple-messages-dropdown.blade.php</code>) dengan Jeda Pengaman Pasca-Unlock, Serta Normalisasi Domain Cookie Sesi (<code>.env</code> &amp; <code>.env.example</code>)</td>
     </tr>
     <tr>
-      <td align="center">5</td>
+      <td align="center">6</td>
       <td align="center"><strong><code>v3.6.0</code></strong></td>
       <td align="center"><span style="color:#0284c7;font-weight:600;">🔵 Minor (Fitur Baru)</span></td>
       <td align="center"><code>2026-10-08 13:05 WIB</code></td>
       <td>Komponen Modal Sistem Tentang Aplikasi (<code>about-modal.blade.php</code>) Terintegrasi Penuh pada Sidenav Bottom Menggantikan Menu Spesial Statis, Rangkuman Arsitektur 10 Modul Inti Asli REPALOGIC Dashboard, Dukungan Kamus Terjemahan Modular Bilingual Dua Arah (ID &amp; EN) pada Seluruh Elemen Teks Modal, Kartu Profil Pembuat (Creator &amp; Developer), Serta Navigasi Aksi Footer Sejajar Horizontal 1-Baris</td>
     </tr>
     <tr>
-      <td align="center">6</td>
+      <td align="center">7</td>
       <td align="center"><strong><code>v3.5.2</code></strong></td>
       <td align="center"><span style="color:#16a34a;font-weight:600;">🟢 Patch (Perbaikan)</span></td>
       <td align="center"><code>2026-10-08 12:35 WIB</code></td>
