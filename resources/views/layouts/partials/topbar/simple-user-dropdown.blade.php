@@ -21,36 +21,27 @@
                 </div>
 
                 <!-- My Profile -->
-                <a href="{{ route('admin.profil-pengguna.index') }}" class="dropdown-item">
-                    <i class="ti ti-user-circle me-1 fs-lg align-middle"></i>
-                    <span class="align-middle" data-lang="topbar-user-profile">Profile</span>
+                <a href="{{ route('admin.profil-pengguna.index', ['tab' => 'ktp']) }}" class="dropdown-item" data-action="nav-profile-ktp">
+                    <i class="ti ti-user-circle me-1.5 fs-lg align-middle"></i>
+                    <span class="align-middle" data-lang="topbar-user-profile">Profil Saya</span>
                 </a>
 
                 <!-- Notifications -->
-                <a href="javascript:void(0);" class="dropdown-item">
-                    <i class="ti ti-bell-ringing me-1 fs-lg align-middle"></i>
-                    <span class="align-middle" data-lang="topbar-user-notifications">Notifications</span>
+                <a href="javascript:void(0);" class="dropdown-item" data-action="open-topbar-notifications">
+                    <i class="ti ti-bell-ringing me-1.5 fs-lg align-middle"></i>
+                    <span class="align-middle" data-lang="topbar-user-notifications">Notifikasi</span>
                 </a>
 
-                <!-- Wallet -->
-                <a href="javascript:void(0);" class="dropdown-item">
-                    <i class="ti ti-credit-card me-1 fs-lg align-middle"></i>
-                    <span class="align-middle">
-                        <span data-lang="topbar-user-balance">Balance:</span>
-                        <span class="fw-semibold">$985.25</span>
-                    </span>
+                <!-- Account Settings -->
+                <a href="{{ route('admin.profil-pengguna.index', ['tab' => 'konfigurasi']) }}" class="dropdown-item" data-action="nav-profile-konfigurasi">
+                    <i class="ti ti-settings-2 me-1.5 fs-lg align-middle"></i>
+                    <span class="align-middle" data-lang="topbar-user-settings">Pengaturan Akun</span>
                 </a>
 
-                <!-- Settings -->
-                <a href="javascript:void(0);" class="dropdown-item">
-                    <i class="ti ti-settings-2 me-1 fs-lg align-middle"></i>
-                    <span class="align-middle" data-lang="topbar-user-settings">Account Settings</span>
-                </a>
-
-                <!-- Support -->
-                <a href="javascript:void(0);" class="dropdown-item">
-                    <i class="ti ti-headset me-1 fs-lg align-middle"></i>
-                    <span class="align-middle" data-lang="topbar-user-support">Support Center</span>
+                <!-- Support Center (Sementara Dinonaktifkan) -->
+                <a href="javascript:void(0);" class="dropdown-item disabled text-muted opacity-50 pe-none" tabindex="-1" aria-disabled="true" title="Pusat Bantuan (Sementara Dinonaktifkan)">
+                    <i class="ti ti-headset me-1.5 fs-lg align-middle"></i>
+                    <span class="align-middle" data-lang="topbar-user-support">Pusat Bantuan</span>
                 </a>
 
                 <!-- Divider -->
@@ -85,5 +76,84 @@
                 </form>
             </div>
         </div>
+
+        <script>
+        (function() {
+            'use strict';
+
+            function hideUserDropdown() {
+                const userToggle = document.querySelector('#simple-user-dropdown [data-bs-toggle="dropdown"]');
+                if (userToggle && typeof bootstrap !== 'undefined' && bootstrap.Dropdown) {
+                    const userDropdown = bootstrap.Dropdown.getInstance(userToggle);
+                    if (userDropdown) {
+                        userDropdown.hide();
+                    }
+                }
+            }
+
+            document.addEventListener('click', function(e) {
+                // 1. Buka dropdown Notifikasi di topbar navbar
+                const notifTrigger = e.target.closest('[data-action="open-topbar-notifications"]');
+                if (notifTrigger) {
+                    e.preventDefault();
+                    hideUserDropdown();
+
+                    const notifToggleBtn = document.getElementById('topbar-notif-toggle-btn');
+                    if (notifToggleBtn) {
+                        setTimeout(function() {
+                            if (typeof bootstrap !== 'undefined' && bootstrap.Dropdown) {
+                                const notifDropdown = bootstrap.Dropdown.getOrCreateInstance(notifToggleBtn);
+                                notifDropdown.show();
+                            } else {
+                                notifToggleBtn.click();
+                            }
+                            if (typeof window.fetchNotificationsSilently === 'function') {
+                                window.fetchNotificationsSilently(true);
+                            }
+                        }, 50);
+                    }
+                    return;
+                }
+
+                // 2. Navigasi Cepat Profil Saya (Tab Identitas & KTP)
+                const profileKtpTrigger = e.target.closest('[data-action="nav-profile-ktp"]');
+                if (profileKtpTrigger) {
+                    try {
+                        localStorage.setItem('repalogic_active_profile_tab', '#tab-ktp');
+                    } catch (err) {}
+
+                    const ktpTabBtn = document.querySelector('#profileTabs button[data-bs-target="#tab-ktp"]');
+                    if (ktpTabBtn) {
+                        e.preventDefault();
+                        hideUserDropdown();
+                        ktpTabBtn.click();
+                        if (window.history && window.history.replaceState) {
+                            window.history.replaceState(null, '', window.location.pathname);
+                        }
+                    }
+                    return;
+                }
+
+                // 3. Navigasi Cepat Pengaturan Akun (Tab Konfigurasi)
+                const profileConfigTrigger = e.target.closest('[data-action="nav-profile-konfigurasi"]');
+                if (profileConfigTrigger) {
+                    try {
+                        localStorage.setItem('repalogic_active_profile_tab', '#tab-konfigurasi');
+                    } catch (err) {}
+
+                    const configTabBtn = document.querySelector('#profileTabs button[data-bs-target="#tab-konfigurasi"]');
+                    if (configTabBtn) {
+                        e.preventDefault();
+                        hideUserDropdown();
+                        configTabBtn.click();
+                        if (window.history && window.history.replaceState) {
+                            window.history.replaceState(null, '', window.location.pathname);
+                        }
+                    }
+                    return;
+                }
+            });
+        })();
+        </script>
     @endauth
 </div>

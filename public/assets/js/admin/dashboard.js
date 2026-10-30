@@ -937,6 +937,14 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
             }
         }
+
+        // Event Delegation: Reset profile tab to Identitas & KTP when navigating to profile from dashboard
+        const profileLink = e.target.closest('a[href*="admin/profil-pengguna"]');
+        if (profileLink && !profileLink.href.includes('/messages')) {
+            try {
+                localStorage.setItem('repalogic_active_profile_tab', '#tab-ktp');
+            } catch (err) {}
+        }
     });
 
     // 6. Real-Time Friendship, Likes & Dashboard Polling Engine
@@ -1043,7 +1051,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const r = parseInt(fullHex.substring(0, 2), 16) || 49;
         const g = parseInt(fullHex.substring(2, 4), 16) || 58;
         const b = parseInt(fullHex.substring(4, 6), 16) || 70;
-        const alpha = (opacityPercent !== undefined ? opacityPercent : 60) / 100;
+        const alpha = (opacityPercent !== undefined && opacityPercent !== null ? opacityPercent : 60) / 100;
         return {
             cover: `rgba(${r}, ${g}, ${b}, ${alpha})`,
             top: `rgba(${r}, ${g}, ${b}, ${Math.max(0, alpha - 0.25)})`
@@ -1111,7 +1119,10 @@ document.addEventListener('DOMContentLoaded', function () {
                     if (currentUser.cover_bg_url) {
                         heroCard.style.backgroundImage = `url("${currentUser.cover_bg_url}")`;
                     }
-                    heroCard.style.backgroundPosition = `${currentUser.cover_position_x || 50}% ${currentUser.cover_position_y || 50}%`;
+                    const posX = (currentUser.cover_position_x !== undefined && currentUser.cover_position_x !== null) ? currentUser.cover_position_x : 50;
+                    const posY = (currentUser.cover_position_y !== undefined && currentUser.cover_position_y !== null) ? currentUser.cover_position_y : 50;
+                    heroCard.style.backgroundPosition = `${posX}% ${posY}%`;
+                    heroCard.style.backgroundSize = 'cover';
                     if (currentUser.cover_height) {
                         heroCard.style.minHeight = `${currentUser.cover_height}px`;
                     }
@@ -1169,11 +1180,16 @@ document.addEventListener('DOMContentLoaded', function () {
                 const currentStatus = card.getAttribute('data-friendship-status');
                 const newStatus = cData.friendship_status;
 
-                // 1. Update Foto Cover Banner & Posisi Y
+                // 1. Update Foto Cover Banner & Posisi
                 const coverEl = card.querySelector('.contact-grid-cover');
-                if (coverEl && cData.cover_bg_url) {
-                    coverEl.style.backgroundImage = `url("${cData.cover_bg_url}")`;
-                    coverEl.style.backgroundPosition = `${cData.cover_position_x || 50}% ${cData.cover_position_y || 50}%`;
+                if (coverEl) {
+                    if (cData.cover_bg_url) {
+                        coverEl.style.backgroundImage = `url("${cData.cover_bg_url}")`;
+                    }
+                    const posX = (cData.cover_position_x !== undefined && cData.cover_position_x !== null) ? cData.cover_position_x : 50;
+                    const posY = (cData.cover_position_y !== undefined && cData.cover_position_y !== null) ? cData.cover_position_y : 50;
+                    coverEl.style.backgroundPosition = `${posX}% ${posY}%`;
+                    coverEl.style.backgroundSize = 'cover';
                 }
 
                 // 1b. Update Overlay Ketebalan Warna & Efek Blur Cover
@@ -1192,6 +1208,11 @@ document.addEventListener('DOMContentLoaded', function () {
                     if (cData.motto) {
                         mottoEl.textContent = `"${cData.motto}"`;
                         mottoEl.setAttribute('title', cData.motto);
+                        if (cData.motto_color) {
+                            mottoEl.style.color = cData.motto_color;
+                            const isDark = ['#000000', '#111827', '#1f2937', '#0f172a', 'black'].includes(cData.motto_color.toLowerCase());
+                            mottoEl.style.textShadow = isDark ? '0 1px 5px rgba(255, 255, 255, 0.85)' : '0 1px 5px rgba(0, 0, 0, 0.85)';
+                        }
                     } else {
                         mottoEl.textContent = '';
                     }

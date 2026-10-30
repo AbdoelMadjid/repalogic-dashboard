@@ -168,6 +168,39 @@
                 </div>
                 <div class="card-body p-4">
                     <div class="timeline timeline-icon-bordered">
+                        <!-- Version 3.7.1 -->
+                        <div class="timeline-item d-flex align-items-stretch">
+                            <div class="timeline-dot">
+                                <i class="ti ti-tool fs-xl text-primary"></i>
+                            </div>
+                            <div class="timeline-content ps-3 pb-4 w-100">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
+                                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                                        <h5 class="fw-bold mb-0">v3.7.1</h5>
+                                        <span class="badge bg-success-subtle text-success fw-semibold fs-xs">Latest Release</span>
+                                        <span class="badge bg-success-subtle text-success border border-success-subtle fw-semibold fs-xs"><i class="ti ti-bug me-1"></i>Patch Release (Perbaikan Bug &amp; Optimasi)</span>
+                                        <span class="badge bg-secondary-subtle text-dark font-monospace fs-xs">Build: v3.7.1</span>
+                                    </div>
+                                    <span class="text-muted fs-13"><i class="ti ti-clock me-1"></i> 2026-10-30 14:45 WIB</span>
+                                </div>
+                                <h6 class="fw-semibold text-dark mb-2">Penyelarasan Sinkronisasi Sampul Banner Profil Pengguna, Navigasi Pintas Tab Terpadu Dashboard &amp; Akselerasi Menu Dropdown Pengguna Navbar</h6>
+                                <ul class="text-muted fs-14 mb-3 ps-3">
+                                    <li><strong class="text-dark">Sinkronisasi Otomatis Sampul Banner Profil (<code>profil-pengguna.js</code> &amp; <code>card-informasi-akun.blade.php</code>):</strong> Pembaruan kalkulasi posisi crop cover (<code>getCoverPreviewDimensions</code>) sehingga foto sampul pada kartu informasi akun langsung tersinkronisasi presisi saat halaman dibuka tanpa harus membuka tab pengaturan sampul terlebih dahulu. Dilengkapi image preloader rasio aspek serta penekanan transisi instan saat muat awal.</li>
+                                    <li><strong class="text-dark">Konsistensi Konfigurasi Sampul Multi-Modul (<code>dashboard.js</code>, <code>dashboard.blade.php</code>, <code>FriendshipController.php</code>, &amp; <code>messages.js</code>):</strong> Penerapan konfigurasi posisi sampul X/Y, motto hidup, warna motto, dan bayangan teks secara seragam pada hero banner dashboard, kartu grid Direktori Pengguna &amp; Jaringan Pertemanan, dan modal percakapan pesan. Memperbaiki bug nilai posisi <code>0%</code> (kiri/atas) yang sebelumnya terkoersi ke <code>50%</code>.</li>
+                                    <li><strong class="text-dark">Navigasi Pintas Tab Identitas &amp; KTP dari Dashboard (<code>dashboard.blade.php</code>):</strong> Tombol "Profil Saya" pada hero banner dan shortcut card dashboard kini langsung mengarahkan pengguna ke tab Identitas &amp; KTP (<code>#tab-ktp</code>) secara otomatis dengan URL tetap bersih (<code>history.replaceState</code> sesuai Rule 17).</li>
+                                    <li><strong class="text-dark">Optimalisasi Aksi Dropdown Pengguna Topbar (<code>simple-user-dropdown.blade.php</code>):</strong>
+                                        <ul class="ps-3 mt-1">
+                                            <li><strong>Profil Saya:</strong> Mengarahkan langsung ke tab Identitas &amp; KTP (<code>#tab-ktp</code>), dengan perpindahan instan tanpa reload halaman jika sedang berada di halaman profil pengguna.</li>
+                                            <li><strong>Notifikasi:</strong> Menutup dropdown pengguna dan memicu pembukaan dropdown notifikasi pada navbar (<code>#topbar-notif-toggle-btn</code>) disertai sinkronisasi data terkini (<code>window.fetchNotificationsSilently(true)</code>).</li>
+                                            <li><strong>Pengaturan Akun:</strong> Mengarahkan langsung ke tab Konfigurasi Akun (<code>#tab-konfigurasi</code>).</li>
+                                            <li><strong>Saldo:</strong> Item Saldo / Balance telah dihapus secara menyeluruh dari menu dropdown.</li>
+                                            <li><strong>Pusat Bantuan:</strong> Tautan dinonaktifkan sementara secara visual dan fungsional (<code>disabled pe-none</code>).</li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
                         <!-- Version 3.7.0 -->
                         <div class="timeline-item d-flex align-items-stretch">
                             <div class="timeline-dot">
@@ -177,7 +210,6 @@
                                 <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
                                     <div class="d-flex align-items-center gap-2 flex-wrap">
                                         <h5 class="fw-bold mb-0">v3.7.0</h5>
-                                        <span class="badge bg-success-subtle text-success fw-semibold fs-xs">Latest Release</span>
                                         <span class="badge bg-info-subtle text-info border border-info-subtle fw-semibold fs-xs"><i class="ti ti-sparkles me-1"></i>Minor Release (Fitur Baru &amp; Modul Tambahan)</span>
                                         <span class="badge bg-secondary-subtle text-dark font-monospace fs-xs">Build: v3.7.0</span>
                                     </div>

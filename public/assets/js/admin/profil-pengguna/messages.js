@@ -397,7 +397,8 @@ document.addEventListener('DOMContentLoaded', function() {
         const isOnline = btnSelect.getAttribute('data-user-online') === '1';
         const lastSeenHuman = btnSelect.getAttribute('data-user-last-seen') || 'Offline';
         const userCover = btnSelect.getAttribute('data-user-cover');
-        const userCoverPos = btnSelect.getAttribute('data-user-cover-pos') || '0';
+        const userCoverPosX = btnSelect.getAttribute('data-user-cover-pos-x') || '50';
+        const userCoverPosY = btnSelect.getAttribute('data-user-cover-pos-y') || btnSelect.getAttribute('data-user-cover-pos') || '50';
         const userMotto = btnSelect.getAttribute('data-user-motto') || '';
         const activeChatOnlineDot = document.getElementById('active-chat-online-dot');
         const activeChatStatus = document.getElementById('active-chat-status');
@@ -406,7 +407,8 @@ document.addEventListener('DOMContentLoaded', function() {
         const modalUserCover = document.getElementById('modal-user-cover');
         if (modalUserCover && userCover) {
             modalUserCover.style.backgroundImage = `url('${userCover}')`;
-            modalUserCover.style.backgroundPosition = `center ${userCoverPos}%`;
+            modalUserCover.style.backgroundPosition = `${userCoverPosX}% ${userCoverPosY}%`;
+            modalUserCover.style.backgroundSize = 'cover';
         }
         const modalUserAvatar = document.getElementById('modal-user-avatar');
         if (modalUserAvatar && userAvatar) {
@@ -733,9 +735,11 @@ document.addEventListener('DOMContentLoaded', function() {
                     if (document.getElementById('modal-user-avatar')) document.getElementById('modal-user-avatar').src = tu.avatar;
                     if (document.getElementById('modal-user-cover')) {
                         const coverUrl = tu.cover_bg_url || window.MessagesConfig?.defaultCover || '/assets/images/profile-bg.jpg';
-                        const coverPosY = (tu.cover_position_y !== undefined && tu.cover_position_y !== null) ? tu.cover_position_y : 0;
+                        const coverPosX = (tu.cover_position_x !== undefined && tu.cover_position_x !== null) ? tu.cover_position_x : 50;
+                        const coverPosY = (tu.cover_position_y !== undefined && tu.cover_position_y !== null) ? tu.cover_position_y : 50;
                         document.getElementById('modal-user-cover').style.backgroundImage = `url('${coverUrl}')`;
-                        document.getElementById('modal-user-cover').style.backgroundPosition = `center ${coverPosY}%`;
+                        document.getElementById('modal-user-cover').style.backgroundPosition = `${coverPosX}% ${coverPosY}%`;
+                        document.getElementById('modal-user-cover').style.backgroundSize = 'cover';
                     }
                     if (document.getElementById('modal-user-motto')) {
                         document.getElementById('modal-user-motto').textContent = `"${tu.motto || 'Setiap hari adalah kesempatan baru untuk belajar dan berkarya.'}"`;

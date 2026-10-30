@@ -5,6 +5,24 @@
     <link href="{{ asset('assets/css/admin/profil-pengguna.css') }}?v={{ filemtime(public_path('assets/css/admin/profil-pengguna.css')) }}" rel="stylesheet" type="text/css" />
     <script>
         try {
+            const urlParams = new URLSearchParams(window.location.search);
+            const queryTab = urlParams.get('tab');
+            const tabParamMap = {
+                'ktp': '#tab-ktp',
+                'identitas': '#tab-ktp',
+                'quick-edit': '#tab-quick-edit',
+                'cover-theme': '#tab-cover-theme',
+                'motto': '#tab-motto',
+                'konfigurasi': '#tab-konfigurasi',
+                'activity-logs': '#tab-activity-logs'
+            };
+            if (queryTab && tabParamMap[queryTab]) {
+                localStorage.setItem('repalogic_active_profile_tab', tabParamMap[queryTab]);
+                if (window.history && window.history.replaceState) {
+                    const cleanUrl = window.location.pathname;
+                    window.history.replaceState(null, '', cleanUrl);
+                }
+            }
             if (['#tab-ktp', '#tab-quick-edit', '#tab-cover-theme', '#tab-motto', '#tab-konfigurasi', '#tab-chat-settings', '#tab-notifications', '#tab-privacy-security', '#tab-activity-logs'].includes(localStorage.getItem('repalogic_active_profile_tab'))) {
                 document.documentElement.classList.add('profile-tab-restore-pending');
             }

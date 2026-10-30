@@ -21,7 +21,7 @@
     <div class="row mt-3 mb-4">
         <div class="col-12">
             <div class="card dashboard-hero-card border-0 shadow-sm position-relative overflow-hidden" id="dashboard-hero-banner"
-                style="min-height: {{ $user->cover_height }}px; background-image: url('{{ $user->cover_bg_url }}'); background-position: {{ $user->cover_position_x }}% {{ $user->cover_position_y }}%;">
+                style="min-height: {{ $user->cover_height }}px; background-image: url('{{ $user->cover_bg_url }}'); background-position: {{ $user->cover_position_x }}% {{ $user->cover_position_y }}%; background-size: cover;">
                 <!-- Dynamic Overlay Layer (Color, Opacity & Blur Synchronization) -->
                 <div class="position-absolute top-0 start-0 end-0 bottom-0 hero-overlay-layer" id="dashboard-hero-overlay"
                     style="background: linear-gradient(135deg, {{ $rgbaCover }}, {{ $rgbaTop }}); backdrop-filter: {{ $blurPx > 0 ? 'blur('.$blurPx.'px)' : 'none' }}; -webkit-backdrop-filter: {{ $blurPx > 0 ? 'blur('.$blurPx.'px)' : 'none' }}; pointer-events: none; z-index: 1;"></div>
@@ -124,7 +124,7 @@
                         <!-- 10. Tombol Profil Saya & Buka Chat -->
                         <div class="col-md-4 text-center text-md-end px-0 mt-3 mt-md-0">
                             <div class="d-inline-flex flex-wrap justify-content-center justify-content-md-end gap-2">
-                                <a href="{{ route('admin.profil-pengguna.index') }}" class="btn btn-sm btn-light text-dark fw-semibold px-3.5 py-1.5 rounded-pill shadow-sm">
+                                <a href="{{ route('admin.profil-pengguna.index', ['tab' => 'ktp']) }}" class="btn btn-sm btn-light text-dark fw-semibold px-3.5 py-1.5 rounded-pill shadow-sm btn-profile-my-link">
                                     <i class="ti ti-user me-1.5"></i>Profil Saya
                                 </a>
                                 <a href="{{ route('admin.profil-pengguna.messages.index') }}" class="btn btn-sm btn-primary bg-primary text-white fw-semibold px-3.5 py-1.5 rounded-pill shadow-sm">
@@ -410,7 +410,7 @@
                                 <div class="card card-h-100 border shadow-sm rounded-3 overflow-hidden mb-0 contact-grid-card">
                                     <!-- Cover Banner Background -->
                                     <div class="position-relative contact-grid-cover overflow-hidden"
-                                        style="height: 115px; background-image: url('{{ $cUser->cover_bg_url }}'); background-position: {{ $cUser->cover_position_x }}% {{ $cUser->cover_position_y }}%;">
+                                        style="height: 115px; background-image: url('{{ $cUser->cover_bg_url }}'); background-position: {{ $cUser->cover_position_x }}% {{ $cUser->cover_position_y }}%; background-size: cover;">
                                         <!-- Dynamic User-Configured Overlay Layer (Color, Opacity & Blur) -->
                                         <div class="position-absolute top-0 start-0 end-0 bottom-0 contact-grid-overlay-layer"
                                             style="background: linear-gradient(180deg, {{ $cRgbaCover }} 0%, {{ $cRgbaTop }} 100%); backdrop-filter: {{ $cBlurPx > 0 ? 'blur('.$cBlurPx.'px)' : 'none' }}; -webkit-backdrop-filter: {{ $cBlurPx > 0 ? 'blur('.$cBlurPx.'px)' : 'none' }}; pointer-events: none; z-index: 1;"></div>
@@ -533,8 +533,8 @@
                                         <!-- Smart Friendship & Chat Action Buttons -->
                                         <div class="d-flex gap-1.5 justify-content-center contact-action-wrapper" data-user-id="{{ $cUser->id }}">
                                             @if ($isMe)
-                                                <a href="{{ route('admin.profil-pengguna.index') }}"
-                                                    class="btn btn-sm btn-light border text-primary w-100 fw-semibold d-flex align-items-center justify-content-center gap-1">
+                                                <a href="{{ route('admin.profil-pengguna.index', ['tab' => 'ktp']) }}"
+                                                    class="btn btn-sm btn-light border text-primary w-100 fw-semibold d-flex align-items-center justify-content-center gap-1 btn-profile-my-link">
                                                     <i class="ti ti-user"></i> Profil Saya
                                                 </a>
                                             @elseif ($fStatus === 'friends')
@@ -1220,7 +1220,7 @@
                                     </a>
                                 </div>
                                 <div class="col-sm-6">
-                                    <a href="{{ route('admin.profil-pengguna.index') }}" class="quick-action-tile">
+                                    <a href="{{ route('admin.profil-pengguna.index', ['tab' => 'ktp']) }}" class="quick-action-tile btn-profile-my-link">
                                         <div class="quick-action-icon bg-success-subtle text-success">
                                             <i class="ti ti-id"></i>
                                         </div>
@@ -1385,7 +1385,7 @@
          cancelFriend: "{{ url('admin/friendships/cancel') }}",
          unfriend: "{{ url('admin/friendships/unfriend') }}",
          messagesIndex: "{{ route('admin.profil-pengguna.messages.index') }}",
-         profileIndex: "{{ route('admin.profil-pengguna.index') }}"
+         profileIndex: "{{ route('admin.profil-pengguna.index', ['tab' => 'ktp']) }}"
      },
      @if (auth()->user()->hasAnyRole(['superadmin', 'admin']))
          chartDates: @json($chartDates ?? []),

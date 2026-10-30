@@ -96,6 +96,7 @@ class FriendshipController extends Controller
                 'cover_opacity' => $u->cover_opacity ?? 60,
                 'cover_blur' => $u->cover_blur ?? 0,
                 'motto' => $u->motto ?? '',
+                'motto_color' => $u->motto_color ?: '#ffffff',
                 'pekerjaan' => $u->detail->pekerjaan ?? 'Belum diisi',
                 'telepon' => $u->detail->telepon ?? '',
                 'telepon_wa_url' => $u->detail->telepon_wa_url ?? '',
@@ -124,6 +125,7 @@ class FriendshipController extends Controller
             'cover_opacity' => $currentUser->cover_opacity ?? 60,
             'cover_blur' => $currentUser->cover_blur ?? 0,
             'motto' => $currentUser->motto ?? '',
+            'motto_color' => $currentUser->motto_color ?: '#ffffff',
             'login_count' => $currentUser->login_count ?? 0,
         ];
 

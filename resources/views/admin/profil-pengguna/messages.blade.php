@@ -42,7 +42,9 @@
                                     <a href="javascript:void(0);" data-user-id="{{ $c['id'] }}"
                                         data-user-name="{{ $c['name'] }}" data-user-avatar="{{ $c['avatar'] }}"
                                         data-user-cover="{{ $c['cover_bg_url'] ?? asset('assets/images/profile-bg.jpg') }}"
-                                        data-user-cover-pos="{{ $c['cover_position_y'] ?? 0 }}"
+                                        data-user-cover-pos="{{ $c['cover_position_y'] ?? 50 }}"
+                                        data-user-cover-pos-x="{{ $c['cover_position_x'] ?? 50 }}"
+                                        data-user-cover-pos-y="{{ $c['cover_position_y'] ?? 50 }}"
                                         data-user-motto="{{ $c['motto'] ?? '' }}"
                                         data-user-role="{{ $c['role_name'] }}"
                                         data-user-online="{{ !empty($c['is_online']) ? '1' : '0' }}"
@@ -93,7 +95,9 @@
                                     <a href="javascript:void(0);" data-user-id="{{ $c['id'] }}"
                                         data-user-name="{{ $c['name'] }}" data-user-avatar="{{ $c['avatar'] }}"
                                         data-user-cover="{{ $c['cover_bg_url'] ?? asset('assets/images/profile-bg.jpg') }}"
-                                        data-user-cover-pos="{{ $c['cover_position_y'] ?? 0 }}"
+                                        data-user-cover-pos="{{ $c['cover_position_y'] ?? 50 }}"
+                                        data-user-cover-pos-x="{{ $c['cover_position_x'] ?? 50 }}"
+                                        data-user-cover-pos-y="{{ $c['cover_position_y'] ?? 50 }}"
                                         data-user-motto="{{ $c['motto'] ?? '' }}"
                                         data-user-role="{{ $c['role_name'] }}"
                                         data-user-online="{{ !empty($c['is_online']) ? '1' : '0' }}"
@@ -751,7 +755,7 @@
             <div class="modal-content border-0 shadow-lg overflow-hidden">
                 <!-- TOP COVER BANNER WITH FOTO SAMPUL PENGGUNA -->
                 <div id="modal-user-cover" class="position-relative overflow-hidden user-detail-cover"
-                    style="height: 140px; background-image: url('{{ $activeUser ? $activeUser->cover_bg_url : asset('assets/images/profile-bg.jpg') }}'); background-size: cover; background-position: center {{ $activeUser ? $activeUser->cover_position_y : 0 }}%;">
+                    style="height: 140px; background-image: url('{{ $activeUser ? $activeUser->cover_bg_url : asset('assets/images/profile-bg.jpg') }}'); background-size: cover; background-position: {{ $activeUser ? $activeUser->cover_position_x : 50 }}% {{ $activeUser ? $activeUser->cover_position_y : 50 }}%;">
                     <div class="position-absolute top-0 start-0 end-0 bottom-0 d-flex justify-content-between align-items-start p-3 user-detail-cover-overlay"
                         style="background: linear-gradient(180deg, rgba(15,23,42,0.7) 0%, rgba(15,23,42,0.2) 60%, rgba(15,23,42,0.8) 100%);">
                         <div class="d-flex align-items-center gap-1.5 text-white">

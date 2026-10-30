@@ -17,6 +17,7 @@
     <div class="card-body pt-0">
         <article class="card card-out-of-container border-top-0" style="margin-top: 0 !important;">
             <div class="position-relative card-side-img overflow-hidden rounded-top d-flex align-items-center justify-content-center text-center p-3" id="main-header-banner"
+                data-cover-pos-x="{{ $user->cover_position_x }}" data-cover-pos-y="{{ $user->cover_position_y }}"
                 style="height: 180px; background-image: url('{{ $user->cover_bg_url }}'); background-position: {{ $user->cover_position_x }}% {{ $user->cover_position_y }}%; background-size: cover;">
                 <div class="position-absolute top-0 start-0 end-0 bottom-0 rounded-top hero-overlay-layer" id="main-header-overlay"
                     style="background: linear-gradient(135deg, {{ $rgbaCover }}, {{ $rgbaTop }}); backdrop-filter: {{ $blurPx > 0 ? 'blur('.$blurPx.'px)' : 'none' }}; -webkit-backdrop-filter: {{ $blurPx > 0 ? 'blur('.$blurPx.'px)' : 'none' }}; pointer-events: none;">

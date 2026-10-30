@@ -339,34 +339,97 @@ function initProfilPengguna() {
         syncProfileCoverCrop();
     }
 
+    let isInitialCoverSyncDone = false;
+    let cachedCoverImageNaturalWidth = 0;
+    let cachedCoverImageNaturalHeight = 0;
+
+    function getCoverPreviewDimensions() {
+        let width = coverPreview?.clientWidth || coverPreviewContainer?.clientWidth || 0;
+        let height = coverPreview?.clientHeight || coverPreviewContainer?.clientHeight || 0;
+
+        if (!width) {
+            // When tab-cover-theme is hidden, dynamically resolve width from active tab card-body or tab-content
+            const activeCardBody = document.querySelector('#profileTabsContent .tab-pane.active .card-body')
+                || document.querySelector('#profileTabsContent .tab-pane.show .card-body')
+                || document.querySelector('#profileTabsContent .card-body');
+            if (activeCardBody && activeCardBody.clientWidth > 0) {
+                width = activeCardBody.clientWidth;
+            } else {
+                const profileTabsContent = document.getElementById('profileTabsContent');
+                if (profileTabsContent && profileTabsContent.clientWidth > 0) {
+                    width = Math.max(0, profileTabsContent.clientWidth - 32);
+                } else {
+                    const mainContainer = document.querySelector('.col-xl-8.col-lg-7');
+                    if (mainContainer && mainContainer.clientWidth > 0) {
+                        width = Math.max(0, mainContainer.clientWidth - 48);
+                    }
+                }
+            }
+        }
+
+        if (!height) {
+            height = 180;
+        }
+
+        return { width, height };
+    }
+
     function syncProfileCoverCrop() {
-        if (!coverPreview || !coverPreviewContainer || !mainHeaderBanner || !coverPreview.naturalWidth || !coverPreview.naturalHeight) return;
+        if (!mainHeaderBanner) return;
 
-        const imageWidth = coverPreview.naturalWidth;
-        const imageHeight = coverPreview.naturalHeight;
-        const previewWidth = coverPreview.clientWidth;
-        const previewHeight = coverPreview.clientHeight;
-        const bannerWidth = mainHeaderBanner.clientWidth;
-        const bannerHeight = mainHeaderBanner.clientHeight;
-        if (!previewWidth || !previewHeight || !bannerWidth || !bannerHeight) return;
+        let imgWidth = cachedCoverImageNaturalWidth || coverPreview?.naturalWidth || 0;
+        let imgHeight = cachedCoverImageNaturalHeight || coverPreview?.naturalHeight || 0;
 
-        const positionX = (parseInt(coverPosXRange?.value ?? '50', 10) || 0) / 100;
-        const positionY = (parseInt(coverPosRange?.value ?? '50', 10) || 0) / 100;
-        const previewScale = Math.max(previewWidth / imageWidth, previewHeight / imageHeight);
-        const previewCropX = Math.max(0, imageWidth - previewWidth / previewScale) * positionX;
-        const previewCropY = Math.max(0, imageHeight - previewHeight / previewScale) * positionY;
-        const minBannerScale = Math.max(bannerWidth / imageWidth, bannerHeight / imageHeight);
+        if (!imgWidth || !imgHeight) {
+            const coverSrc = coverPreview?.src || window.ProfilPenggunaConfig?.settings?.cover_bg_url;
+            if (coverSrc) {
+                const preloadImg = new Image();
+                preloadImg.onload = function() {
+                    cachedCoverImageNaturalWidth = preloadImg.naturalWidth;
+                    cachedCoverImageNaturalHeight = preloadImg.naturalHeight;
+                    syncProfileCoverCrop();
+                };
+                preloadImg.src = coverSrc;
+            }
+            return;
+        }
+
+        const { width: previewWidth, height: previewHeight } = getCoverPreviewDimensions();
+        const bannerWidth = mainHeaderBanner.clientWidth || mainHeaderBanner.parentElement?.clientWidth || 0;
+        const bannerHeight = mainHeaderBanner.clientHeight || 180;
+        if (!previewWidth || !previewHeight || !bannerWidth || !bannerHeight) {
+            requestAnimationFrame(syncProfileCoverCrop);
+            return;
+        }
+
+        const positionX = (parseInt(coverPosXRange?.value ?? mainHeaderBanner.getAttribute('data-cover-pos-x') ?? window.ProfilPenggunaConfig?.settings?.cover_position_x ?? '50', 10) || 0) / 100;
+        const positionY = (parseInt(coverPosRange?.value ?? mainHeaderBanner.getAttribute('data-cover-pos-y') ?? window.ProfilPenggunaConfig?.settings?.cover_position_y ?? '50', 10) || 0) / 100;
+
+        const previewScale = Math.max(previewWidth / imgWidth, previewHeight / imgHeight);
+        const previewCropX = Math.max(0, imgWidth - previewWidth / previewScale) * positionX;
+        const previewCropY = Math.max(0, imgHeight - previewHeight / previewScale) * positionY;
+        const minBannerScale = Math.max(bannerWidth / imgWidth, bannerHeight / imgHeight);
         const scaleForMatchingCrop = Math.max(
-            bannerWidth / Math.max(1, imageWidth - previewCropX),
-            bannerHeight / Math.max(1, imageHeight - previewCropY)
+            bannerWidth / Math.max(1, imgWidth - previewCropX),
+            bannerHeight / Math.max(1, imgHeight - previewCropY)
         );
         const bannerScale = Math.max(minBannerScale, scaleForMatchingCrop);
-        const backgroundHeight = imageHeight * bannerScale;
+        const backgroundHeight = imgHeight * bannerScale;
         const backgroundOffsetX = previewCropX * bannerScale;
         const backgroundOffsetY = previewCropY * bannerScale;
 
-        mainHeaderBanner.style.backgroundSize = `auto ${backgroundHeight}px`;
-        mainHeaderBanner.style.backgroundPosition = `-${backgroundOffsetX}px -${backgroundOffsetY}px`;
+        if (!isInitialCoverSyncDone) {
+            const currentTransition = mainHeaderBanner.style.transition;
+            mainHeaderBanner.style.transition = 'none';
+            mainHeaderBanner.style.backgroundSize = `auto ${backgroundHeight}px`;
+            mainHeaderBanner.style.backgroundPosition = `-${backgroundOffsetX}px -${backgroundOffsetY}px`;
+            void mainHeaderBanner.offsetWidth; // Force reflow
+            mainHeaderBanner.style.transition = currentTransition;
+            isInitialCoverSyncDone = true;
+        } else {
+            mainHeaderBanner.style.backgroundSize = `auto ${backgroundHeight}px`;
+            mainHeaderBanner.style.backgroundPosition = `-${backgroundOffsetX}px -${backgroundOffsetY}px`;
+        }
     }
 
     // Color Input
@@ -464,17 +527,37 @@ function initProfilPengguna() {
                     if (coverPreview) coverPreview.src = evt.target.result;
                     if (mainHeaderBanner) mainHeaderBanner.style.backgroundImage = 'url("' + evt.target.result + '")';
                     if (mottoPreviewContainer) mottoPreviewContainer.style.backgroundImage = 'url("' + evt.target.result + '")';
-                    if (coverPreview) coverPreview.onload = syncProfileCoverCrop;
-                    syncProfileCoverCrop();
+                    cachedCoverImageNaturalWidth = 0;
+                    cachedCoverImageNaturalHeight = 0;
+                    const newImg = new Image();
+                    newImg.onload = function() {
+                        cachedCoverImageNaturalWidth = newImg.naturalWidth;
+                        cachedCoverImageNaturalHeight = newImg.naturalHeight;
+                        syncProfileCoverCrop();
+                    };
+                    newImg.src = evt.target.result;
                 };
                 reader.readAsDataURL(file);
             }
         });
     }
 
-    if (coverPreview) coverPreview.addEventListener('load', syncProfileCoverCrop);
+    if (coverPreview) {
+        if (coverPreview.complete && coverPreview.naturalWidth > 0) {
+            cachedCoverImageNaturalWidth = coverPreview.naturalWidth;
+            cachedCoverImageNaturalHeight = coverPreview.naturalHeight;
+        }
+        coverPreview.addEventListener('load', function() {
+            cachedCoverImageNaturalWidth = coverPreview.naturalWidth;
+            cachedCoverImageNaturalHeight = coverPreview.naturalHeight;
+            syncProfileCoverCrop();
+        });
+    }
+
     window.addEventListener('resize', syncProfileCoverCrop);
     syncProfileCoverCrop();
+    requestAnimationFrame(syncProfileCoverCrop);
+    setTimeout(syncProfileCoverCrop, 100);
 
     // Initial sync
     // =========================================================================
@@ -1167,9 +1250,7 @@ function initProfilPengguna() {
                     if (target) {
                         localStorage.setItem(activeTabKey, target);
                     }
-                    if (target === '#tab-cover-theme') {
-                        requestAnimationFrame(syncProfileCoverCrop);
-                    }
+                    requestAnimationFrame(syncProfileCoverCrop);
                     if (!isTabClickScrolling) {
                         scrollToTabContentAnchor();
                     }
