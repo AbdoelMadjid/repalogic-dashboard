@@ -1,12 +1,12 @@
 # 🌐 Dokumentasi Arsitektur & Operasional Sistem Bilingual (Modular Internationalization i18n)
 
-> **Status Modul:** Production-Ready (Enterprise Grade Modular Architecture)  
-> **Lokasi File Dokumentasi:** `docs/arsitektur_dan_operasional_bilingual.md`  
-> **Route URL:** `/admin/dukunganaplikasi/translation`  
-> **Controller:** [`App\Http\Controllers\Admin\DukunganAplikasi\TranslationController`](../app/Http/Controllers/Admin/DukunganAplikasi/TranslationController.php)  
-> **Aset Terpisah (Rule 15):** [`public/assets/css/admin/dukunganaplikasi/translation.css`](../public/assets/css/admin/dukunganaplikasi/translation.css) & [`public/assets/js/admin/dukunganaplikasi/translation.js`](../public/assets/js/admin/dukunganaplikasi/translation.js)  
-> **Direktori Kamus Modular:** `public/assets/data/translations/id/` & `public/assets/data/translations/en/`  
-> **Terakhir Diperbarui:** 30 September 2026 09:25 WIB  
+> **Status Modul:** Implementasi tersedia; akses CRUD terikat permission server-side; kesiapan produksi belum dinilai ulang
+> **Lokasi File Dokumentasi:** `docs/arsitektur_dan_operasional_bilingual.md`
+> **Route URL:** `/admin/dukunganaplikasi/translation`
+> **Controller:** [`App\Http\Controllers\Admin\DukunganAplikasi\TranslationController`](../app/Http/Controllers/Admin/DukunganAplikasi/TranslationController.php)
+> **Aset Terpisah (Rule 15):** [`public/assets/css/admin/dukunganaplikasi/translation.css`](../public/assets/css/admin/dukunganaplikasi/translation.css) & [`public/assets/js/admin/dukunganaplikasi/translation.js`](../public/assets/js/admin/dukunganaplikasi/translation.js)
+> **Direktori Kamus Modular:** `public/assets/data/translations/id/` & `public/assets/data/translations/en/`
+> **Terakhir Diperbarui:** 01 November 2026 20:58 WIB
 
 ---
 
@@ -15,6 +15,8 @@
 Modul **Sistem Bilingual (*Modular Internationalization & Translation Engine*)** pada REPALOGIC Dashboard dirancang menggunakan pendekatan **Domain-Driven Modular Translation Dictionaries** dua arah (Bahasa Indonesia `ID` dan Bahasa Inggris `EN`).
 
 Sistem ini memungkinkan alih bahasa antarmuka secara **100% dinamis dan instan tanpa reload halaman** (*zero page reload*) pada seluruh elemen navigasi sidebar, judul modul, header grup, dan label komponen dengan memanfaatkan pasangan **Atribut `data-lang`**, **Kamus JSON Terjemahan Modular**, serta **Pre-Hydration Anti-Flicker**.
+
+**Kontrol akses operasional (v3.7.3):** pengelolaan kamus melalui `TranslationController` memeriksa permission `read`, `create`, `update`, dan `delete` untuk target `dukunganaplikasi/translation` di server. Loader kamus untuk antarmuka tetap membaca berkas terjemahan yang diperlukan.
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────────────────────────┐
@@ -75,7 +77,7 @@ Saat pengguna berpindah bahasa pada dropdown Topbar, sistem mengeksekusi pemuata
 flowchart TD
     A["Pengguna Klik Bendera Topbar: ID / EN"] --> B["I18nManager.setLanguage"]
     B --> C["Promise.all: Request 6 Berkas JSON Modular Paralel"]
-    
+
     C --> D1["fetch id/sidebar_template.json"]
     C --> D2["fetch id/sidebar_menu.json"]
     C --> D3["fetch id/topbar.json"]
@@ -198,5 +200,5 @@ Dilengkapi:
 
 ---
 
-> 📌 **Dokumentasi ini dikelola secara resmi oleh Tim Pengembang REPALOGIC Dashboard.**  
+> 📌 **Dokumentasi ini dikelola secara resmi oleh Tim Pengembang REPALOGIC Dashboard.**
 > *Sistem Bilingual telah sepenuhnya termodularisasi dan siap digunakan untuk kebutuhan multi-bahasa skala enterprise.*

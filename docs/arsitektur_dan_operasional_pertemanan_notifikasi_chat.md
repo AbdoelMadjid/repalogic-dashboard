@@ -1,15 +1,16 @@
 # 🤝 Dokumentasi Arsitektur & Operasional Fitur Pertemanan, Notifikasi & Chat
 
-> **Status Modul:** Production-Ready (Enterprise Grade Modular Architecture)  
-> **Lokasi File Dokumentasi:** `docs/arsitektur_dan_operasional_pertemanan_notifikasi_chat.md`  
-> **Route URL:**  
-> - Pertemanan & Likes: `/admin/friendships/*`  
-> - Notifikasi Topbar: `/admin/notifications/*`  
-> - Obrolan & Chat: `/admin/profil-pengguna/messages/*`  
-> **Aset Terpisah (Rule 15):**  
-> - Dashboard Social Hub: [`public/assets/css/admin/dashboard.css`](../public/assets/css/admin/dashboard.css) & [`public/assets/js/admin/dashboard.js`](../public/assets/js/admin/dashboard.js)  
-> - Chat & Messages: [`public/assets/css/admin/profil-pengguna/messages.css`](../public/assets/css/admin/profil-pengguna/messages.css) & [`public/assets/js/admin/profil-pengguna/messages.js`](../public/assets/js/admin/profil-pengguna/messages.js)  
-> **Terakhir Diperbarui:** 04 September 2026 09:22 WIB  
+> **Pembaruan keamanan v3.7.3:** endpoint riwayat sosial hanya mengembalikan riwayat pertemanan antara pengguna login dan profil target. Riwayat pesan mengikuti scope `visibleTo()`. Riwayat perubahan media hanya dikirim kepada pemilik profil atau superadmin.
+> **Status Modul:** Implementasi tersedia; riwayat sosial dibatasi pada relasi yang relevan; kesiapan produksi belum dinilai ulang
+> **Lokasi File Dokumentasi:** `docs/arsitektur_dan_operasional_pertemanan_notifikasi_chat.md`
+> **Route URL:**
+> - Pertemanan & Likes: `/admin/friendships/*`
+> - Notifikasi Topbar: `/admin/notifications/*`
+> - Obrolan & Chat: `/admin/profil-pengguna/messages/*`
+> **Aset Terpisah (Rule 15):**
+> - Dashboard Social Hub: [`public/assets/css/admin/dashboard.css`](../public/assets/css/admin/dashboard.css) & [`public/assets/js/admin/dashboard.js`](../public/assets/js/admin/dashboard.js)
+> - Chat & Messages: [`public/assets/css/admin/profil-pengguna/messages.css`](../public/assets/css/admin/profil-pengguna/messages.css) & [`public/assets/js/admin/profil-pengguna/messages.js`](../public/assets/js/admin/profil-pengguna/messages.js)
+> **Terakhir Diperbarui:** 01 November 2026 20:58 WIB
 
 ---
 
@@ -153,7 +154,7 @@ flowchart TD
 ### 3.1 Alur Notifikasi Ajakan Berteman Masuk
 1. Ketika **User A** mengirimkan ajakan berteman ke **User B**, data tersimpan di tabel `friendships` dengan `status = 'pending'`.
 2. Servis [`NotificationService::getNotifications()`](../app/Services/NotificationService.php) mendeteksi ajakan masuk untuk User B.
-3. Poller topbar (`GET /admin/notifications/poll`) merender item notifikasi ber-badge `Ajakan Berteman` dengan tautan deep link:  
+3. Poller topbar (`GET /admin/notifications/poll`) merender item notifikasi ber-badge `Ajakan Berteman` dengan tautan deep link:
    `route('dashboard', ['contact_search' => $sender->name, 'filter' => 'incoming'])`.
 4. Jika User B sedang berada di halaman Dashboard, klik pada notifikasi akan **diintersepsi secara mulus** oleh JavaScript:
    - Filter kartu otomatis beralih ke tab **Ajakan Masuk (`incoming`)**.
@@ -301,5 +302,5 @@ Kartu pengguna pada dashboard diurutkan secara otomatis berdasarkan prioritas:
 
 ---
 
-> 📌 **Dokumentasi ini dikelola secara resmi oleh Tim Pengembang REPALOGIC Dashboard.**  
+> 📌 **Dokumentasi ini dikelola secara resmi oleh Tim Pengembang REPALOGIC Dashboard.**
 > *Setiap pembaruan skema database `friendships`, endpoint notifikasi, atau alur UI wajib memperbarui berkas ini.*

@@ -7,6 +7,7 @@ use App\Http\Requests\Admin\DukunganAplikasi\MenuRequest;
 use App\Models\Admin\DukunganAplikasi\Menu;
 use App\Traits\HasMenuPermission;
 use App\Traits\HasNotification;
+use App\Traits\AuthorizesMenuPermissions;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Spatie\Permission\Models\Permission;
@@ -16,13 +17,14 @@ use Yajra\DataTables\Facades\DataTables;
 
 class MenuController extends Controller
 {
-    use HasNotification, HasMenuPermission;
+    use HasNotification, HasMenuPermission, AuthorizesMenuPermissions;
 
     /**
      * Display a listing of the menus (Supports Yajra DataTables AJAX & standard view).
      */
     public function index(Request $request)
     {
+        $this->authorizeMenuPermission('read', 'dukunganaplikasi/menu');
         if ($request->ajax() && $request->has('draw')) {
             $menus = Menu::with(['parent', 'subMenus.permissions.roles', 'permissions.roles'])
                 ->orderBy('orders', 'asc')
@@ -121,6 +123,7 @@ class MenuController extends Controller
      */
     public function create()
     {
+        $this->authorizeMenuPermission('create', 'dukunganaplikasi/menu');
         return redirect()->route('admin.dukunganaplikasi.menu.index');
     }
 
@@ -129,6 +132,7 @@ class MenuController extends Controller
      */
     public function store(MenuRequest $request)
     {
+        $this->authorizeMenuPermission('create', 'dukunganaplikasi/menu');
         $validated = $request->validated();
         $validated['active'] = $request->has('active') ? 1 : 0;
         $validated['orders'] = $validated['orders'] ?? 0;
@@ -149,6 +153,7 @@ class MenuController extends Controller
      */
     public function edit(Menu $menu)
     {
+        $this->authorizeMenuPermission('read', 'dukunganaplikasi/menu');
         return redirect()->route('admin.dukunganaplikasi.menu.index');
     }
 
@@ -157,6 +162,7 @@ class MenuController extends Controller
      */
     public function update(MenuRequest $request, Menu $menu)
     {
+        $this->authorizeMenuPermission('update', 'dukunganaplikasi/menu');
         $validated = $request->validated();
         $validated['active'] = $request->has('active') ? 1 : 0;
         $validated['orders'] = $validated['orders'] ?? 0;
@@ -177,6 +183,7 @@ class MenuController extends Controller
      */
     public function destroy(Menu $menu)
     {
+        $this->authorizeMenuPermission('delete', 'dukunganaplikasi/menu');
         $menu->delete();
 
         $this->notifySuccess('Menu berhasil dihapus.');
@@ -189,6 +196,7 @@ class MenuController extends Controller
      */
     public function toggleStatus(Request $request)
     {
+        $this->authorizeMenuPermission('update', 'dukunganaplikasi/menu');
         $request->validate([
             'type' => 'required|in:category,parent,submenu',
             'active' => 'required|boolean',
@@ -263,6 +271,7 @@ class MenuController extends Controller
      */
     public function reorder(Request $request)
     {
+        $this->authorizeMenuPermission('update', 'dukunganaplikasi/menu');
         $request->validate([
             'type' => 'required|in:category,parent,submenu',
             'items' => 'required|array',

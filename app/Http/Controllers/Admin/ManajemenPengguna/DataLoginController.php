@@ -6,18 +6,20 @@ use App\Http\Controllers\Controller;
 use App\Models\Admin\ManajemenPengguna\UserLogin;
 use App\Models\User;
 use App\Traits\HasNotification;
+use App\Traits\AuthorizesMenuPermissions;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class DataLoginController extends Controller
 {
-    use HasNotification;
+    use HasNotification, AuthorizesMenuPermissions;
 
     /**
      * Tampilkan data riwayat login dan daftar pengguna yang login hari ini.
      */
     public function index(Request $request)
     {
+        $this->authorizeMenuPermission('read', 'manajemenpengguna/data-login');
         $period = $request->input('period', 'all');
         $userId = $request->input('user_id');
         $searchTerm = $request->input('search');
@@ -122,6 +124,7 @@ class DataLoginController extends Controller
      */
     public function show($id)
     {
+        $this->authorizeMenuPermission('read', 'manajemenpengguna/data-login');
         $login = UserLogin::with(['user.roles'])->findOrFail($id);
         $user = $login->user;
 
@@ -157,6 +160,7 @@ class DataLoginController extends Controller
      */
     public function destroy($id)
     {
+        $this->authorizeMenuPermission('delete', 'manajemenpengguna/data-login');
         $login = UserLogin::findOrFail($id);
         $userName = $login->user?->name ?? 'Pengguna';
         $loginTime = $login->login_at?->format('d/m/Y H:i') ?? '';
@@ -173,6 +177,7 @@ class DataLoginController extends Controller
      */
     public function clearOldLogs(Request $request)
     {
+        $this->authorizeMenuPermission('delete', 'manajemenpengguna/data-login');
         $days = (int) $request->input('days', 90);
         if ($days < 7) {
             $days = 7;

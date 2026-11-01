@@ -353,13 +353,27 @@ class FiturAplikasiController extends Controller
             ], 403);
         }
 
-        $request->validate([
-            'key' => 'required|string',
-            'value' => 'nullable',
-        ]);
+        $allowedSettings = [
+            'idle_timeout_minutes' => ['required', 'integer', 'min:1', 'max:1440'],
+            'maintenance_mode' => ['required', 'boolean'],
+            'maintenance_message' => ['required', 'string', 'max:1000'],
+            'rate_limit_attempts' => ['required', 'integer', 'min:3', 'max:20'],
+            'auto_user_approval' => ['required', 'boolean'],
+            'new_device_alert' => ['required', 'boolean'],
+            'polling_interval' => ['required', 'integer', 'min:5', 'max:300'],
+            'sound_notification' => ['required', 'boolean'],
+            'toast_notification' => ['required', 'boolean'],
+        ];
 
-        $key = $request->input('key');
-        $value = $request->input('value');
+        $validatedKey = $request->validate([
+            'key' => ['required', 'string', 'in:' . implode(',', array_keys($allowedSettings))],
+        ])['key'];
+        $validatedValue = $request->validate([
+            'value' => $allowedSettings[$validatedKey],
+        ])['value'];
+
+        $key = $validatedKey;
+        $value = $validatedValue;
 
         AppSetting::set($key, $value);
 

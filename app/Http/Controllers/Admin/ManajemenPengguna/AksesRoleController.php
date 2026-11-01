@@ -7,13 +7,14 @@ use App\Http\Requests\Admin\ManajemenPengguna\AksesRoleRequest;
 use App\Models\Admin\DukunganAplikasi\Menu;
 use App\Models\Admin\ManajemenPengguna\Permission;
 use App\Traits\HasNotification;
+use App\Traits\AuthorizesMenuPermissions;
 use Illuminate\Http\Request;
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\PermissionRegistrar;
 
 class AksesRoleController extends Controller
 {
-    use HasNotification;
+    use HasNotification, AuthorizesMenuPermissions;
 
     /**
      * Display a listing of roles and their assigned Spatie permissions.
@@ -21,6 +22,7 @@ class AksesRoleController extends Controller
      */
     public function index(Request $request)
     {
+        $this->authorizeMenuPermission('read', 'manajemenpengguna/akses-role');
         if ($request->ajax() && $request->has('draw')) {
             $roles = Role::withCount(['permissions', 'users'])->with('permissions')->get();
 
@@ -105,6 +107,7 @@ class AksesRoleController extends Controller
      */
     public function show($id)
     {
+        $this->authorizeMenuPermission('read', 'manajemenpengguna/akses-role');
         return redirect()->route('admin.manajemenpengguna.akses-role.index');
     }
 
@@ -113,9 +116,12 @@ class AksesRoleController extends Controller
      */
     public function update(AksesRoleRequest $request, $id)
     {
+        $this->authorizeMenuPermission('update', 'manajemenpengguna/akses-role');
         $role = Role::findOrFail($id);
+        $this->guardPrivilegedRole($role->name);
         $validated = $request->validated();
         $selectedPermissions = $validated['permissions'] ?? [];
+        $this->guardGrantedPermissions($selectedPermissions);
 
         $role->syncPermissions($selectedPermissions);
 
@@ -131,7 +137,9 @@ class AksesRoleController extends Controller
      */
     public function destroy($id)
     {
+        $this->authorizeMenuPermission('delete', 'manajemenpengguna/akses-role');
         $role = Role::findOrFail($id);
+        $this->guardPrivilegedRole($role->name);
 
         if ($role->name === 'superadmin') {
             $this->notifyError("Hak akses untuk role Superadmin tidak dapat dikosongkan.");
@@ -145,5 +153,23 @@ class AksesRoleController extends Controller
         $this->notifySuccess("Seluruh Hak Akses untuk role \"{$role->name}\" berhasil dikosongkan.");
 
         return redirect()->route('admin.manajemenpengguna.akses-role.index');
+    }
+
+    private function guardPrivilegedRole(string $roleName): void
+    {
+        if (in_array(strtolower($roleName), ['admin', 'superadmin'], true) && ! auth()->user()->hasRole('superadmin')) {
+            abort(403, 'Hanya superadmin yang dapat mengubah akses role administrator.');
+        }
+    }
+
+    private function guardGrantedPermissions(array $permissions): void
+    {
+        if (auth()->user()->hasRole('superadmin')) {
+            return;
+        }
+
+        foreach ($permissions as $permission) {
+            abort_unless(auth()->user()->can($permission), 403, 'Anda tidak dapat memberikan permission yang tidak dimiliki.');
+        }
     }
 }

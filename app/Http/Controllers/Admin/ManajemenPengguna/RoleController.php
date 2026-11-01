@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\ManajemenPengguna\RoleRequest;
 use App\Models\Admin\ManajemenPengguna\ActivityLog;
 use App\Traits\HasNotification;
+use App\Traits\AuthorizesMenuPermissions;
 use Illuminate\Http\Request;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
@@ -14,13 +15,14 @@ use Yajra\DataTables\Facades\DataTables;
 
 class RoleController extends Controller
 {
-    use HasNotification;
+    use HasNotification, AuthorizesMenuPermissions;
 
     /**
      * Display a listing of roles (Supports Yajra DataTables AJAX & standard view).
      */
     public function index(Request $request)
     {
+        $this->authorizeMenuPermission('read', 'manajemenpengguna/role');
         if ($request->ajax() && $request->has('draw')) {
             $roles = Role::withCount(['permissions', 'users'])->get();
 
@@ -105,6 +107,7 @@ class RoleController extends Controller
      */
     public function create()
     {
+        $this->authorizeMenuPermission('create', 'manajemenpengguna/role');
         return redirect()->route('admin.manajemenpengguna.role.index');
     }
 
@@ -113,7 +116,10 @@ class RoleController extends Controller
      */
     public function store(RoleRequest $request)
     {
+        $this->authorizeMenuPermission('create', 'manajemenpengguna/role');
         $validated = $request->validated();
+        $this->guardPrivilegedRole($validated['name']);
+        $this->guardGrantedPermissions($request->input('permissions', []));
 
         $role = Role::create([
             'name' => strtolower(trim($validated['name'])),
@@ -150,6 +156,7 @@ class RoleController extends Controller
      */
     public function edit(Role $role)
     {
+        $this->authorizeMenuPermission('read', 'manajemenpengguna/role');
         return redirect()->route('admin.manajemenpengguna.role.index');
     }
 
@@ -158,7 +165,11 @@ class RoleController extends Controller
      */
     public function update(RoleRequest $request, Role $role)
     {
+        $this->authorizeMenuPermission('update', 'manajemenpengguna/role');
         $validated = $request->validated();
+        $this->guardPrivilegedRole($role->name);
+        $this->guardPrivilegedRole($validated['name']);
+        $this->guardGrantedPermissions($request->input('permissions', []));
         $oldName = $role->name;
 
         $role->update([
@@ -193,6 +204,8 @@ class RoleController extends Controller
      */
     public function destroy(Role $role)
     {
+        $this->authorizeMenuPermission('delete', 'manajemenpengguna/role');
+        $this->guardPrivilegedRole($role->name);
         if ($role->name === 'superadmin') {
             $this->notifySwal("Role Superadmin tidak dapat dihapus.", "Gagal Hapus", "error");
             return redirect()->route('admin.manajemenpengguna.role.index');
@@ -217,5 +230,23 @@ class RoleController extends Controller
         $this->notifySuccess("Role \"{$roleName}\" berhasil dihapus.");
 
         return redirect()->route('admin.manajemenpengguna.role.index');
+    }
+
+    private function guardPrivilegedRole(string $roleName): void
+    {
+        if (in_array(strtolower($roleName), ['admin', 'superadmin'], true) && ! auth()->user()->hasRole('superadmin')) {
+            abort(403, 'Hanya superadmin yang dapat mengelola role administrator.');
+        }
+    }
+
+    private function guardGrantedPermissions(array $permissions): void
+    {
+        if (auth()->user()->hasRole('superadmin')) {
+            return;
+        }
+
+        foreach ($permissions as $permission) {
+            abort_unless(auth()->user()->can($permission), 403, 'Anda tidak dapat memberikan permission yang tidak dimiliki.');
+        }
     }
 }

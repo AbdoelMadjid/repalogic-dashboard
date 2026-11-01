@@ -1,12 +1,12 @@
 # ⚙️ Dokumentasi Arsitektur & Operasional Fitur dan Pengaturan Aplikasi
 
-> **Status Modul:** Production-Ready (Enterprise Grade Modular Architecture)  
-> **Lokasi File Dokumentasi:** `docs/arsitektur_dan_operasional_fitur_dan_pengaturan_aplikasi.md`  
-> **Route URL:** `/admin/dukunganaplikasi/fitur-aplikasi`  
-> **Controller:** [`App\Http\Controllers\Admin\DukunganAplikasi\FiturAplikasiController`](../app/Http/Controllers/Admin/DukunganAplikasi/FiturAplikasiController.php)  
-> **Model Database:** [`App\Models\Admin\DukunganAplikasi\FiturAplikasi`](../app/Models/Admin/DukunganAplikasi/FiturAplikasi.php) & [`App\Models\Admin\DukunganAplikasi\AppSetting`](../app/Models/Admin/DukunganAplikasi/AppSetting.php)  
-> **Aset Terpisah (Rule 15):** [`public/assets/css/admin/dukunganaplikasi/fitur-aplikasi.css`](../public/assets/css/admin/dukunganaplikasi/fitur-aplikasi.css) & [`public/assets/js/admin/dukunganaplikasi/fitur-aplikasi.js`](../public/assets/js/admin/dukunganaplikasi/fitur-aplikasi.js)  
-> **Terakhir Diperbarui:** 04 September 2026 11:35 WIB  
+> **Status Modul:** Implementasi tersedia; pengaturan sistem memakai allowlist dan validasi; kesiapan produksi belum dinilai ulang
+> **Lokasi File Dokumentasi:** `docs/arsitektur_dan_operasional_fitur_dan_pengaturan_aplikasi.md`
+> **Route URL:** `/admin/dukunganaplikasi/fitur-aplikasi`
+> **Controller:** [`App\Http\Controllers\Admin\DukunganAplikasi\FiturAplikasiController`](../app/Http/Controllers/Admin/DukunganAplikasi/FiturAplikasiController.php)
+> **Model Database:** [`App\Models\Admin\DukunganAplikasi\FiturAplikasi`](../app/Models/Admin/DukunganAplikasi/FiturAplikasi.php) & [`App\Models\Admin\DukunganAplikasi\AppSetting`](../app/Models/Admin/DukunganAplikasi/AppSetting.php)
+> **Aset Terpisah (Rule 15):** [`public/assets/css/admin/dukunganaplikasi/fitur-aplikasi.css`](../public/assets/css/admin/dukunganaplikasi/fitur-aplikasi.css) & [`public/assets/js/admin/dukunganaplikasi/fitur-aplikasi.js`](../public/assets/js/admin/dukunganaplikasi/fitur-aplikasi.js)
+> **Terakhir Diperbarui:** 01 November 2026 20:58 WIB
 
 ---
 
@@ -175,6 +175,19 @@ repalogic-dashboard/
 ---
 
 ## 💡 7. Panduan Pengujian & Verifikasi Fitur
+
+### 7.0 Otorisasi dan daftar kunci pengaturan (v3.7.3)
+
+- Endpoint pengaturan fitur memerlukan permission `dukunganaplikasi/fitur-aplikasi` yang sesuai (`read`, `create`, `update`, atau `delete`). Aksi pembersihan cache dashboard memerlukan permission `update` pada modul ini.
+- Endpoint `update-setting` hanya menerima kunci yang dikelola UI: `idle_timeout_minutes`, `maintenance_mode`, `maintenance_message`, `rate_limit_attempts`, `auto_user_approval`, `new_device_alert`, `polling_interval`, `sound_notification`, dan `toast_notification`. Tipe serta rentang nilai divalidasi; pengaturan backup tidak dapat diubah melalui endpoint ini.
+- Pemindaian storage memerlukan permission update; penghapusan berkas memerlukan permission delete; perbaikan storage link memerlukan permission update.
+- Bagian ini merupakan panduan operasi manual. Tidak menyatakan tes otomatis atau verifikasi runtime patch `v3.7.3` telah dijalankan.
+
+### 7.0.1 Otorisasi operasi backup database
+
+- Membuka dashboard dan mengunduh berkas backup memerlukan permission `read` pada `dukunganaplikasi/backup-db`; membuat backup memerlukan `create`; pengaturan jadwal/cloud, uji koneksi, eksekusi jadwal manual, dan sinkronisasi cloud memerlukan `update`; penghapusan berkas memerlukan `delete`.
+- Secret S3 dan kredensial service account Google Drive tidak dikirim kembali ke view. UI menerima status apakah secret sudah dikonfigurasi; nilai rahasia yang dikosongkan saat menyimpan mempertahankan nilai tersimpan.
+- Berkas lokal berada di `storage/app/backups/`. Batasi akses filesystem dan verifikasi backup serta prosedur pemulihan secara berkala pada lingkungan staging.
 
 ### 7.1 Menguji Kembalikan ke Pengaturan Default (Factory Reset)
 1. Buka rute `admin/dukunganaplikasi/fitur-aplikasi`.

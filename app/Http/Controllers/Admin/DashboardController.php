@@ -602,6 +602,8 @@ class DashboardController extends Controller
      */
     public function optimizeClear()
     {
+        abort_unless(auth()->user()->can('update dukunganaplikasi/fitur-aplikasi'), 403, 'Akses tidak diizinkan.');
+
         try {
             \Illuminate\Support\Facades\Artisan::call('optimize:clear');
             \App\Models\Admin\DukunganAplikasi\FiturAplikasi::clearCache();

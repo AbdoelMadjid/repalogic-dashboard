@@ -6,22 +6,25 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\ManajemenPengguna\UserRequest;
 use App\Models\User;
 use App\Traits\HasNotification;
+use App\Traits\AuthorizesMenuPermissions;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Storage;
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\PermissionRegistrar;
 
 class UserController extends Controller
 {
-    use HasNotification;
+    use HasNotification, AuthorizesMenuPermissions;
 
     /**
      * Display a listing of users and available Spatie roles.
      */
     public function index(Request $request)
     {
+        $this->authorizeMenuPermission('read', 'manajemenpengguna/users');
         $users = User::with(['roles', 'approver', 'detail', 'config'])->latest()->get();
         foreach ($users as $user) {
             $user->role_names = $user->roles->pluck('name')->toArray();
@@ -35,6 +38,7 @@ class UserController extends Controller
 
     public function create()
     {
+        $this->authorizeMenuPermission('create', 'manajemenpengguna/users');
         return redirect()->route('admin.manajemenpengguna.users.index');
     }
 
@@ -43,7 +47,9 @@ class UserController extends Controller
      */
     public function store(UserRequest $request)
     {
+        $this->authorizeMenuPermission('create', 'manajemenpengguna/users');
         $validated = $request->validated();
+        $this->guardSuperadminRoleAssignment($validated['roles'] ?? []);
 
         $avatarPath = null;
         if ($request->hasFile('avatar')) {
@@ -87,11 +93,13 @@ class UserController extends Controller
 
     public function show($id)
     {
+        $this->authorizeMenuPermission('read', 'manajemenpengguna/users');
         return redirect()->route('admin.manajemenpengguna.users.index');
     }
 
     public function edit($id)
     {
+        $this->authorizeMenuPermission('read', 'manajemenpengguna/users');
         return redirect()->route('admin.manajemenpengguna.users.index');
     }
 
@@ -100,8 +108,10 @@ class UserController extends Controller
      */
     public function update(UserRequest $request, $id)
     {
+        $this->authorizeMenuPermission('update', 'manajemenpengguna/users');
         $user = User::findOrFail($id);
         $validated = $request->validated();
+        $this->guardSuperadminRoleAssignment($validated['roles'] ?? []);
 
         $userData = [
             'name' => trim($validated['name']),
@@ -152,7 +162,7 @@ class UserController extends Controller
         }
 
         if ($request->has('details')) {
-            $detailData = $request->input('details', []);
+            $detailData = $validated['details'] ?? [];
             if ($request->hasFile('details.foto_ktp')) {
                 $detail = $user->detail;
                 if ($detail && !empty($detail->foto_ktp) && Storage::disk('public')->exists($detail->foto_ktp)) {
@@ -175,6 +185,7 @@ class UserController extends Controller
      */
     public function approve($id)
     {
+        $this->authorizeMenuPermission('update', 'manajemenpengguna/users');
         $user = User::findOrFail($id);
 
         // Pastikan role 'user' tersedia
@@ -198,19 +209,21 @@ class UserController extends Controller
         return redirect()->route('admin.manajemenpengguna.users.index');
     }
 
-    /**
-     * Reset user password to standard default password ("password*").
-     */
+    /** Send a secure password-reset link without assigning a shared default password. */
     public function resetPassword($id)
     {
+        $this->authorizeMenuPermission('update', 'manajemenpengguna/users');
         $user = User::findOrFail($id);
 
-        $user->update([
-            'password' => Hash::make('password*'),
-            'password_reset_requested_at' => null,
-        ]);
+        $status = Password::sendResetLink(['email' => $user->email]);
 
-        $this->notifySuccess("Password pengguna \"{$user->name}\" berhasil di-reset menjadi \"password*\".");
+        if ($status !== Password::RESET_LINK_SENT) {
+            $this->notifyError('Tautan reset kata sandi tidak dapat dikirim. Periksa konfigurasi email atau coba lagi nanti.');
+            return redirect()->route('admin.manajemenpengguna.users.index');
+        }
+
+        $user->update(['password_reset_requested_at' => null]);
+        $this->notifySuccess("Tautan reset kata sandi telah dikirim ke alamat email pengguna \"{$user->name}\".");
 
         return redirect()->route('admin.manajemenpengguna.users.index');
     }
@@ -220,6 +233,7 @@ class UserController extends Controller
      */
     public function deactivate($id)
     {
+        $this->authorizeMenuPermission('update', 'manajemenpengguna/users');
         $user = User::findOrFail($id);
 
         if (auth()->id() === $user->id) {
@@ -255,6 +269,7 @@ class UserController extends Controller
      */
     public function rejectRegistration(Request $request, $id)
     {
+        $this->authorizeMenuPermission('update', 'manajemenpengguna/users');
         $user = User::findOrFail($id);
         $reason = trim($request->input('reason', 'Pendaftaran tidak disetujui oleh Administrator.'));
 
@@ -288,6 +303,7 @@ class UserController extends Controller
      */
     public function rejectDeactivation(Request $request, $id)
     {
+        $this->authorizeMenuPermission('update', 'manajemenpengguna/users');
         $user = User::findOrFail($id);
         $reason = trim($request->input('reason', 'Permohonan penonaktifan tidak disetujui oleh Administrator.'));
 
@@ -340,6 +356,7 @@ class UserController extends Controller
      */
     public function activate($id)
     {
+        $this->authorizeMenuPermission('update', 'manajemenpengguna/users');
         $user = User::findOrFail($id);
 
         $user->update([
@@ -358,6 +375,7 @@ class UserController extends Controller
      */
     public function toggleStatus($id)
     {
+        $this->authorizeMenuPermission('update', 'manajemenpengguna/users');
         $user = User::findOrFail($id);
 
         if (auth()->id() === $user->id) {
@@ -388,6 +406,7 @@ class UserController extends Controller
      */
     public function destroy($id)
     {
+        $this->authorizeMenuPermission('delete', 'manajemenpengguna/users');
         $user = User::findOrFail($id);
 
         if (auth()->id() === $user->id) {
@@ -450,6 +469,7 @@ class UserController extends Controller
 
         // Login as target user
         Auth::loginUsingId($targetUser->id);
+        $request->session()->regenerate();
 
         app()[PermissionRegistrar::class]->forgetCachedPermissions();
 
@@ -474,12 +494,16 @@ class UserController extends Controller
 
         $originalUser = User::find($impersonatorId);
 
-        if (!$originalUser) {
+        if (!$originalUser || $originalUser->status !== 'active') {
+            Auth::guard('web')->logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
             $this->notifyError("Akun utama tidak ditemukan.");
             return redirect()->route('login');
         }
 
         Auth::loginUsingId($originalUser->id);
+        $request->session()->regenerate();
 
         app()[PermissionRegistrar::class]->forgetCachedPermissions();
 
@@ -493,6 +517,7 @@ class UserController extends Controller
      */
     public function bulkAssignRole(Request $request)
     {
+        $this->authorizeMenuPermission('update', 'manajemenpengguna/users');
         $validated = $request->validate([
             'user_ids' => 'required|array|min:1',
             'user_ids.*' => 'exists:users,id',
@@ -506,6 +531,7 @@ class UserController extends Controller
 
         $userIds = $validated['user_ids'];
         $selectedRoles = $validated['roles'] ?? [];
+        $this->guardSuperadminRoleAssignment($selectedRoles);
         $mode = $validated['action_mode'];
 
         if (empty($selectedRoles) && $mode !== 'sync') {
@@ -553,6 +579,7 @@ class UserController extends Controller
      */
     public function downloadTemplateExcel()
     {
+        $this->authorizeMenuPermission('read', 'manajemenpengguna/users');
         $spreadsheet = new \PhpOffice\PhpSpreadsheet\Spreadsheet();
         $sheet = $spreadsheet->getActiveSheet();
         $sheet->setTitle('Data Pengguna');
@@ -638,6 +665,7 @@ class UserController extends Controller
      */
     public function importExcel(Request $request)
     {
+        $this->authorizeMenuPermission('create', 'manajemenpengguna/users');
         $request->validate([
             'excel_file' => 'required|file|mimes:xlsx,xls,csv|max:5120',
             'duplicate_action' => 'required|in:skip,update',
@@ -746,6 +774,12 @@ class UserController extends Controller
             if (empty($validRoles)) {
                 $validRoles = ['user'];
             }
+
+            if (array_intersect(['superadmin', 'admin'], $validRoles) && ! auth()->user()->hasRole('superadmin')) {
+                $invalidCount++;
+                continue;
+            }
+            $this->guardSuperadminRoleAssignment($validRoles);
 
             // Normalisasi Status & Password
             $status = in_array($statusInput, ['active', 'pending', 'inactive']) ? $statusInput : 'active';
@@ -856,5 +890,30 @@ class UserController extends Controller
         }
 
         return redirect()->route('admin.manajemenpengguna.users.index');
+    }
+
+    /** Prevent delegated user managers from granting full system access. */
+    private function guardSuperadminRoleAssignment(array $roles): void
+    {
+        $actor = auth()->user();
+        if (array_intersect(['superadmin', 'admin'], $roles) && ! $actor->hasRole('superadmin')) {
+            abort(403, 'Hanya superadmin yang dapat menetapkan role administrator.');
+        }
+
+        if ($actor->hasRole('superadmin')) {
+            return;
+        }
+
+        $assignablePermissions = $actor->getAllPermissions()->pluck('name')->all();
+        $grantedPermissions = Role::whereIn('name', $roles)->with('permissions')->get()
+            ->flatMap(fn (Role $role) => $role->permissions->pluck('name'))
+            ->unique()
+            ->all();
+
+        abort_if(
+            array_diff($grantedPermissions, $assignablePermissions) !== [],
+            403,
+            'Role yang dipilih berisi permission yang tidak boleh Anda berikan.'
+        );
     }
 }

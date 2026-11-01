@@ -1,10 +1,10 @@
 # 👥 Dokumentasi Arsitektur & Operasional Modul Manajemen Pengguna
 
-> **Status Modul:** Production-Ready (Enterprise Grade Modular Architecture)  
-> **Lokasi File Dokumentasi:** `docs/arsitektur_dan_operasional_manajemen_pengguna.md`  
-> **Prefix Route:** `/admin/manajemenpengguna/*`  
-> **Aset Terpisah (Rule 15):** `public/assets/css/admin/manajemenpengguna/*.css` & `public/assets/js/admin/manajemenpengguna/*.js`  
-> **Terakhir Diperbarui:** 04 September 2026 09:22 WIB  
+> **Status Modul:** Implementasi tersedia; endpoint sensitif memeriksa permission server-side; kesiapan produksi belum dinilai ulang
+> **Lokasi File Dokumentasi:** `docs/arsitektur_dan_operasional_manajemen_pengguna.md`
+> **Prefix Route:** `/admin/manajemenpengguna/*`
+> **Aset Terpisah (Rule 15):** `public/assets/css/admin/manajemenpengguna/*.css` & `public/assets/js/admin/manajemenpengguna/*.js`
+> **Terakhir Diperbarui:** 01 November 2026 20:58 WIB
 
 ---
 
@@ -183,7 +183,7 @@ flowchart TD
 
     B -->|1. Approval Pendaftaran| C["approve: Status jadi 'active', approved_by=admin_id"]
     B -->|2. Penolakan Pendaftaran| D["rejectRegistration: Alasan dicatat & Pesan Notifikasi Terkirim"]
-    B -->|3. Reset Password| E["resetPassword: Password di-reset & clear request flag"]
+    B -->|3. Reset Password| E["resetPassword: kirim tautan reset melalui Laravel Password Broker"]
     B -->|4. Nonaktifkan Akun| F["deactivate: Status jadi 'inactive', terminate user session"]
     B -->|5. Aktivasi Kembali| G["activate: Status kembali 'active'"]
     B -->|6. Instant Toggle Switch| H["toggleStatus: AJAX on/off status akun"]
@@ -194,6 +194,16 @@ flowchart TD
 #### Fitur Khusus:
 - **Impersonasi Akun (*Account Switcher*):** Administrator dapat masuk ke dalam dashboard sebagai pengguna target untuk membantu pemecahan masalah tanpa mengetahui password pengguna. Tombol melayang (*floating badge*) **"Kembali ke Akun Admin"** disematkan di bagian atas layar untuk kembali ke sesi administrator asal.
 - **Penugasan Role Massal (*Bulk Assign Roles*):** Mengubah peran banyak pengguna yang dipilih melalui checkbox tabel secara serentak.
+
+### Otorisasi Server-Side & Pengamanan Role (v3.7.3)
+
+- Semua aksi sub-modul Users, Role, Permission, Akses Role, Akses User, dan Data Login memeriksa permission di controller. Sesi login saja tidak memberikan hak akses terhadap operasi modul.
+- Pengelola akun tidak dapat memberikan role `admin` atau `superadmin`. Pemberian role dan permission lain juga dibatasi agar tidak melebihi hak yang dimiliki pemberi. Pengelolaan akun administrator hanya dapat dilakukan superadmin.
+- Daftar dan detail log login memerlukan permission `read`; penghapusan satu atau banyak log memerlukan `delete` pada target `manajemenpengguna/data-login`.
+- Reset kata sandi admin mengirim tautan reset melalui Laravel Password Broker. Jika email gagal dikirim, kata sandi tidak diubah dan permintaan reset tetap dapat ditangani kembali.
+- Impersonasi meregenerasi ID sesi setelah perpindahan akun; switch-back memeriksa bahwa akun asal masih aktif.
+
+Pemeriksaan ini dilakukan di sisi server. Sidebar hanya mengatur navigasi dan tidak dianggap sebagai batas otorisasi.
 
 ---
 
@@ -250,15 +260,15 @@ flowchart TD
 
 ## 🎨 5. Standar Tampilan & Interaksi Pengguna (Rules Compliance)
 
-1. **Aturan 4: Modal Bebas Scroll Internal (`modal-xl` / `modal-lg`)**  
+1. **Aturan 4: Modal Bebas Scroll Internal (`modal-xl` / `modal-lg`)**
    Modal matriks permission dan form pengguna mengalir secara alami mengikuti scrollbar peramban utama tanpa container sempit.
-2. **Aturan 5: Desain Checkbox Kontras Tinggi Matrix Table**  
+2. **Aturan 5: Desain Checkbox Kontras Tinggi Matrix Table**
    Kotak centang matriks Spatie menggunakan border tegas (`border: 2px solid #475569 !important`) dengan ukuran proporsional `1.25em`.
-3. **Aturan 8: Format Header Tabel Single-Line & Rata Tengah**  
+3. **Aturan 8: Format Header Tabel Single-Line & Rata Tengah**
    Semua header tabel pada 6 sub-modul menerapkan `align-middle text-center text-nowrap`.
-4. **Aturan 9: Universal SweetAlert2 Helpers**  
+4. **Aturan 9: Universal SweetAlert2 Helpers**
    Aksi hapus, konfirmasi reset sandi, dan persetujuan akun terhubung ke helper global `window.showConfirm()`, `window.showSuccess()`, dan `window.showError()`.
-5. **Aturan 15: Pemisahan Aset Eksternal CSS & JS**  
+5. **Aturan 15: Pemisahan Aset Eksternal CSS & JS**
    Seluruh script dan style disimpan terpisah pada `public/assets/css/admin/manajemenpengguna/` dan `public/assets/js/admin/manajemenpengguna/`.
 
 ---
@@ -297,5 +307,5 @@ flowchart TD
 
 ---
 
-> 📌 **Dokumentasi ini dikelola secara resmi oleh Tim Pengembang REPALOGIC Dashboard.**  
+> 📌 **Dokumentasi ini dikelola secara resmi oleh Tim Pengembang REPALOGIC Dashboard.**
 > *Setiap penambahan permission baru, migrasi skema tabel pengguna, atau rute operasional wajib memperbarui berkas ini.*

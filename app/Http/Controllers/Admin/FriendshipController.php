@@ -447,11 +447,14 @@ class FriendshipController extends Controller
         $isLikedByMe = $user->isLikedBy($currentUser);
         $isLikingMe = $currentUser->isLikedBy($user);
 
-        // All friendship logs involving this target user
+        // Expose only the history shared by the current user and this target.
         $friendshipLogs = Friendship::with(['sender', 'receiver'])
-            ->where(function ($q) use ($user) {
-                $q->where('sender_id', $user->id)
-                    ->orWhere('receiver_id', $user->id);
+            ->where(function ($q) use ($currentUser, $user) {
+                $q->where(function ($pair) use ($currentUser, $user) {
+                    $pair->where('sender_id', $currentUser->id)->where('receiver_id', $user->id);
+                })->orWhere(function ($pair) use ($currentUser, $user) {
+                    $pair->where('sender_id', $user->id)->where('receiver_id', $currentUser->id);
+                });
             })
             ->latest('updated_at')
             ->take(20)
@@ -470,12 +473,13 @@ class FriendshipController extends Controller
             });
 
         // Messages exchanged between current user and target user
-        $messages = Message::where(function ($q) use ($currentUser, $user) {
+        $messages = Message::visibleTo($currentUser->id)->where(function ($pair) use ($currentUser, $user) {
+            $pair->where(function ($q) use ($currentUser, $user) {
                 $q->where('sender_id', $currentUser->id)->where('receiver_id', $user->id);
-            })
-            ->orWhere(function ($q) use ($currentUser, $user) {
+            })->orWhere(function ($q) use ($currentUser, $user) {
                 $q->where('sender_id', $user->id)->where('receiver_id', $currentUser->id);
-            })
+            });
+        })
             ->latest('created_at')
             ->take(15)
             ->get()
@@ -496,10 +500,9 @@ class FriendshipController extends Controller
             });
 
         // Media changes (avatar and cover) of target user
-        $mediaHistories = UserMediaHistory::where('user_id', $user->id)
-            ->latest('created_at')
-            ->take(20)
-            ->get()
+        $canViewMediaHistory = $currentUser->id === $user->id || $currentUser->hasRole('superadmin');
+        $mediaHistories = $canViewMediaHistory
+            ? UserMediaHistory::where('user_id', $user->id)->latest('created_at')->take(20)->get()
             ->map(function ($mh) {
                 return [
                     'id' => $mh->id,
@@ -511,7 +514,8 @@ class FriendshipController extends Controller
                     'time_formatted' => $mh->created_at ? $mh->created_at->format('d M Y H:i') . ' WIB' : '-',
                     'time_human' => $mh->created_at ? $mh->created_at->diffForHumans() : '-',
                 ];
-            });
+            })
+            : collect();
 
         return response()->json([
             'success' => true,

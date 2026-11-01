@@ -7,12 +7,13 @@ use App\Http\Requests\Admin\DukunganAplikasi\TranslationRequest;
 use App\Models\Admin\DukunganAplikasi\Menu;
 use App\Traits\HasMenuPermission;
 use App\Traits\HasNotification;
+use App\Traits\AuthorizesMenuPermissions;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
 class TranslationController extends Controller
 {
-    use HasNotification, HasMenuPermission;
+    use HasNotification, HasMenuPermission, AuthorizesMenuPermissions;
 
     private string $idBasePath;
     private string $enBasePath;
@@ -81,6 +82,7 @@ class TranslationController extends Controller
      */
     public function index()
     {
+        $this->authorizeMenuPermission('read', 'dukunganaplikasi/translation');
         $activeModule = 'all';
 
         // 1. Auto-sync missing database menu keys to sidebar_menu.json
@@ -163,6 +165,7 @@ class TranslationController extends Controller
      */
     public function store(TranslationRequest $request)
     {
+        $this->authorizeMenuPermission('create', 'dukunganaplikasi/translation');
         $module = $request->input('module', 'sidebar_menu');
         if (!array_key_exists($module, $this->modules)) {
             $module = 'sidebar_menu';
@@ -193,6 +196,7 @@ class TranslationController extends Controller
      */
     public function update(TranslationRequest $request, string $translationKey)
     {
+        $this->authorizeMenuPermission('update', 'dukunganaplikasi/translation');
         $translationKey = urldecode($translationKey);
         $module = $request->input('module');
 
@@ -231,6 +235,7 @@ class TranslationController extends Controller
      */
     public function destroy(Request $request, string $translationKey)
     {
+        $this->authorizeMenuPermission('delete', 'dukunganaplikasi/translation');
         $translationKey = urldecode($translationKey);
         $module = $request->input('module') ?: $this->findKeyModule($translationKey);
 

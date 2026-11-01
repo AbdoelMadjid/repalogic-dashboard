@@ -168,6 +168,31 @@
                 </div>
                 <div class="card-body p-4">
                     <div class="timeline timeline-icon-bordered">
+                        <!-- Version 3.7.3 -->
+                        <div class="timeline-item d-flex align-items-stretch">
+                            <div class="timeline-dot">
+                                <i class="ti ti-shield-lock fs-xl text-primary"></i>
+                            </div>
+                            <div class="timeline-content ps-3 pb-4 w-100">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
+                                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                                        <h5 class="fw-bold mb-0">v3.7.3</h5>
+                                        <span class="badge bg-success-subtle text-success fw-semibold fs-xs">Latest Release</span>
+                                        <span class="badge bg-success-subtle text-success border border-success-subtle fw-semibold fs-xs"><i class="ti ti-bug me-1"></i>Patch Release (Perbaikan Bug &amp; Optimasi)</span>
+                                        <span class="badge bg-secondary-subtle text-dark font-monospace fs-xs">Build: v3.7.3</span>
+                                    </div>
+                                    <span class="text-muted fs-13"><i class="ti ti-clock me-1"></i> 2026-11-01 20:58 WIB</span>
+                                </div>
+                                <h6 class="fw-semibold text-dark mb-2">Penguatan Otorisasi Modul Admin dan Perlindungan Data Sensitif</h6>
+                                <ul class="text-muted fs-14 mb-3 ps-3">
+                                    <li><strong class="text-dark">Otorisasi server-side:</strong> Operasi manajemen pengguna, role, permission, akses pengguna, data login, menu, terjemahan, konfigurasi website, dan backup kini memeriksa permission pada controller. Pengguna yang mengelola akun tidak dapat memberikan role administrator atau permission yang tidak dimilikinya.</li>
+                                    <li><strong class="text-dark">Editor kode website:</strong> Pembacaan dan penulisan file Blade melalui panel konfigurasi website dibatasi untuk superadmin.</li>
+                                    <li><strong class="text-dark">Backup dan pengaturan aplikasi:</strong> Unduh/hapus/sinkronisasi backup dibatasi pada nama berkas backup yang valid; secret S3 dan kredensial service account tidak lagi dikirim ke tampilan; pengaturan fitur memakai daftar kunci dan validasi nilai yang diizinkan.</li>
+                                    <li><strong class="text-dark">Data pengguna:</strong> Riwayat pertemanan dibatasi pada pasangan pengguna terkait, pesan mengikuti aturan visibilitas, dan riwayat media hanya terlihat oleh pemilik atau superadmin. Reset kata sandi mengirim tautan reset, bukan memakai kata sandi default bersama.</li>
+                                </ul>
+                            </div>
+                        </div>
+
                         <!-- Version 3.7.2 -->
                         <div class="timeline-item d-flex align-items-stretch">
                             <div class="timeline-dot">
@@ -177,7 +202,6 @@
                                 <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
                                     <div class="d-flex align-items-center gap-2 flex-wrap">
                                         <h5 class="fw-bold mb-0">v3.7.2</h5>
-                                        <span class="badge bg-success-subtle text-success fw-semibold fs-xs">Latest Release</span>
                                         <span class="badge bg-success-subtle text-success border border-success-subtle fw-semibold fs-xs"><i class="ti ti-bug me-1"></i>Patch Release (Perbaikan Bug &amp; Optimasi)</span>
                                         <span class="badge bg-secondary-subtle text-dark font-monospace fs-xs">Build: v3.7.2</span>
                                     </div>

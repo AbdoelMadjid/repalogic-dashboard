@@ -1,11 +1,11 @@
 # 💬 Dokumentasi Pola & Operasional Fitur Chat / Pesan (Messages Engine)
 
-> **Status Modul:** Production-Ready (Enterprise Grade Modular Architecture)  
-> **Lokasi File Dokumentasi:** `docs/arsitektur_dan_operasional_fitur_chat_messages.md`  
-> **Route URL:** `/admin/profil-pengguna/messages`  
-> **Controller:** [`App\Http\Controllers\Admin\MessageController`](../app/Http/Controllers/Admin/MessageController.php)  
-> **Aset Terpisah (Rule 15):** [`public/assets/css/admin/profil-pengguna/messages.css`](../public/assets/css/admin/profil-pengguna/messages.css) & [`public/assets/js/admin/profil-pengguna/messages.js`](../public/assets/js/admin/profil-pengguna/messages.js)  
-> **Terakhir Diperbarui:** 04 September 2026 09:22 WIB  
+> **Status Modul:** Implementasi tersedia; query pesan mengikuti kepemilikan dan visibilitas pengguna; kesiapan produksi belum dinilai ulang
+> **Lokasi File Dokumentasi:** `docs/arsitektur_dan_operasional_fitur_chat_messages.md`
+> **Route URL:** `/admin/profil-pengguna/messages`
+> **Controller:** [`App\Http\Controllers\Admin\MessageController`](../app/Http/Controllers/Admin/MessageController.php)
+> **Aset Terpisah (Rule 15):** [`public/assets/css/admin/profil-pengguna/messages.css`](../public/assets/css/admin/profil-pengguna/messages.css) & [`public/assets/js/admin/profil-pengguna/messages.js`](../public/assets/js/admin/profil-pengguna/messages.js)
+> **Terakhir Diperbarui:** 01 November 2026 20:58 WIB
 
 ---
 
@@ -222,7 +222,8 @@ Saat pesan baru tiba melalui polling latar belakang, sistem memeriksa posisi scr
 2. **Pencegahan Cross-Site Scripting (XSS)**:
    - Seluruh teks pesan dan nama pengirim diproses melalui sanitasi `escapeHtml()` dan `nl2br()`.
 3. **Isolasi Akses Percakapan**:
-   - Query pesan membatasi akses hanya untuk pesan yang melibatkan `auth()->id()` dan target user (`conversation_id`), serta menerapkan pengecekan `deleted_for_sender` dan `deleted_for_receiver`.
+   - Query pesan membatasi akses hanya pada percakapan yang melibatkan `auth()->id()` dan target user, serta memakai scope `visibleTo()` untuk menghormati `deleted_for_sender` dan `deleted_for_receiver`.
+   - Endpoint riwayat sosial menerapkan scope visibilitas yang sama dan mengelompokkan kedua arah percakapan agar kondisi `OR` tetap berada dalam pasangan pengguna tersebut.
 
 ---
 

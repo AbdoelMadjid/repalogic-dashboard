@@ -8,6 +8,7 @@ use App\Models\Admin\DukunganAplikasi\WebsiteSection;
 use App\Models\Admin\DukunganAplikasi\WebsiteTheme;
 use App\Traits\HasMenuPermission;
 use App\Traits\HasNotification;
+use App\Traits\AuthorizesMenuPermissions;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\File;
@@ -15,13 +16,14 @@ use Illuminate\Support\Str;
 
 class KonfigurasiWebsiteController extends Controller
 {
-    use HasNotification, HasMenuPermission;
+    use HasNotification, HasMenuPermission, AuthorizesMenuPermissions;
 
     /**
      * Display website configuration management page.
      */
     public function index(Request $request)
     {
+        $this->authorizeMenuPermission('read', 'dukunganaplikasi/konfigurasi-website');
         // If theme_id is passed in query string, store in session and redirect to clean URL
         if ($request->has('theme_id')) {
             $queryThemeId = $request->query('theme_id');
@@ -52,6 +54,7 @@ class KonfigurasiWebsiteController extends Controller
      */
     public function switchTheme($id)
     {
+        $this->authorizeMenuPermission('read', 'dukunganaplikasi/konfigurasi-website');
         $theme = WebsiteTheme::findOrFail($id);
         session(['admin_selected_website_theme_id' => $theme->id]);
 
@@ -63,6 +66,7 @@ class KonfigurasiWebsiteController extends Controller
      */
     public function storeTheme(Request $request)
     {
+        $this->authorizeMenuPermission($request->filled('theme_id') ? 'update' : 'create', 'dukunganaplikasi/konfigurasi-website');
         $request->validate([
             'name' => 'required|string|max:255',
             'folder' => 'required|string|max:100',
@@ -103,6 +107,7 @@ class KonfigurasiWebsiteController extends Controller
      */
     public function activateTheme($id)
     {
+        $this->authorizeMenuPermission('update', 'dukunganaplikasi/konfigurasi-website');
         $theme = WebsiteTheme::findOrFail($id);
 
         WebsiteTheme::query()->update(['is_active' => false]);
@@ -121,6 +126,7 @@ class KonfigurasiWebsiteController extends Controller
      */
     public function storeSection(Request $request)
     {
+        $this->authorizeMenuPermission('create', 'dukunganaplikasi/konfigurasi-website');
         $request->validate([
             'website_theme_id' => 'required|exists:website_themes,id',
             'section_name' => 'required|string|max:255',
@@ -205,6 +211,7 @@ class KonfigurasiWebsiteController extends Controller
      */
     public function updateSection(Request $request, $id)
     {
+        $this->authorizeMenuPermission('update', 'dukunganaplikasi/konfigurasi-website');
         $section = WebsiteSection::findOrFail($id);
 
         $request->validate([
@@ -288,6 +295,7 @@ class KonfigurasiWebsiteController extends Controller
      */
     public function destroySection($id)
     {
+        $this->authorizeMenuPermission('delete', 'dukunganaplikasi/konfigurasi-website');
         $section = WebsiteSection::findOrFail($id);
         $themeId = $section->website_theme_id;
         $name = $section->section_name;
@@ -307,6 +315,7 @@ class KonfigurasiWebsiteController extends Controller
      */
     public function toggleActiveSection($id)
     {
+        $this->authorizeMenuPermission('update', 'dukunganaplikasi/konfigurasi-website');
         $section = WebsiteSection::findOrFail($id);
         $section->update(['is_active' => !$section->is_active]);
 
@@ -323,6 +332,7 @@ class KonfigurasiWebsiteController extends Controller
      */
     public function reorderSections(Request $request)
     {
+        $this->authorizeMenuPermission('update', 'dukunganaplikasi/konfigurasi-website');
         $orders = $request->input('orders', []);
 
         if (is_array($orders)) {
@@ -358,6 +368,7 @@ class KonfigurasiWebsiteController extends Controller
      */
     public function updateSectionPosition(Request $request, $id)
     {
+        $this->authorizeMenuPermission('update', 'dukunganaplikasi/konfigurasi-website');
         $section = WebsiteSection::findOrFail($id);
         $posY = (int) $request->input('bg_position_y', $section->bg_position_y ?? 50);
         $bgSize = $request->input('bg_size', $section->bg_size ?? 'cover');
@@ -384,6 +395,7 @@ class KonfigurasiWebsiteController extends Controller
      */
     public function getSectionScript($id)
     {
+        abort_unless(auth()->user()->hasRole('superadmin'), 403, 'Editor kode website hanya tersedia untuk superadmin.');
         $section = WebsiteSection::with('theme')->findOrFail($id);
         $themeFolder = $section->theme->folder ?? 'default';
         $fileName = $section->section_file;
@@ -423,6 +435,7 @@ class KonfigurasiWebsiteController extends Controller
      */
     public function saveSectionScript(Request $request, $id)
     {
+        abort_unless(auth()->user()->hasRole('superadmin'), 403, 'Editor kode website hanya tersedia untuk superadmin.');
         $section = WebsiteSection::with('theme')->findOrFail($id);
         $themeFolder = $section->theme->folder ?? 'default';
         $fileName = $section->section_file;

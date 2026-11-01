@@ -8,13 +8,14 @@ use App\Models\Admin\DukunganAplikasi\Menu;
 use App\Models\Admin\ManajemenPengguna\Permission;
 use App\Models\User;
 use App\Traits\HasNotification;
+use App\Traits\AuthorizesMenuPermissions;
 use Illuminate\Http\Request;
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\PermissionRegistrar;
 
 class AksesUserController extends Controller
 {
-    use HasNotification;
+    use HasNotification, AuthorizesMenuPermissions;
 
     /**
      * Display a listing of users, their assigned roles, and direct permissions.
@@ -22,6 +23,7 @@ class AksesUserController extends Controller
      */
     public function index(Request $request)
     {
+        $this->authorizeMenuPermission('read', 'manajemenpengguna/akses-user');
         if ($request->ajax() && $request->has('draw')) {
             $query = User::with(['roles.permissions', 'permissions']);
 
@@ -138,6 +140,7 @@ class AksesUserController extends Controller
      */
     public function show($id)
     {
+        $this->authorizeMenuPermission('read', 'manajemenpengguna/akses-user');
         return redirect()->route('admin.manajemenpengguna.akses-user.index');
     }
 
@@ -146,13 +149,20 @@ class AksesUserController extends Controller
      */
     public function update(AksesUserRequest $request, $id)
     {
+        $this->authorizeMenuPermission('update', 'manajemenpengguna/akses-user');
         $user = User::findOrFail($id);
+        $this->guardPrivilegedAccount($user);
         $validated = $request->validated();
 
         $selectedRoles = $validated['roles'] ?? [];
+        if (array_intersect(['admin', 'superadmin'], $selectedRoles) && ! auth()->user()->hasRole('superadmin')) {
+            abort(403, 'Hanya superadmin yang dapat menetapkan role administrator.');
+        }
+        $this->guardAssignableRoles($selectedRoles);
         $user->syncRoles($selectedRoles);
 
         $submittedPermissions = $validated['permissions'] ?? [];
+        $this->guardGrantedPermissions($submittedPermissions);
 
         // Ambil seluruh permission yang sudah diberikan secara otomatis melalui role yang dipilih
         $rolePermissionNames = Role::whereIn('name', $selectedRoles)
@@ -179,7 +189,9 @@ class AksesUserController extends Controller
      */
     public function destroy($id)
     {
+        $this->authorizeMenuPermission('delete', 'manajemenpengguna/akses-user');
         $user = User::findOrFail($id);
+        $this->guardPrivilegedAccount($user);
 
         $user->syncPermissions([]);
 
@@ -188,5 +200,42 @@ class AksesUserController extends Controller
         $this->notifySuccess("Seluruh izin langsung khusus untuk pengguna \"{$user->name}\" berhasil dikosongkan.");
 
         return redirect()->route('admin.manajemenpengguna.akses-user.index');
+    }
+
+    private function guardPrivilegedAccount(User $user): void
+    {
+        if ($user->hasAnyRole(['admin', 'superadmin']) && ! auth()->user()->hasRole('superadmin')) {
+            abort(403, 'Hanya superadmin yang dapat mengubah akses akun administrator.');
+        }
+    }
+
+    private function guardGrantedPermissions(array $permissions): void
+    {
+        if (auth()->user()->hasRole('superadmin')) {
+            return;
+        }
+
+        foreach ($permissions as $permission) {
+            abort_unless(auth()->user()->can($permission), 403, 'Anda tidak dapat memberikan permission yang tidak dimiliki.');
+        }
+    }
+
+    private function guardAssignableRoles(array $roles): void
+    {
+        if (auth()->user()->hasRole('superadmin')) {
+            return;
+        }
+
+        $assignablePermissions = auth()->user()->getAllPermissions()->pluck('name')->all();
+        $grantedPermissions = Role::whereIn('name', $roles)->with('permissions')->get()
+            ->flatMap(fn (Role $role) => $role->permissions->pluck('name'))
+            ->unique()
+            ->all();
+
+        abort_if(
+            array_diff($grantedPermissions, $assignablePermissions) !== [],
+            403,
+            'Role yang dipilih berisi permission yang tidak boleh Anda berikan.'
+        );
     }
 }

@@ -640,7 +640,7 @@
                                             <label class="form-label fw-semibold text-dark fs-13" for="backup_cloud_s3_secret">
                                                 AWS Secret Access Key <span class="text-danger">*</span>
                                             </label>
-                                            <input type="password" class="form-control" name="backup_cloud_s3_secret" id="backup_cloud_s3_secret" value="{{ $cloudConfig['s3_secret'] }}" placeholder="Masukkan secret key...">
+                                            <input type="password" class="form-control" name="backup_cloud_s3_secret" id="backup_cloud_s3_secret" value="" placeholder="{{ $cloudConfig['s3_secret_configured'] ? 'Secret tersimpan; kosongkan untuk mempertahankan nilai saat ini' : 'Masukkan secret key...' }}" autocomplete="new-password">
                                         </div>
 
                                         <div class="col-md-6">
@@ -694,7 +694,7 @@
                                             <label class="form-label fw-semibold text-dark fs-13" for="backup_cloud_gdrive_service_account">
                                                 Google Service Account JSON Key <span class="text-danger">*</span>
                                             </label>
-                                            <textarea class="form-control font-monospace fs-12" name="backup_cloud_gdrive_service_account" id="backup_cloud_gdrive_service_account" rows="4" placeholder='Tempelkan isi berkas service_account.json di sini ({"type": "service_account", "project_id": ...})'></textarea>
+                                            <textarea class="form-control font-monospace fs-12" name="backup_cloud_gdrive_service_account" id="backup_cloud_gdrive_service_account" rows="4" placeholder="{{ $cloudConfig['gdrive_service_account_configured'] ? 'Kredensial tersimpan; isi hanya jika ingin menggantinya' : 'Tempelkan isi berkas service_account.json di sini' }}" autocomplete="off"></textarea>
                                             <span class="fs-12 text-muted">Pastikan Google Service Account email telah diberikan akses Edit/Viewer ke Folder target Google Drive.</span>
                                         </div>
                                     </div>

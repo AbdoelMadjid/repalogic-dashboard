@@ -7,13 +7,14 @@ use App\Http\Requests\Admin\ManajemenPengguna\PermissionRequest;
 use App\Models\Admin\DukunganAplikasi\Menu;
 use App\Models\Admin\ManajemenPengguna\Permission;
 use App\Traits\HasNotification;
+use App\Traits\AuthorizesMenuPermissions;
 use Illuminate\Http\Request;
 use Spatie\Permission\PermissionRegistrar;
 use Yajra\DataTables\Facades\DataTables;
 
 class PermissionController extends Controller
 {
-    use HasNotification;
+    use HasNotification, AuthorizesMenuPermissions;
 
     /**
      * Display a listing of grouped permissions matching the module target table design.
@@ -21,6 +22,7 @@ class PermissionController extends Controller
      */
     public function index(Request $request)
     {
+        $this->authorizeMenuPermission('read', 'manajemenpengguna/permission');
         $permissions = Permission::with(['roles', 'menus'])->get();
 
         // Group permissions by module target (e.g. "dukunganaplikasi/menu", "manajemenpengguna/role")
@@ -123,6 +125,7 @@ class PermissionController extends Controller
 
     public function create()
     {
+        $this->authorizeMenuPermission('create', 'manajemenpengguna/permission');
         return redirect()->route('admin.manajemenpengguna.permission.index');
     }
 
@@ -131,6 +134,7 @@ class PermissionController extends Controller
      */
     public function store(PermissionRequest $request)
     {
+        $this->authorizeMenuPermission('create', 'manajemenpengguna/permission');
         $validated = $request->validated();
         $target = strtolower(trim($validated['target']));
         $actions = $validated['actions'];
@@ -159,6 +163,7 @@ class PermissionController extends Controller
 
     public function edit($id)
     {
+        $this->authorizeMenuPermission('read', 'manajemenpengguna/permission');
         return redirect()->route('admin.manajemenpengguna.permission.index');
     }
 
@@ -167,6 +172,7 @@ class PermissionController extends Controller
      */
     public function update(PermissionRequest $request, $id)
     {
+        $this->authorizeMenuPermission('update', 'manajemenpengguna/permission');
         $validated = $request->validated();
         $target = strtolower(trim($validated['target']));
         $selectedActions = $validated['actions'];
@@ -208,6 +214,7 @@ class PermissionController extends Controller
      */
     public function destroy($id)
     {
+        $this->authorizeMenuPermission('delete', 'manajemenpengguna/permission');
         $permission = Permission::find($id);
 
         if ($permission) {

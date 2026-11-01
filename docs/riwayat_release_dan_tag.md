@@ -2,8 +2,8 @@
 
 > **Lokasi File:** `docs/riwayat_release_dan_tag.md`  
 > **Aplikasi:** REPALOGIC Dashboard  
-> **Versi Terbaru:** `v3.7.2`  
-> **Terakhir Diperbarui:** 30 Oktober 2026 19:40 WIB
+> **Versi Terbaru:** `v3.7.3`
+> **Terakhir Diperbarui:** 01 November 2026 20:58 WIB
 
 ---
 
@@ -31,20 +31,27 @@ Setiap tag rilis pada **REPALOGIC Dashboard** mengikuti format penomoran baku **
   <tbody>
     <tr>
       <td align="center">1</td>
+      <td align="center"><strong><code>v3.7.3</code></strong></td>
+      <td align="center"><span style="color:#16a34a;font-weight:600;">🟢 Patch (Perbaikan)</span></td>
+      <td align="center"><code>2026-11-01 20:58 WIB</code></td>
+      <td>Perbaikan Otorisasi Server-Side Modul Admin, Pembatasan Pengelolaan Role &amp; Permission, Pengamanan Editor Blade dan Kredensial Backup, serta Pembatasan Riwayat Sosial ke Relasi Pengguna yang Relevan</td>
+    </tr>
+    <tr>
+      <td align="center">2</td>
       <td align="center"><strong><code>v3.7.2</code></strong></td>
       <td align="center"><span style="color:#16a34a;font-weight:600;">🟢 Patch (Perbaikan)</span></td>
       <td align="center"><code>2026-10-30 19:40 WIB</code></td>
       <td>Harmonisasi Ketinggian Hero Sampul Dashboard (260px) Sesuai Proporsi Pratinjau Sampul Profil Pengguna &amp; Pembakuan Aturan Arsitektur Rule 24 (Direct Execution &amp; Zero Unsolicited Over-Analysis)</td>
     </tr>
     <tr>
-      <td align="center">2</td>
+      <td align="center">3</td>
       <td align="center"><strong><code>v3.7.1</code></strong></td>
       <td align="center"><span style="color:#16a34a;font-weight:600;">🟢 Patch (Perbaikan)</span></td>
       <td align="center"><code>2026-10-30 14:45 WIB</code></td>
       <td>Penyelarasan Sinkronisasi Otomatis Sampul Banner Profil Pengguna Lintas Tab, Konsistensi Tampilan Sampul &amp; Motto pada Dashboard &amp; Direktori Pertemanan, Navigasi Pintas Tab Identitas &amp; KTP Bersih (Rule 17), Serta Optimalisasi Menu Dropdown Pengguna Navbar (Aksi Notifikasi Topbar, Tab Pengaturan Akun, Eliminasi Saldo, &amp; Penonaktifan Sementara Pusat Bantuan)</td>
     </tr>
     <tr>
-      <td align="center">3</td>
+      <td align="center">4</td>
       <td align="center"><strong><code>v3.7.0</code></strong></td>
       <td align="center"><span style="color:#0284c7;font-weight:600;">🔵 Minor (Fitur Baru)</span></td>
       <td align="center"><code>2026-10-22 00:15 WIB</code></td>

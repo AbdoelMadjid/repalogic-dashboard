@@ -1,11 +1,12 @@
 # 📘 Arsitektur & Panduan Operasional Pengaturan Profil Pengguna (User Profile & Self-Service Settings)
 
-> **Judul Dokumen:** Arsitektur, Klasifikasi Sifat Fitur & Panduan Teknis Pengaturan Mandiri Profil Pengguna  
-> **Lokasi File:** `docs/arsitektur_dan_operasional_pengaturan_profil_pengguna.md`  
-> **Aplikasi:** REPALOGIC Dashboard  
-> **Modul Terkait:** Profil Pengguna (`/admin/profil-pengguna`)  
-> **Versi Rilis:** `v3.5.0`  
-> **Tanggal Pembaharuan:** 08 Oktober 2026  
+> **Judul Dokumen:** Arsitektur, Klasifikasi Sifat Fitur & Panduan Teknis Pengaturan Mandiri Profil Pengguna
+> **Lokasi File:** `docs/arsitektur_dan_operasional_pengaturan_profil_pengguna.md`
+> **Aplikasi:** REPALOGIC Dashboard
+> **Modul Terkait:** Profil Pengguna (`/admin/profil-pengguna`)
+> **Versi Rilis:** `v3.5.0`
+> **Status Modul:** Fitur profil dan pengaturan mandiri tersedia; kesiapan produksi belum dinilai ulang setelah patch keamanan `v3.7.3`
+> **Tanggal Pembaharuan:** 01 November 2026
 
 ---
 

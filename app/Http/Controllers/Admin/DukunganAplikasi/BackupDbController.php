@@ -7,6 +7,7 @@ use App\Http\Requests\Admin\DukunganAplikasi\BackupDbRequest;
 use App\Models\Admin\DukunganAplikasi\AppSetting;
 use App\Services\DukunganAplikasi\CloudBackupService;
 use App\Traits\HasNotification;
+use App\Traits\AuthorizesMenuPermissions;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
@@ -16,7 +17,7 @@ use Illuminate\Support\Facades\Response;
 
 class BackupDbController extends Controller
 {
-    use HasNotification;
+    use HasNotification, AuthorizesMenuPermissions;
 
     protected string $backupPath;
 
@@ -33,6 +34,7 @@ class BackupDbController extends Controller
      */
     public function index()
     {
+        $this->authorizeMenuPermission('read', 'dukunganaplikasi/backup-db');
         $dbName = DB::getDatabaseName();
         $rawTables = DB::select('SHOW TABLES');
         $keyName = "Tables_in_{$dbName}";
@@ -128,13 +130,13 @@ class BackupDbController extends Controller
         $cloudConfig = [
             'driver' => AppSetting::get('backup_cloud_driver', 'none'),
             's3_key' => AppSetting::get('backup_cloud_s3_key', ''),
-            's3_secret' => AppSetting::get('backup_cloud_s3_secret', ''),
+            's3_secret_configured' => filled(AppSetting::get('backup_cloud_s3_secret', '')),
             's3_region' => AppSetting::get('backup_cloud_s3_region', 'ap-southeast-1'),
             's3_bucket' => AppSetting::get('backup_cloud_s3_bucket', ''),
             's3_endpoint' => AppSetting::get('backup_cloud_s3_endpoint', ''),
             's3_use_path_style' => (bool) AppSetting::get('backup_cloud_s3_use_path_style', 0),
             'gdrive_folder_id' => AppSetting::get('backup_cloud_gdrive_folder_id', ''),
-            'gdrive_service_account' => AppSetting::get('backup_cloud_gdrive_service_account', ''),
+            'gdrive_service_account_configured' => filled(AppSetting::get('backup_cloud_gdrive_service_account', '')),
             'last_sync_at' => AppSetting::get('backup_last_cloud_sync_at'),
             'last_sync_status' => AppSetting::get('backup_last_cloud_sync_status'),
         ];
@@ -155,6 +157,7 @@ class BackupDbController extends Controller
      */
     public function processBackup(BackupDbRequest $request)
     {
+        $this->authorizeMenuPermission('create', 'dukunganaplikasi/backup-db');
         $dbName = DB::getDatabaseName();
         $backupType = $request->input('backup_type', 'full');
         $includeCreateDb = $request->boolean('include_create_db');
@@ -271,9 +274,7 @@ class BackupDbController extends Controller
      */
     public function saveSchedule(Request $request)
     {
-        if (!auth()->user()->can('create dukunganaplikasi/backup-db') && !auth()->user()->can('update dukunganaplikasi/backup-db')) {
-            abort(403, 'Akses tidak diizinkan.');
-        }
+        $this->authorizeMenuPermission('update', 'dukunganaplikasi/backup-db');
 
         $validated = $request->validate([
             'backup_schedule_enabled' => 'nullable|boolean',
@@ -310,9 +311,7 @@ class BackupDbController extends Controller
      */
     public function saveCloud(Request $request)
     {
-        if (!auth()->user()->can('create dukunganaplikasi/backup-db') && !auth()->user()->can('update dukunganaplikasi/backup-db')) {
-            abort(403, 'Akses tidak diizinkan.');
-        }
+        $this->authorizeMenuPermission('update', 'dukunganaplikasi/backup-db');
 
         $validated = $request->validate([
             'backup_cloud_driver' => 'required|in:none,s3,gdrive',
@@ -355,6 +354,7 @@ class BackupDbController extends Controller
      */
     public function testCloud(Request $request, CloudBackupService $cloudService)
     {
+        $this->authorizeMenuPermission('update', 'dukunganaplikasi/backup-db');
         $driver = $request->input('driver', 's3');
 
         $config = [];
@@ -405,11 +405,11 @@ class BackupDbController extends Controller
      */
     public function syncFileToCloud(string $filename, CloudBackupService $cloudService)
     {
-        if (!auth()->user()->can('create dukunganaplikasi/backup-db') && !auth()->user()->can('update dukunganaplikasi/backup-db')) {
-            abort(403, 'Akses tidak diizinkan.');
-        }
+        $this->authorizeMenuPermission('update', 'dukunganaplikasi/backup-db');
 
-        $filePath = $this->backupPath . '/' . basename($filename);
+        $safeFilename = basename($filename);
+        abort_unless(preg_match('/\\Abackup_[A-Za-z0-9_.-]+\\.sql(?:\\.gz)?\\z/i', $safeFilename), 404);
+        $filePath = $this->backupPath . '/' . $safeFilename;
         if (!File::exists($filePath)) {
             $this->notifyError("Berkas '{$filename}' tidak ditemukan di storage lokal.", 'Gagal!');
             return redirect()->back();
@@ -437,7 +437,10 @@ class BackupDbController extends Controller
      */
     public function download(string $filename)
     {
-        $filePath = $this->backupPath . '/' . basename($filename);
+        $this->authorizeMenuPermission('read', 'dukunganaplikasi/backup-db');
+        $safeFilename = basename($filename);
+        abort_unless(preg_match('/\\Abackup_[A-Za-z0-9_.-]+\\.sql(?:\\.gz)?\\z/i', $safeFilename), 404);
+        $filePath = $this->backupPath . '/' . $safeFilename;
 
         if (!File::exists($filePath)) {
             $this->notifyError("Berkas backup '{$filename}' tidak ditemukan.", 'Gagal!');
@@ -452,7 +455,10 @@ class BackupDbController extends Controller
      */
     public function destroy(string $filename)
     {
-        $filePath = $this->backupPath . '/' . basename($filename);
+        $this->authorizeMenuPermission('delete', 'dukunganaplikasi/backup-db');
+        $safeFilename = basename($filename);
+        abort_unless(preg_match('/\\Abackup_[A-Za-z0-9_.-]+\\.sql(?:\\.gz)?\\z/i', $safeFilename), 404);
+        $filePath = $this->backupPath . '/' . $safeFilename;
 
         if (File::exists($filePath)) {
             File::delete($filePath);

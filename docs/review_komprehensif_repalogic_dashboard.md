@@ -1,11 +1,13 @@
 # 📑 Laporan Review Komprehensif & Evaluasi Arsitektur
 ## Proyek: REPALOGIC Dashboard
 
-> **Dokumen:** Hasil Audit Teknis, Arsitektur Sistem, Kesiapan Operasional Enterprise & Pengalaman Pengguna (UI/UX)  
-> **Lokasi File:** `docs/review_komprehensif_repalogic_dashboard.md`  
-> **Target Proyek:** REPALOGIC Dashboard Platform (Laravel 11.x / PHP 8.2+ / Spatie RBAC / Inspinia Admin Theme)  
-> **Status Penilaian:** ⭐⭐⭐⭐⭐ **(9.85 / 10 - Enterprise Grade & Production Ready)**  
-> **Tanggal Review:** 06 Oktober 2026
+> **Dokumen:** Hasil Audit Teknis, Arsitektur Sistem, Kesiapan Operasional Enterprise & Pengalaman Pengguna (UI/UX)
+> **Lokasi File:** `docs/review_komprehensif_repalogic_dashboard.md`
+> **Target Proyek:** REPALOGIC Dashboard (Laravel 13 / PHP 8.3+ / Spatie RBAC / Inspinia Admin Theme)
+> **Status Penilaian:** Review statis patch `v3.7.3`; bukan sertifikasi kesiapan produksi
+> **Tanggal Review:** 01 November 2026 20:58 WIB
+
+> **Batas review:** Pemeriksaan ini membaca source code dan menjalankan pemeriksaan sintaks PHP serta `git diff --check`. Tes fitur, uji route runtime, pengujian email/cloud, dan uji penetrasi belum dilakukan.
 
 ---
 
@@ -23,10 +25,10 @@
 
 ## 1. Ringkasan Eksekutif & Karakteristik Proyek
 
-**REPALOGIC Dashboard** bukan sekadar template antarmuka admin (*admin template*), melainkan telah berevolusi menjadi sebuah **Platform Fondasi Aplikasi Bisnis (*Enterprise Application Platform Boilerplate*)** yang siap pakai. Sistem ini menggabungkan arsitektur backend yang kokoh di atas ekosistem modern **Laravel** dengan antarmuka **Inspinia Admin & Bootstrap 5** yang telah dioptimasi secara mendalam.
+**REPALOGIC Dashboard** adalah aplikasi Laravel 13 dengan berbagai modul admin dan portal publik. Review ini memisahkan inventaris fitur dari penilaian kesiapan: luasnya fitur atau dokumentasi tidak membuktikan seluruh kontrol akses telah diuji.
 
 ### 🌟 Pilar Keunggulan Utama
-- **Kedisiplinan Arsitektur (*Rule-Based Development*):** Seluruh kode mematuhi 22 Aturan Baku Proyek (`.agents/AGENTS.md`), termasuk pemisahan murni aset CSS/JS eksternal (Rule 15), Event Delegation (Rule 2), dan anti-konflik data attribute (Rule 7).
+- **Pedoman Arsitektur:** `.agents/AGENTS.md` mendokumentasikan aturan lokal untuk struktur modul, aset, tampilan, dan interaksi. Kepatuhan perlu diperiksa per implementasi.
 - **Nuansa Aplikasi Modern (*SPA-like SSR*):** Meskipun menggunakan Server-Side Rendering (Blade), seluruh interaksi (toggle fitur, aksi massal, switch tema, polling notifikasi/chat) berjalan mulus tanpa kedip (*zero-reload* & *flicker-free*).
 - **Zero-Breakage & Fallback Reliability:** Menggunakan *Fallback Dictionaries* pada model konfigurasi sehingga aplikasi kebal terhadap *error 500* saat di-deploy di lingkungan database baru.
 - **Universal SweetAlert2 Standard:** 100% interaksi konfirmasi dan feedback menggunakan standar terpusat, mengeliminasi pop-up browser bawaan yang kaku.
@@ -49,7 +51,7 @@
 ### 2.1 Alur Otentikasi & Siklus Hidup Pengguna (*Lifecycle*)
 - **Pendaftaran Terkontrol (*Approval Workflow*):** Akun baru yang mendaftar melalui halaman register masuk dengan status `pending` (dapat diubah menjadi otomatis aktif melalui switch `auto_user_approval` di pengaturan sistem). Admin dapat menyetujui (*approve*) atau menolak (*reject*) pendaftaran lengkap dengan catatan alasan penolakan (`rejection_reason`).
 - **Pengajuan Aktivasi Ulang (*Reactivation Request*):** Pengguna dengan akun non-aktif atau ditolak dapat mengajukan banding pengaktifan akun melalui modul `AccountReactivationController`.
-- **Proteksi Kata Sandi & Lupa Sandi:** Menggunakan standar hashing `bcrypt` dengan fitur reset password mandiri via email maupun reset password instan oleh Administrator.
+- **Proteksi Kata Sandi & Lupa Sandi:** Password disimpan dengan hashing Laravel. Reset dari panel admin kini mengirim tautan melalui Password Broker; pengiriman bergantung pada konfigurasi mail yang valid.
 - **Peralihan Akun Aman (*Impersonation / Switch Account*):** Administrator dapat melakukan *login as* ke akun pengguna lain untuk investigasi teknis secara aman (`switchAccount`), dengan jaminan kembali ke akun admin melalui `switchBack` berbasis validasi sesi.
 
 ### 2.2 Keamanan Sesi & Pelacakan Aktivitas
@@ -153,7 +155,7 @@
   - *Approve / Reject Registrasi* dengan modal catatan alasan.
   - *Approve / Reject Penonaktifan*.
   - *Toggle Status Aktif/Nonaktif* cepat.
-  - *Reset Password Instan* tanpa menunggu token email.
+  - *Kirim Tautan Reset Password* melalui Laravel Password Broker; tidak menetapkan kata sandi default bersama.
   - *Penetapan Peran Massal (Bulk Assign Role)* untuk efisiensi admin.
   - *Switch Account (Impersonasi)* untuk kemudahan verifikasi peran di lapangan.
 
@@ -207,6 +209,8 @@
 ### 6.5 Pencadangan Database Mandiri (`BackupDbController`)
 - **Pencadangan Seketika (.sql):** Menjalankan *dump* database secara otomatis ke direktori aman `storage/app/backups/`.
 - **Manajemen Berkas Cadangan:** Menyediakan tabel daftar riwayat pencadangan, kalkulasi ukuran file, tombol unduh langsung dengan proteksi otorisasi, dan penghapusan file cadangan yang tidak diperlukan.
+- **Batas permission (v3.7.3):** Membaca/unduh memerlukan `read`, membuat backup `create`, mengatur jadwal/cloud dan sinkronisasi `update`, sedangkan penghapusan berkas memerlukan `delete` pada menu `dukunganaplikasi/backup-db`.
+- **Secret cloud:** View hanya menerima penanda secret terkonfigurasi, bukan nilai secret S3 atau kredensial service account Google Drive. Backup lokal tetap perlu dilindungi lewat permission filesystem dan prosedur retensi/pemulihan deployment.
 
 ### 6.6 Konfigurasi Website Dinamis (`KonfigurasiWebsiteController`)
 - **Manajemen Tema Frontend:** Pengaturan multi-tema untuk tampilan landing page publik.
@@ -214,23 +218,18 @@
 
 ---
 
-## 7. Matriks Penilaian Mutu & Rekomendasi Roadmap
+## 7. Status Review dan Pekerjaan Verifikasi
 
-### 📊 Kartu Skor Evaluasi Teknis
+| Area | Status berdasarkan review statis | Verifikasi lanjutan |
+| :--- | :--- | :--- |
+| Route dan permission admin | Patch menambahkan pemeriksaan server-side untuk operasi sensitif yang ditinjau | Uji setiap route dengan guest, user tanpa permission, admin, dan superadmin. |
+| Penugasan role/permission | Penugasan admin/superadmin dibatasi; delegasi permission diperiksa terhadap hak pemberi | Uji import, bulk assignment, direct permission, custom role, dan data role deployment. |
+| Editor kode website | Endpoint baca/tulis Blade dibatasi ke superadmin | Uji akses langsung dan pastikan konten hanya dapat ditulis pada section yang diizinkan. |
+| Backup dan secrets | Akses operasi dibedakan; secret cloud tidak lagi dirender pada view | Uji export/download/delete, email/cloud provider, backup terjadwal, dan restore di staging. |
+| Riwayat sosial | Scope pertemanan/pesan/media dipersempit | Pastikan pengguna hanya melihat riwayat pasangan yang relevan dan media privat tetap tertutup. |
+| Kesiapan produksi | Belum dinyatakan | Perlu tes otomatis, smoke test deployment, review konfigurasi, pemulihan backup, dan audit keamanan menyeluruh. |
 
-| Dimensi Evaluasi | Skor | Catatan & Analisis |
-| :--- | :---: | :--- |
-| **1. Auth & Permission (Kewenangan User)** | **10 / 10** | Alur approval registrasi, deactivation request, Spatie Matrix dengan deduplikasi otomatis, dan lock screen idle sangat lengkap. |
-| **2. Dashboard** | **9.8 / 10** | Tampilan adaptif role admin vs user, grafik tren login 7 hari, monitoring cadangan DB, dan widget komunikasi interaktif. |
-| **3. Profil Pengguna (User Profile)** | **10 / 10** | Pengelolaan data KTP lengkap, crop avatar 1:1, kustomisasi cover banner WYSIWYG, sistem pertemanan, dan integrasi pesan instan. |
-| **4. Manajemen Pengguna** | **9.9 / 10** | CRUD multi-status, approval/rejection modal, bulk assign role, switch account (impersonasi), dan audit log login detail. |
-| **5. Dukungan Aplikasi (Core Engine)** | **9.8 / 10** | Feature flag, maintenance center (clean orphan images, fix symlink, flush cache), menu 3-level, backup DB, dan 6-domain i18n engine. |
-| **Kualitas Arsitektur & Kepatuhan Baku** | **9.9 / 10** | Mematuhi 22 Aturan Baku Proyek (`AGENTS.md`), pemisahan aset Rule 15, dan fallback dictionary anti-error 500. |
-| **Rata-Rata Penilaian Menyeluruh** | ⭐ **9.9 / 10** | **Enterprise-Grade Production Ready** |
-
----
-
-### 🚀 Rekomendasi Roadmap Pengembangan Selanjutnya
+### Rekomendasi Roadmap Pengembangan Selanjutnya
 
 1. **Two-Factor Authentication (2FA / TOTP):** ✅ *(Selesai Diimplementasikan pada `v3.4.0`)*
    - Integrasi Two-Factor Authentication berbasis RFC 6238 TOTP (Google Authenticator, Authy, Microsoft Authenticator) pada Profil Pengguna dengan rendering QR Code SVG offline, verifikasi kode 6-digit dengan toleransi clock drift, manajemen 8 kode pemulihan (*recovery codes*) terenkripsi AES-256 (unduh .txt & salin), dialog regenerasi & penonaktifan terproteksi kata sandi, serta layar tantangan login terdedikasi (`two-factor-challenge`) dengan switch toggle ke mode pemulihan darurat.
@@ -243,5 +242,4 @@
 
 ---
 
-> **Kesimpulan Akhir:**  
-> Proyek **REPALOGIC Dashboard** memiliki kualitas rancang bangun, estetika antarmuka, dan arsitektur kode yang **luar biasa matang**. Seluruh modul dari Auth & Permission, Dashboard, Profil Pengguna, Manajemen Pengguna, hingga Dukungan Aplikasi telah terintegrasi secara harmonis, andal, dan siap digunakan dalam skala produksi korporat (*Production Ready*). 🚀
+> **Kesimpulan Akhir:** Patch `v3.7.3` memperbaiki beberapa celah otorisasi dan paparan data yang ditemukan dalam pemeriksaan kode. Hasil ini belum membuktikan kesiapan produksi: tes regresi, uji role-permission pada database deployment, verifikasi layanan email/cloud, serta uji backup-restore masih perlu dilakukan.

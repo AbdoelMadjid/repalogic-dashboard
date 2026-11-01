@@ -1,18 +1,20 @@
 # 🎨 Dokumentasi Arsitektur Engine Dinamisasi Tema & Seksi Website
 
-> **Status Sistem:** Production-Ready (Enterprise Grade Modular Architecture)  
-> **Lokasi File Dokumentasi:** `docs/arsitektur_dinamisasi_tema_website.md`  
-> **Aplikasi:** REPALOGIC Dashboard  
-> **Route URL:** `/admin/dukunganaplikasi/konfigurasi-website`  
-> **Controller:** [`App\Http\Controllers\Admin\DukunganAplikasi\KonfigurasiWebsiteController`](../app/Http/Controllers/Admin/DukunganAplikasi/KonfigurasiWebsiteController.php)  
-> **Aset Terpisah (Rule 15):** [`public/assets/css/admin/dukunganaplikasi/konfigurasi-website.css`](../public/assets/css/admin/dukunganaplikasi/konfigurasi-website.css) & [`public/assets/js/admin/dukunganaplikasi/konfigurasi-website.js`](../public/assets/js/admin/dukunganaplikasi/konfigurasi-website.js)  
-> **Terakhir Diperbarui:** 04 September 2026 09:22 WIB  
+> **Status Sistem:** Implementasi tersedia; editor file Blade dibatasi untuk superadmin; kesiapan produksi belum dinilai ulang
+> **Lokasi File Dokumentasi:** `docs/arsitektur_dinamisasi_tema_website.md`
+> **Aplikasi:** REPALOGIC Dashboard
+> **Route URL:** `/admin/dukunganaplikasi/konfigurasi-website`
+> **Controller:** [`App\Http\Controllers\Admin\DukunganAplikasi\KonfigurasiWebsiteController`](../app/Http/Controllers/Admin/DukunganAplikasi/KonfigurasiWebsiteController.php)
+> **Aset Terpisah (Rule 15):** [`public/assets/css/admin/dukunganaplikasi/konfigurasi-website.css`](../public/assets/css/admin/dukunganaplikasi/konfigurasi-website.css) & [`public/assets/js/admin/dukunganaplikasi/konfigurasi-website.js`](../public/assets/js/admin/dukunganaplikasi/konfigurasi-website.js)
+> **Terakhir Diperbarui:** 01 November 2026 20:58 WIB
+
+> **Otorisasi v3.7.3:** CRUD tema dan section memerlukan permission `dukunganaplikasi/konfigurasi-website` yang sesuai. Endpoint baca/simpan file Blade pada editor kode hanya dapat digunakan superadmin karena isi Blade dieksekusi saat dirender.
 
 ---
 
 ## 📋 1. Pendahuluan & Ringkasan Eksekutif
 
-Sistem **Engine Dinamisasi Tema & Seksi Website** adalah modul pengelola tata letak dan tema halaman depan (*landing page*) yang dirancang dengan prinsip **Loose Coupling (Pemisahan Tanggung Jawab yang Ketat)**. 
+Sistem **Engine Dinamisasi Tema & Seksi Website** adalah modul pengelola tata letak dan tema halaman depan (*landing page*) yang dirancang dengan prinsip **Loose Coupling (Pemisahan Tanggung Jawab yang Ketat)**.
 
 Melalui arsitektur ini, seluruh komponen tampilan publik dipisahkan secara sempurna antara **konten visual HTML (Blade Views)** dengan **properti gaya latar belakang/layout (Database State)**. Pengembang dapat membuat seksi halaman baru dengan kode Blade yang murni dan netral, sementara administrator dapat mengubah variasi warna, gambar latar, fokus potongan gambar, hingga efek paralaks 3D secara dinamis melalui Panel Admin tanpa menyentuh baris kode satu pun.
 
@@ -96,11 +98,11 @@ flowchart TD
     A["Pengunjung Akses Landing Page /"] --> B["Controller Fetch Tema Aktif & Seksi Urut Status Active=true"]
     B --> C{"Iterasi Setiap Seksi"}
     C --> D{"Kategori bg_type"}
-    
+
     D -- "default / light / dark / primary" --> E["Bungkus dengan Wrapper bg_color_class Database"]
     D -- "image" --> F["Generate Dynamic bgStyle: background-image, background-position Y%, background-size, background-attachment"]
     F --> G["Terapkan Backdrop Blur 6px & Dark Gradient Overlay Tint"]
-    
+
     E --> H["Include File Blade Seksi: website.folder.section_file"]
     G --> H
     H --> I["Output HTML Bersumber Baku Ke Browser"]

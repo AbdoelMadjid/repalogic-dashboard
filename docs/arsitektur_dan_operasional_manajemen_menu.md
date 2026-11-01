@@ -1,12 +1,12 @@
 # 🧭 Dokumentasi Arsitektur & Operasional Modul Manajemen Menu
 
-> **Status Modul:** Production-Ready (Enterprise Grade Modular Architecture)  
-> **Lokasi File Dokumentasi:** `docs/arsitektur_dan_operasional_manajemen_menu.md`  
-> **Route URL:** `/admin/dukunganaplikasi/menu`  
-> **Controller:** [`App\Http\Controllers\Admin\DukunganAplikasi\MenuController`](../app/Http/Controllers/Admin/DukunganAplikasi/MenuController.php)  
-> **Model:** [`App\Models\Admin\DukunganAplikasi\Menu`](../app/Models/Admin/DukunganAplikasi/Menu.php)  
-> **Aset Terpisah (Rule 15):** [`public/assets/css/admin/dukunganaplikasi/menu.css`](../public/assets/css/admin/dukunganaplikasi/menu.css) & [`public/assets/js/admin/dukunganaplikasi/menu.js`](../public/assets/js/admin/dukunganaplikasi/menu.js)  
-> **Terakhir Diperbarui:** 30 September 2026 09:25 WIB  
+> **Status Modul:** Implementasi tersedia; aksi CRUD dan perubahan menu memeriksa permission server-side; kesiapan produksi belum dinilai ulang
+> **Lokasi File Dokumentasi:** `docs/arsitektur_dan_operasional_manajemen_menu.md`
+> **Route URL:** `/admin/dukunganaplikasi/menu`
+> **Controller:** [`App\Http\Controllers\Admin\DukunganAplikasi\MenuController`](../app/Http/Controllers/Admin/DukunganAplikasi/MenuController.php)
+> **Model:** [`App\Models\Admin\DukunganAplikasi\Menu`](../app/Models/Admin/DukunganAplikasi/Menu.php)
+> **Aset Terpisah (Rule 15):** [`public/assets/css/admin/dukunganaplikasi/menu.css`](../public/assets/css/admin/dukunganaplikasi/menu.css) & [`public/assets/js/admin/dukunganaplikasi/menu.js`](../public/assets/js/admin/dukunganaplikasi/menu.js)
+> **Terakhir Diperbarui:** 01 November 2026 20:58 WIB
 
 ---
 
@@ -112,15 +112,15 @@ flowchart TD
     UserReq["Pengguna Membuka Halaman Admin"] --> Composer["SidebarComposer::compose"]
     Composer --> QueryDB["Ambil Menu Aktif: parents + subMenus.subMenus"]
     QueryDB --> LoopMenu{"Iterasi Setiap Menu"}
-    
+
     LoopMenu --> CheckPerm{"Menu::isPermittedFor?"}
     CheckPerm -->|Tidak Diizinkan| SkipMenu["Abaikan Menu"]
     CheckPerm -->|Diizinkan| CheckChildren["Iterasi & Saring Sub-Menu Anak"]
-    
+
     CheckChildren --> ContainerCheck{"Ada Route/URL atau Punya Anak Aktif?"}
     ContainerCheck -->|Tidak Ada| SkipMenu
     ContainerCheck -->|Ya| GroupCategory["Kelompokkan Berdasarkan category"]
-    
+
     GroupCategory --> PassView["Kirimkan $dbMenuGroups ke View Sidenav"]
     PassView --> RenderHTML["Render _render.blade.php & _item.blade.php"]
 ```
@@ -129,6 +129,10 @@ flowchart TD
 1. **Superadmin:** Selalu diizinkan (*bypassed*).
 2. **User Biasa:** Jika menu memiliki entitas permission terdaftar di tabel `menu_permission`, sistem memeriksa apakah pengguna memiliki minimal salah satu permission (`$user->can($perm->name)`).
 3. **Menu Publik:** Jika tidak ada permission yang dikaitkan ke menu, menu dianggap publik untuk seluruh pengguna terotentikasi.
+
+### 3.3 Otorisasi Endpoint (v3.7.3)
+
+Penyaringan `SidebarComposer` hanya menentukan menu yang terlihat. Endpoint `MenuController` juga memeriksa permission `read`, `create`, `update`, atau `delete` untuk target `dukunganaplikasi/menu` di sisi server. Request AJAX untuk toggle status dan pengurutan memerlukan permission update. Menyembunyikan menu di antarmuka bukan pengganti pengecekan permission pada request.
 
 ---
 
@@ -173,5 +177,5 @@ flowchart TD
 
 ---
 
-> 📌 **Dokumentasi ini dikelola secara resmi oleh Tim Pengembang REPALOGIC Dashboard.**  
+> 📌 **Dokumentasi ini dikelola secara resmi oleh Tim Pengembang REPALOGIC Dashboard.**
 > *Setiap perubahan skema database, controller, atau alur drag & drop wajib memperbarui berkas dokumentasi ini.*
