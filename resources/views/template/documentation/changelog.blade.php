@@ -168,6 +168,31 @@
                 </div>
                 <div class="card-body p-4">
                     <div class="timeline timeline-icon-bordered">
+                        <!-- Version 3.7.4 -->
+                        <div class="timeline-item d-flex align-items-stretch">
+                            <div class="timeline-dot">
+                                <i class="ti ti-device-mobile fs-xl text-primary"></i>
+                            </div>
+                            <div class="timeline-content ps-3 pb-4 w-100">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
+                                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                                        <h5 class="fw-bold mb-0">v3.7.4</h5>
+                                        <span class="badge bg-success-subtle text-success fw-semibold fs-xs">Latest Release</span>
+                                        <span class="badge bg-success-subtle text-success border border-success-subtle fw-semibold fs-xs"><i class="ti ti-bug me-1"></i>Patch Release (Perbaikan Bug &amp; Optimasi)</span>
+                                        <span class="badge bg-secondary-subtle text-dark font-monospace fs-xs">Build: v3.7.4</span>
+                                    </div>
+                                    <span class="text-muted fs-13"><i class="ti ti-clock me-1"></i> 2026-12-21 13:59 WIB</span>
+                                </div>
+                                <h6 class="fw-semibold text-dark mb-2">Navigasi Mobile dan Sidebar Responsif</h6>
+                                <ul class="text-muted fs-14 mb-3 ps-3">
+                                    <li><strong class="text-dark">Dashboard mobile:</strong> Menambahkan navigasi bawah berbasis menu database dengan ikon saja dan submenu yang dapat dibuka dari tombol induk.</li>
+                                    <li><strong class="text-dark">Website welcome:</strong> Menambahkan navigasi bawah untuk tema Default dan Education, tombol Login/Dashboard, serta menu Education dengan submenu Pages.</li>
+                                    <li><strong class="text-dark">Navigasi dan ruang layar:</strong> Menandai anchor aktif saat scroll dan menggeser tombol kembali ke atas agar tidak menutupi navigasi bawah.</li>
+                                    <li><strong class="text-dark">Peralihan ukuran layar:</strong> Sidebar desktop dipulihkan otomatis saat viewport berubah dari mobile ke desktop tanpa refresh.</li>
+                                </ul>
+                            </div>
+                        </div>
+
                         <!-- Version 3.7.3 -->
                         <div class="timeline-item d-flex align-items-stretch">
                             <div class="timeline-dot">
@@ -177,7 +202,6 @@
                                 <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
                                     <div class="d-flex align-items-center gap-2 flex-wrap">
                                         <h5 class="fw-bold mb-0">v3.7.3</h5>
-                                        <span class="badge bg-success-subtle text-success fw-semibold fs-xs">Latest Release</span>
                                         <span class="badge bg-success-subtle text-success border border-success-subtle fw-semibold fs-xs"><i class="ti ti-bug me-1"></i>Patch Release (Perbaikan Bug &amp; Optimasi)</span>
                                         <span class="badge bg-secondary-subtle text-dark font-monospace fs-xs">Build: v3.7.3</span>
                                     </div>
