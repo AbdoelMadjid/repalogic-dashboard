@@ -5,6 +5,12 @@
     <i class="ti ti-arrow-up fs-lg"></i>
 </button>
 
+<style>
+    @media (max-width: 767.98px) {
+        #back-to-top { bottom: calc(82px + env(safe-area-inset-bottom)) !important; }
+    }
+</style>
+
 <script>
     document.addEventListener('DOMContentLoaded', function() {
         const backToTopBtn = document.getElementById('back-to-top');

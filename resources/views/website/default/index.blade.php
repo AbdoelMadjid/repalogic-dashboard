@@ -114,6 +114,7 @@
         @else
             @include('website.default.partials._back-to-top')
         @endif
+        @include('website.partials.mobile-bottom-nav', ['navStyle' => 'default'])
     </body>
 
 </html>

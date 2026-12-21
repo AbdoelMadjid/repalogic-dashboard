@@ -31,6 +31,8 @@
 
         @include('layouts.partials.sidenav')
 
+        @include('layouts.partials.mobile-bottom-nav')
+
         <div class="content-page">
             <div class="container-fluid">
 

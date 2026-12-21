@@ -2,8 +2,8 @@
 
 > **Lokasi File:** `docs/riwayat_release_dan_tag.md`  
 > **Aplikasi:** REPALOGIC Dashboard  
-> **Versi Terbaru:** `v3.7.3`
-> **Terakhir Diperbarui:** 01 November 2026 20:58 WIB
+> **Versi Terbaru:** `v3.7.4`
+> **Terakhir Diperbarui:** 21 Desember 2026 13:59 WIB
 
 ---
 
@@ -31,6 +31,13 @@ Setiap tag rilis pada **REPALOGIC Dashboard** mengikuti format penomoran baku **
   <tbody>
     <tr>
       <td align="center">1</td>
+      <td align="center"><strong><code>v3.7.4</code></strong></td>
+      <td align="center"><span style="color:#16a34a;font-weight:600;">🟢 Patch (Perbaikan)</span></td>
+      <td align="center"><code>2026-12-21 13:59 WIB</code></td>
+      <td>Navigasi Bawah Responsif pada Dashboard dan Website Welcome (Tema Default &amp; Education), Navigasi Submenu Mobile, Penanda Section Aktif saat Scroll, Tombol Kembali ke Atas yang Tidak Menutupi Navigasi, serta Pemulihan Sidebar Desktop Otomatis saat Beralih dari Ukuran Mobile</td>
+    </tr>
+    <tr>
+      <td align="center">2</td>
       <td align="center"><strong><code>v3.7.3</code></strong></td>
       <td align="center"><span style="color:#16a34a;font-weight:600;">🟢 Patch (Perbaikan)</span></td>
       <td align="center"><code>2026-11-01 20:58 WIB</code></td>

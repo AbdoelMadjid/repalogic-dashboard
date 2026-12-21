@@ -60,6 +60,12 @@
             config = htmlConfig;
         }
     }
+    // A mobile offcanvas preference can remain in sessionStorage after resizing
+    // to desktop; restore the standard visible sidebar at desktop widths.
+    if (window.innerWidth > 991 && config["sidenav-size"] === "offcanvas") {
+        config["sidenav-size"] = "default";
+        sessionStorage.setItem(storageKey, JSON.stringify(config));
+    }
     window.config = config
 
     // Apply layout attributes immediately

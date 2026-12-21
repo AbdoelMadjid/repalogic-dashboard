@@ -40,6 +40,7 @@
 
     <!-- JS Scripts -->
     @include('website.education.partials._js')
+    @include('website.partials.mobile-bottom-nav', ['navStyle' => 'education'])
     @yield('scripts')
 </body>
 

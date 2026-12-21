@@ -72,6 +72,32 @@
         }
         e.setAttribute("data-sidenav-size", size);
     }
+
+    // Apply the desktop sidebar immediately when the viewport crosses back
+    // from mobile, even if the current page was opened from the mobile tab bar.
+    let wasMobileViewport = window.innerWidth <= 991;
+    window.addEventListener("resize", () => {
+        const isDesktopViewport = window.innerWidth > 991;
+        if (!wasMobileViewport && !isDesktopViewport) {
+            wasMobileViewport = true;
+            return;
+        }
+        if (wasMobileViewport && isDesktopViewport) {
+            const currentConfig = window.config || i;
+            if (currentConfig["sidenav-size"] === "offcanvas") {
+                currentConfig["sidenav-size"] = "default";
+                try {
+                    sessionStorage.setItem("__THEME_CONFIG__", JSON.stringify(currentConfig));
+                } catch (err) {}
+            }
+            e.setAttribute("data-sidenav-size", currentConfig["sidenav-size"] || "default");
+            e.classList.remove("sidebar-enable");
+            document.getElementById("custom-backdrop")?.remove();
+            document.body.style.overflow = "";
+            document.body.style.paddingRight = "";
+        }
+        wasMobileViewport = !isDesktopViewport;
+    });
     
     if (!0 === i["sidenav-user"] || "true" === i["sidenav-user"]) {
         e.setAttribute("data-sidenav-user", "true");

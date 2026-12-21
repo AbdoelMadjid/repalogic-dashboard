@@ -373,7 +373,13 @@ class App{init(){try{this.initComponents(),this.initPreloader(),this.initPortlet
         if (width <= 991.98) {
             this.changeSidenavSize('offcanvas', false);
         } else {
-            this.changeSidenavSize(size === 'condensed' ? 'default' : size);
+            // The mobile layout applies `offcanvas` to the live DOM without
+            // changing the saved preference. When returning to desktop, never
+            // carry that temporary mobile state over to the desktop layout.
+            const desktopSize = size === 'offcanvas' || size === 'condensed' ? 'default' : size;
+            this.changeSidenavSize(desktopSize);
+            this.html.classList.remove('sidebar-enable');
+            this.hideBackdrop();
         }
     }
 
