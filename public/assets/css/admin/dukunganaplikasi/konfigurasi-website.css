@@ -30,3 +30,86 @@
         position: static;
     }
 }
+
+@media (max-width: 767.98px) {
+    #welcomeConfigTabs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.375rem !important;
+        margin-bottom: 1rem;
+    }
+
+    #welcomeConfigTabs .nav-link {
+        justify-content: center;
+        min-width: 0;
+        min-height: 2.75rem;
+        padding: 0.5rem 0.625rem !important;
+        text-align: center !important;
+        white-space: normal;
+        line-height: 1.25;
+    }
+
+    #welcomeConfigTabs .nav-link i {
+        flex: 0 0 auto;
+        margin-right: 0.375rem !important;
+    }
+
+    #welcomeConfigTabsContent {
+        min-width: 0;
+    }
+
+    #welcomeConfigTabsContent > .tab-pane > .card,
+    #welcomeConfigTabsContent > .tab-pane > form > .card {
+        margin-bottom: 1rem;
+    }
+
+    #welcomeConfigTabsContent .card-header,
+    #welcomeConfigTabsContent .card-body,
+    #welcomeConfigTabsContent .card-footer {
+        padding: 1rem;
+    }
+
+    #welcomeConfigTabsContent .card-header .card-title {
+        font-size: 1rem;
+        line-height: 1.4;
+    }
+
+    #welcomeConfigTabsContent .card-header p {
+        overflow-wrap: anywhere;
+    }
+
+    #welcomeConfigTabsContent .card-footer {
+        gap: 0.5rem;
+    }
+
+    #welcomeConfigTabsContent .card-footer > .btn {
+        width: 100%;
+    }
+
+    #welcomeConfigTabsContent .table-responsive {
+        margin-right: -1rem;
+        margin-left: -1rem;
+        padding: 0 1rem 0.25rem;
+    }
+
+    #welcomeConfigTabsContent .table {
+        min-width: 38rem;
+    }
+
+    #welcomeConfigTabsContent .form-check {
+        min-height: 1.5rem;
+    }
+
+    #welcomeConfigTabsContent .form-check-label {
+        overflow-wrap: anywhere;
+    }
+
+    #welcomeConfigTabsContent .form-check.ps-5 {
+        padding-left: 1.5rem !important;
+    }
+
+    #welcomeConfigTabsContent form.row > [class*="col-"] > .btn,
+    #welcomeConfigTabsContent .card-body form .btn {
+        width: 100%;
+    }
+}
