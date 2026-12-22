@@ -11,6 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
+        if (!Schema::hasTable('website_sections')) {
+            return;
+        }
+
         Schema::table('website_sections', function (Blueprint $table) {
             $table->string('bg_type')->default('default')->after('orders');
             $table->string('bg_color_class')->nullable()->after('bg_type');
@@ -23,6 +27,10 @@ return new class extends Migration
      */
     public function down(): void
     {
+        if (!Schema::hasTable('website_sections')) {
+            return;
+        }
+
         Schema::table('website_sections', function (Blueprint $table) {
             $table->dropColumn(['bg_type', 'bg_color_class', 'bg_image']);
         });

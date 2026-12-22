@@ -1,48 +1,12 @@
 @php
-    $navStyle = $navStyle ?? 'default';
-    if ($navStyle === 'education') {
-        $mobileWebsiteItems = [
-            ['title' => 'Home', 'icon' => 'ti ti-home', 'url' => route('education.home'), 'active' => request()->routeIs('education.home')],
-            ['title' => 'Programs', 'icon' => 'ti ti-book', 'url' => route('education.programs'), 'active' => request()->routeIs('education.programs')],
-            ['title' => 'Students', 'icon' => 'ti ti-users', 'url' => route('education.current-students'), 'active' => request()->routeIs('education.current-students')],
-            ['title' => 'Events', 'icon' => 'ti ti-calendar-event', 'url' => route('education.events'), 'active' => request()->routeIs('education.events')],
-            ['title' => 'Contacts', 'icon' => 'ti ti-phone', 'url' => route('education.contacts'), 'active' => request()->routeIs('education.contacts')],
-            ['title' => 'Pages', 'icon' => 'ti ti-category', 'url' => '#', 'active' => false, 'children' => [
-                ['title' => 'Programs', 'icon' => 'ti ti-book', 'url' => route('education.programs'), 'active' => request()->routeIs('education.programs')],
-                ['title' => 'Future Students', 'icon' => 'ti ti-user-up', 'url' => route('education.future-students'), 'active' => request()->routeIs('education.future-students')],
-                ['title' => 'Current Students', 'icon' => 'ti ti-users', 'url' => route('education.current-students'), 'active' => request()->routeIs('education.current-students')],
-                ['title' => 'Faculty & Staff', 'icon' => 'ti ti-users-group', 'url' => route('education.faculty-and-staff'), 'active' => request()->routeIs('education.faculty-and-staff')],
-                ['title' => 'Events', 'icon' => 'ti ti-calendar-event', 'url' => route('education.events'), 'active' => request()->routeIs('education.events')],
-                ['title' => 'Alumni', 'icon' => 'ti ti-school', 'url' => route('education.alumni'), 'active' => request()->routeIs('education.alumni')],
-                ['title' => 'Campus Life', 'icon' => 'ti ti-building-community', 'url' => route('education.campus-life'), 'active' => request()->routeIs('education.campus-life')],
-                ['title' => 'Research', 'icon' => 'ti ti-microscope', 'url' => route('education.research'), 'active' => request()->routeIs('education.research')],
-                ['title' => 'Apply', 'icon' => 'ti ti-file-pencil', 'url' => route('education.apply'), 'active' => request()->routeIs('education.apply')],
-                ['title' => 'Contacts', 'icon' => 'ti ti-phone', 'url' => route('education.contacts'), 'active' => request()->routeIs('education.contacts')],
-                ['title' => 'Help', 'icon' => 'ti ti-help', 'url' => route('education.help'), 'active' => request()->routeIs('education.help')],
-            ]],
-        ];
-    } else {
-        $websiteSections = isset($activeWebsiteSections)
-            ? $activeWebsiteSections->where('show_in_nav', true)
-            : collect();
-
-        if ($websiteSections->isNotEmpty()) {
-            $mobileWebsiteItems = $websiteSections->map(fn ($section, $index) => [
-                'title' => $section->nav_title ?: $section->section_name,
-                'icon' => ['ti ti-home', 'ti ti-settings', 'ti ti-sparkles', 'ti ti-credit-card', 'ti ti-star', 'ti ti-news', 'ti ti-mail'][$index % 7],
-                'url' => '#' . ($section->target_id ?: $section->section_key),
-                'active' => $index === 0,
-            ])->all();
-        } else {
-            $mobileWebsiteItems = [
-                ['title' => 'Home', 'icon' => 'ti ti-home', 'url' => '#hero', 'active' => true],
-                ['title' => 'Services', 'icon' => 'ti ti-settings', 'url' => '#services', 'active' => false],
-                ['title' => 'Features', 'icon' => 'ti ti-sparkles', 'url' => '#features', 'active' => false],
-                ['title' => 'Plans', 'icon' => 'ti ti-credit-card', 'url' => '#plans', 'active' => false],
-                ['title' => 'Contact', 'icon' => 'ti ti-mail', 'url' => '#contact', 'active' => false],
-            ];
-        }
-    }
+    $navStyle = 'default';
+    $mobileWebsiteItems = [
+        ['title' => 'Home', 'icon' => 'ti ti-home', 'url' => '#hero', 'active' => true],
+        ['title' => 'Services', 'icon' => 'ti ti-settings', 'url' => '#services', 'active' => false],
+        ['title' => 'Features', 'icon' => 'ti ti-sparkles', 'url' => '#features', 'active' => false],
+        ['title' => 'Plans', 'icon' => 'ti ti-credit-card', 'url' => '#plans', 'active' => false],
+        ['title' => 'Contact', 'icon' => 'ti ti-mail', 'url' => '#contact', 'active' => false],
+    ];
 
     $loginItem = [
         'title' => auth()->check() ? 'Dashboard' : 'Login',

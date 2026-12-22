@@ -2,8 +2,8 @@
 
 > **Lokasi File:** `docs/riwayat_release_dan_tag.md`  
 > **Aplikasi:** REPALOGIC Dashboard  
-> **Versi Terbaru:** `v3.7.5`
-> **Terakhir Diperbarui:** 22 Desember 2026 16:32 WIB
+> **Versi Terbaru:** `v3.7.6`
+> **Terakhir Diperbarui:** 22 Desember 2026 17:00 WIB
 
 ---
 
@@ -31,6 +31,13 @@ Setiap tag rilis pada **REPALOGIC Dashboard** mengikuti format penomoran baku **
   <tbody>
     <tr>
       <td align="center">1</td>
+      <td align="center"><strong><code>v3.7.6</code></strong></td>
+      <td align="center"><span style="color:#16a34a;font-weight:600;">🟢 Patch (Perbaikan)</span></td>
+      <td align="center"><code>2026-12-22 17:00 WIB</code></td>
+      <td>Penghapusan Modul Konfigurasi Website dan Tema Education, Pengalihan Halaman Utama Langsung ke Landing Page Default Inspinia, serta Penghapusan Tabel dan Aset Tema yang Tidak Terpakai</td>
+    </tr>
+    <tr>
+      <td align="center">2</td>
       <td align="center"><strong><code>v3.7.5</code></strong></td>
       <td align="center"><span style="color:#16a34a;font-weight:600;">🟢 Patch (Perbaikan)</span></td>
       <td align="center"><code>2026-12-22 16:32 WIB</code></td>

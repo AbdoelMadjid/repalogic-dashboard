@@ -7,7 +7,6 @@ use App\Http\Requests\Admin\DukunganAplikasi\FiturAplikasiRequest;
 use App\Models\Admin\DukunganAplikasi\AppSetting;
 use App\Models\Admin\DukunganAplikasi\FiturAplikasi;
 use App\Models\Admin\DukunganAplikasi\ProfilAplikasi;
-use App\Models\Admin\DukunganAplikasi\WebsiteSection;
 use App\Models\Message;
 use App\Models\User;
 use App\Models\UserConfig;
@@ -760,11 +759,6 @@ class FiturAplikasiController extends Controller
                 if (!empty($profil->logo_sm)) $dbPaths->push($profil->logo_sm);
                 if (!empty($profil->favicon)) $dbPaths->push($profil->favicon);
             }
-        }
-
-        // 5. WebsiteSection bg_image
-        if (class_exists(WebsiteSection::class)) {
-            $dbPaths = $dbPaths->merge(WebsiteSection::whereNotNull('bg_image')->where('bg_image', '!=', '')->pluck('bg_image'));
         }
 
         // 6. Message attachment

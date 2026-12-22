@@ -69,7 +69,7 @@ Modul obrolan dibangun dengan standar tinggi yang setara dengan aplikasi chat mo
 
 ### 3.3 Fleksibilitas Kustomisasi Visual (*WYSIWYG Theme Engine*)
 - Kustomisasi foto sampul profil pengguna dilengkapi slider tinggi proporsional, pemilih warna overlay, slider transparansi ($0\% - 100\%$), serta intensitas efek blur ($0\text{px} - 20\text{px}$).
-- Dukungan tema gelap (*Dark Mode*), mode monokrom, panel *Theme Customizer*, dan crop simulator dinamis pada seksi landing page.
+- Dukungan tema gelap (*Dark Mode*) dan mode monokrom pada aplikasi. Halaman publik `/` memakai landing page statis bawaan Inspinia, tanpa tema website dinamis.
 
 ---
 

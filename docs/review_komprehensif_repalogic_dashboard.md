@@ -212,9 +212,9 @@
 - **Batas permission (v3.7.3):** Membaca/unduh memerlukan `read`, membuat backup `create`, mengatur jadwal/cloud dan sinkronisasi `update`, sedangkan penghapusan berkas memerlukan `delete` pada menu `dukunganaplikasi/backup-db`.
 - **Secret cloud:** View hanya menerima penanda secret terkonfigurasi, bukan nilai secret S3 atau kredensial service account Google Drive. Backup lokal tetap perlu dilindungi lewat permission filesystem dan prosedur retensi/pemulihan deployment.
 
-### 6.6 Konfigurasi Website Dinamis (`KonfigurasiWebsiteController`)
-- **Manajemen Tema Frontend:** Pengaturan multi-tema untuk tampilan landing page publik.
-- **Manajemen Seksi Halaman (*Website Sections*):** Mengatur urutan seksi (*reordering*), sakelar aktif/nonaktif, kustomisasi tipe latar belakang (warna, gradien, gambar dengan posisi Y dan overlay), serta injeksi skrip CSS/JS kustom khusus per seksi.
+### 6.6 Landing Page Publik
+- Halaman utama `/` menggunakan landing page statis bawaan Inspinia pada `resources/views/website/default/index.blade.php`.
+- Modul konfigurasi tema dan halaman Education telah dihapus pada rilis `v3.7.6`.
 
 ---
 
@@ -238,7 +238,7 @@
 3. **Scheduled Automated DB Backup:** ✅ *(Selesai Diimplementasikan pada `v3.2.0`)*
    - Opsi backup database otomatis terjadwal (cron job harian/mingguan/bulanan via `php artisan db:backup-scheduled`), kompresi Gzip (`.sql.gz`), kebijakan retensi auto-pruning, serta sinkronisasi multi-provider ke cloud storage (Amazon S3 / S3-Compatible & Google Drive) dengan pengujian koneksi real-time.
 4. **Activity Log Module Terpisah (Model Activity Audit Trail):** ✅ *(Selesai Diimplementasikan pada `v3.3.0`)*
-   - Modul riwayat aktivitas terpisah (`admin/manajemenpengguna/activity-log`) dengan tabel `activity_logs`, trait `LogsActivity` untuk pencatatan otomatis (*create/update/delete*) pada seluruh model inti (User, Role, Menu, AppSetting, FiturAplikasi, ProfilAplikasi, WebsiteTheme, WebsiteSection), visual side-by-side diff perbandingan nilai data sebelum & sesudah, filter komprehensif (modul, event, user, rentang waktu), serta fitur pembersihan retensi log berbasis hari.
+   - Modul riwayat aktivitas terpisah (`admin/manajemenpengguna/activity-log`) dengan tabel `activity_logs`, trait `LogsActivity` untuk pencatatan otomatis (*create/update/delete*) pada seluruh model inti (User, Role, Menu, AppSetting, FiturAplikasi, ProfilAplikasi), visual side-by-side diff perbandingan nilai data sebelum & sesudah, filter komprehensif (modul, event, user, rentang waktu), serta fitur pembersihan retensi log berbasis hari.
 
 ---
 

@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Admin\DukunganAplikasi\ProfilAplikasi;
-use App\Models\Admin\DukunganAplikasi\WebsiteSection;
 use App\Models\Admin\ManajemenPengguna\UserLogin;
 use App\Models\Friendship;
 use App\Models\Message;
@@ -114,7 +113,6 @@ class DashboardController extends Controller
 
         $appProfil = ProfilAplikasi::first();
         $isMaintenance = $appProfil->is_maintenance ?? false;
-        $activeSectionsCount = WebsiteSection::where('is_active', true)->count();
 
         // 6. Pending Actions
         $pendingApprovals = User::where('status', 'pending')
@@ -201,7 +199,6 @@ class DashboardController extends Controller
             'lastBackupTime',
             'lastBackupName',
             'isMaintenance',
-            'activeSectionsCount',
             'pendingApprovals',
             'pendingDeactivations',
             'recentLogins',

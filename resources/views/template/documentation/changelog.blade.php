@@ -177,7 +177,6 @@
                                 <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
                                     <div class="d-flex align-items-center gap-2 flex-wrap">
                                         <h5 class="fw-bold mb-0">v3.7.5</h5>
-                                        <span class="badge bg-success-subtle text-success fw-semibold fs-xs">Latest Release</span>
                                         <span class="badge bg-success-subtle text-success border border-success-subtle fw-semibold fs-xs"><i class="ti ti-bug me-1"></i>Patch Release (Perbaikan Bug &amp; Optimasi)</span>
                                         <span class="badge bg-secondary-subtle text-dark font-monospace fs-xs">Build: v3.7.5</span>
                                     </div>
@@ -187,6 +186,28 @@
                                 <ul class="text-muted fs-14 mb-3 ps-3">
                                     <li>Menjaga label navigasi header tetap satu baris dan menstabilkan lebar kolom pencarian.</li>
                                     <li>Menghapus tombol Daftar dari header Education agar hanya tombol Masuk yang tampil untuk pengunjung.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Version 3.7.6 -->
+                        <div class="timeline-item d-flex align-items-stretch">
+                            <div class="timeline-dot"><i class="ti ti-world-off fs-xl text-primary"></i></div>
+                            <div class="timeline-content ps-3 pb-4 w-100">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
+                                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                                        <h5 class="fw-bold mb-0">v3.7.6</h5>
+                                        <span class="badge bg-success-subtle text-success fw-semibold fs-xs">Latest Release</span>
+                                        <span class="badge bg-success-subtle text-success border border-success-subtle fw-semibold fs-xs"><i class="ti ti-bug me-1"></i>Patch Release (Perbaikan &amp; Penghapusan Modul)</span>
+                                        <span class="badge bg-secondary-subtle text-dark font-monospace fs-xs">Build: v3.7.6</span>
+                                    </div>
+                                    <span class="text-muted fs-13"><i class="ti ti-clock me-1"></i> 2026-12-22 17:00 WIB</span>
+                                </div>
+                                <h6 class="fw-semibold text-dark mb-2">Landing Page Default Inspinia dan Penghapusan Modul Education</h6>
+                                <ul class="text-muted fs-14 mb-3 ps-3">
+                                    <li>Route utama langsung memuat Blade landing page default Inspinia dengan section dan navigasi statis.</li>
+                                    <li>Menghapus route admin konfigurasi website, tema Education, controller, view, aset, seeder, model, dan kamus terjemahan terkait.</li>
+                                    <li>Menambahkan migration untuk menghapus tabel tema dan seksi website beserta upload background yang sudah tidak digunakan.</li>
                                 </ul>
                             </div>
                         </div>

@@ -64,7 +64,5 @@ class DatabaseSeeder extends Seeder
         // 7. Seed Pengaturan Sistem Aplikasi
         $this->call(AppSettingSeeder::class);
 
-        // 8. Seed Tema & Seksi Website Landing Page
-        $this->call(WebsiteThemeSeeder::class);
     }
 }

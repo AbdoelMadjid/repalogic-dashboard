@@ -65,7 +65,7 @@ public/assets/data/translations/
 | **3** | **Topbar & Global UI** | `topbar.json` | Komponen bilah atas & header | `topbar-search`, `notifications`, `mark-all-read`, `profile` |
 | **4** | **Autentikasi & Akun** | `auth.json` | Layar login, register, reset sandi | `login-title`, `remember-me`, `forgot-password`, `lock-screen` |
 | **5** | **Admin Customizer** | `customizer.json` | Panel konfigurasi tema tampilan | `theme-mode`, `dark-mode`, `sidenav-size`, `topbar-color` |
-| **6** | **Landing Page & Website** | `frontpage.json` | Halaman publik & landing section | `hero-title`, `get-started`, `contact-us`, `testimonials` |
+| **6** | **Landing Page & Website** | `frontpage.json` | Domain terpisah yang kini kosong; halaman publik `/` memakai Blade statis bawaan Inspinia dan tidak ikut pemilihan bahasa admin | — |
 
 ---
 

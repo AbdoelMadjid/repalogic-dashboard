@@ -16,21 +16,8 @@ class AuthenticatedSessionController extends Controller
      */
     public function create(): \Illuminate\Http\Response|\Illuminate\View\View
     {
-        $view = 'auth.login';
-
-        if (class_exists(\App\Models\Admin\DukunganAplikasi\WebsiteTheme::class)) {
-            try {
-                $activeTheme = \App\Models\Admin\DukunganAplikasi\WebsiteTheme::getActiveTheme();
-                if ($activeTheme && view()->exists("website.{$activeTheme->folder}.page-signin-1")) {
-                    $view = "website.{$activeTheme->folder}.page-signin-1";
-                }
-            } catch (\Exception $e) {
-                // Fallback to default auth.login
-            }
-        }
-
         return response()
-            ->view($view)
+            ->view('auth.login')
             ->header('Cache-Control', 'no-cache, no-store, max-age=0, must-revalidate')
             ->header('Pragma', 'no-cache')
             ->header('Expires', 'Fri, 01 Jan 1990 00:00:00 GMT');

@@ -196,7 +196,7 @@ Berikut adalah linimasa pencapaian dan rencana pengembangan arsitektur proyek Re
 - [x] **Fase 4: Hub Pengaturan Sistem, Mode Pemeliharaan & Kustomisasi Profil WYSIWYG**
   - Pusat pengaturan 6 widget, auto lock screen dengan idle timer dinamis, dan middleware proteksi 503 Maintenance Mode.
   - Editor interaktif sampul profil (slider tinggi, overlay swatches, opacity, blur, warna motto, dan WhatsApp field).
-  - Dinamisasi tema & seksi landing page publik (*Loose Coupling*, paralaks 3D, crop simulator).
+  - Halaman publik `/` memakai landing page statis bawaan Inspinia dari `resources/views/website/default/index.blade.php`; tampilan awal tidak lagi dipilih dari tema atau database.
 - [x] **Fase 5: Triad Sosial & Komunikasi Real-Time (Pertemanan, Notifikasi & Chat Messages)**
   - Jaringan pertemanan internal, tombol suka profil (*Profile Likes*), dan sinkronisasi lonceng notifikasi reaktif.
   - Engine chat percakapan *1-on-1*, menu aksi 3-titik (*3-Dots Dropdown*), reaksi emoji sejajar (*inline clean reactions*), perekam pesan suara (*Voice Note*), kutipan balasan (*Reply*), penyematan (*Pin*), penerusan (*Forward*), pencarian teks dalam chat, dan penghapusan ganda (*Dual-Mode Deletion*).

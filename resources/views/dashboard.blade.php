@@ -900,12 +900,12 @@
                                             </a>
                                         </div>
                                         <div class="col-6 col-sm-4">
-                                            <a href="{{ route('admin.dukunganaplikasi.konfigurasi-website.index') }}" class="quick-action-tile">
+                                            <a href="{{ route('admin.dukunganaplikasi.profil-aplikasi.index') }}" class="quick-action-tile">
                                                 <div class="quick-action-icon bg-purple-subtle text-purple">
                                                     <i class="ti ti-world-www"></i>
                                                 </div>
-                                                <span class="fw-semibold fs-13 text-center text-truncate w-100">Konfigurasi Web</span>
-                                                <span class="fs-xxs text-muted mt-0.5 text-truncate w-100 text-center">Tema &amp; landing</span>
+                                                <span class="fw-semibold fs-13 text-center text-truncate w-100">Profil Aplikasi</span>
+                                                <span class="fs-xxs text-muted mt-0.5 text-truncate w-100 text-center">Identitas aplikasi</span>
                                             </a>
                                         </div>
                                     </div>

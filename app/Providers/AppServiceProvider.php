@@ -65,20 +65,5 @@ class AppServiceProvider extends ServiceProvider
             }
         });
 
-        View::composer(['welcome', 'website.*', 'website.*.partials.*', 'website.default.partials.*'], function ($view) {
-            if (class_exists(\App\Models\Admin\DukunganAplikasi\WebsiteTheme::class)) {
-                try {
-                    $activeTheme = \App\Models\Admin\DukunganAplikasi\WebsiteTheme::getActiveTheme();
-                    $view->with('activeWebsiteTheme', $activeTheme);
-                    $view->with('activeWebsiteSections', $activeTheme ? $activeTheme->activeSections : collect());
-                } catch (\Exception $e) {
-                    $view->with('activeWebsiteTheme', null);
-                    $view->with('activeWebsiteSections', collect());
-                }
-            } else {
-                $view->with('activeWebsiteTheme', null);
-                $view->with('activeWebsiteSections', collect());
-            }
-        });
     }
 }

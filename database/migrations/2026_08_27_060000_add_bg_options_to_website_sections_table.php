@@ -11,6 +11,10 @@ return new class extends Migration
      */
     public function up(): void
     {
+        if (!Schema::hasTable('website_sections')) {
+            return;
+        }
+
         Schema::table('website_sections', function (Blueprint $table) {
             $table->string('bg_size', 50)->default('cover')->nullable()->after('bg_position_y');
             $table->string('bg_attachment', 50)->default('scroll')->nullable()->after('bg_size');
@@ -25,6 +29,10 @@ return new class extends Migration
      */
     public function down(): void
     {
+        if (!Schema::hasTable('website_sections')) {
+            return;
+        }
+
         Schema::table('website_sections', function (Blueprint $table) {
             $table->dropColumn([
                 'bg_size',

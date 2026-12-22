@@ -26,23 +26,13 @@
 
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
                 <ul class="navbar-nav fw-medium gap-2 fs-sm mx-auto mt-2 mt-lg-0" id="navbar-example">
-                    @if (isset($activeWebsiteSections) && $activeWebsiteSections->where('show_in_nav', true)->isNotEmpty())
-                        @foreach ($activeWebsiteSections->where('show_in_nav', true) as $navSec)
-                            <li class="nav-item">
-                                <a class="nav-link {{ $loop->first ? 'active' : '' }}" href="#{{ $navSec->target_id ?: $navSec->section_key }}">
-                                    {{ $navSec->nav_title ?: $navSec->section_name }}
-                                </a>
-                            </li>
-                        @endforeach
-                    @else
-                        <li class="nav-item"><a class="nav-link active" href="#hero">Home</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#plans">Plans</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#reviews">Reviews</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#blog">Blog</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
-                    @endif
+                    <li class="nav-item"><a class="nav-link active" href="#hero">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#plans">Plans</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#reviews">Reviews</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#blog">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
                 </ul>
 
                 <div>
