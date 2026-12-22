@@ -7,93 +7,48 @@
             <!-- 1. Left Brand & Profile Column -->
             <div class="col-lg-4 col-xl-3">
                 <div class="d-flex align-items-center gap-2 mb-3">
-                    @if ($appProfil && !empty($appProfil->logo_lg) && Storage::disk('public')->exists($appProfil->logo_lg))
-                        <img src="{{ asset('storage/' . $appProfil->logo_lg) }}" alt="{{ $appProfil->app_name }}" height="34" style="object-fit: contain;" />
-                    @else
-                        <img src="{{ asset('assets_default/images/logo.png') }}" alt="logo" height="32" />
-                    @endif
+                    @php
+                        $footerLogoUrl = $welcomeSettings?->footer_logo_light
+                            ? $welcomeSettings->assetUrl('footer_logo_light', 'assets_default/images/logo.png')
+                            : ($welcomeSettings?->footer_logo_dark
+                                ? $welcomeSettings->assetUrl('footer_logo_dark', 'assets_default/images/logo.png')
+                                : asset('assets_default/images/logo.png'));
+                    @endphp
+                    <img src="{{ $footerLogoUrl }}" alt="{{ $appProfil->app_name ?? config('app.name') }}" height="34" style="object-fit: contain;" />
                 </div>
 
                 <p class="fs-13 text-white text-opacity-70 leading-relaxed mb-4" style="max-width: 320px;">
                     {{ $appProfil->meta_description ?? 'Sistem Manajemen Dashboard Admin terintegrasi berbasis Laravel & Inspinia Theme yang modern, aman, dan fleksibel.' }}
                 </p>
 
-                <!-- Social Icons with Glassmorphic Circular Glow -->
-                <div class="d-flex gap-2 mb-2">
-                    <a href="#!" class="footer-social-btn" title="Facebook">
-                        <i class="ti ti-brand-facebook fs-16"></i>
-                    </a>
-                    <a href="#!" class="footer-social-btn" title="Twitter / X">
-                        <i class="ti ti-brand-x fs-16"></i>
-                    </a>
-                    <a href="#!" class="footer-social-btn" title="Instagram">
-                        <i class="ti ti-brand-instagram fs-16"></i>
-                    </a>
-                    <a href="#!" class="footer-social-btn" title="WhatsApp">
-                        <i class="ti ti-brand-whatsapp fs-16"></i>
-                    </a>
-                    <a href="https://github.com/AbdoelMadjid/repalogic-dashboard" target="_blank" class="footer-social-btn" title="GitHub Repository">
-                        <i class="ti ti-brand-github fs-16"></i>
-                    </a>
-                </div>
+                @foreach (($welcomeFooterGroups ?? collect())->where('type', 'social') as $socialGroup)
+                    <div class="d-flex gap-2 mb-2" aria-label="{{ $socialGroup->title }}">
+                        @foreach ($socialGroup->links->where('is_active', true) as $socialLink)
+                            <a href="{{ $socialLink->url }}" class="footer-social-btn" title="{{ $socialLink->label }}" aria-label="{{ $socialLink->label }}" @if (str_starts_with($socialLink->url, 'http')) target="_blank" rel="noopener noreferrer" @endif>
+                                @if ($socialLink->icon)<i class="{{ $socialLink->icon }} fs-16"></i>@else<span class="fs-12">{{ \Illuminate\Support\Str::upper(\Illuminate\Support\Str::substr($socialLink->label, 0, 1)) }}</span>@endif
+                            </a>
+                        @endforeach
+                    </div>
+                @endforeach
             </div>
             <!-- end col-->
 
             <!-- 2. Right Navigation Links (Company & Community in 2 Sub-Columns Each) -->
             <div class="col-lg-8 col-xl-8">
                 <div class="row g-4 g-lg-5">
-                    <!-- Company Group -->
-                    <div class="col-12 col-md-6">
-                        <div class="d-flex align-items-center gap-2 mb-3 pb-1 border-bottom border-white border-opacity-10">
-                            <span class="rounded-pill bg-primary" style="width: 4px; height: 16px;"></span>
-                            <h6 class="text-uppercase text-white fw-bold fs-12 letter-spacing-1 mb-0">Company</h6>
-                        </div>
-                        <div class="row g-2">
-                            <div class="col-6">
-                                <ul class="nav flex-column">
-                                    <li class="nav-item mb-1.5"><a class="footer-link" href="#!"><i class="ti ti-chevron-right fs-12 opacity-50 me-1"></i> Our Story</a></li>
-                                    <li class="nav-item mb-1.5"><a class="footer-link" href="#!"><i class="ti ti-chevron-right fs-12 opacity-50 me-1"></i> Leadership</a></li>
-                                    <li class="nav-item mb-1.5">
-                                        <a class="footer-link d-inline-flex align-items-center" href="#!">
-                                            <i class="ti ti-chevron-right fs-12 opacity-50 me-1"></i> Careers 
-                                            <span class="badge bg-warning text-dark rounded-pill px-2 py-0.5 fs-10 ms-2 fw-bold">Hiring</span>
-                                        </a>
-                                    </li>
-                                </ul>
+                    @foreach (($welcomeFooterGroups ?? collect())->where('type', 'links') as $footerGroup)
+                        <div class="col-12 col-md-6">
+                            <div class="d-flex align-items-center gap-2 mb-3 pb-1 border-bottom border-white border-opacity-10">
+                                <span class="rounded-pill {{ $loop->first ? 'bg-primary' : 'bg-info' }}" style="width: 4px; height: 16px;"></span>
+                                <h6 class="text-uppercase text-white fw-bold fs-12 letter-spacing-1 mb-0">{{ $footerGroup->title }}</h6>
                             </div>
-                            <div class="col-6">
-                                <ul class="nav flex-column">
-                                    <li class="nav-item mb-1.5"><a class="footer-link" href="#!"><i class="ti ti-chevron-right fs-12 opacity-50 me-1"></i> Press &amp; Media</a></li>
-                                    <li class="nav-item mb-1.5"><a class="footer-link" href="#!"><i class="ti ti-chevron-right fs-12 opacity-50 me-1"></i> Investor Relations</a></li>
-                                    <li class="nav-item mb-1.5"><a class="footer-link" href="#!"><i class="ti ti-chevron-right fs-12 opacity-50 me-1"></i> Sustainability</a></li>
-                                </ul>
-                            </div>
+                            <ul class="nav row">
+                                @foreach ($footerGroup->links->where('is_active', true) as $footerLink)
+                                    <li class="nav-item col-6 mb-1"><a class="footer-link" href="{{ $footerLink->url }}" @if (str_starts_with($footerLink->url, 'http')) target="_blank" rel="noopener noreferrer" @endif>@if ($footerLink->icon)<i class="{{ $footerLink->icon }} fs-12 me-1"></i>@else<i class="ti ti-chevron-right fs-12 opacity-50 me-1"></i>@endif{{ $footerLink->label }}</a></li>
+                                @endforeach
+                            </ul>
                         </div>
-                    </div>
-
-                    <!-- Community Group -->
-                    <div class="col-12 col-md-6">
-                        <div class="d-flex align-items-center gap-2 mb-3 pb-1 border-bottom border-white border-opacity-10">
-                            <span class="rounded-pill bg-info" style="width: 4px; height: 16px;"></span>
-                            <h6 class="text-uppercase text-white fw-bold fs-12 letter-spacing-1 mb-0">Community</h6>
-                        </div>
-                        <div class="row g-2">
-                            <div class="col-6">
-                                <ul class="nav flex-column">
-                                    <li class="nav-item mb-1.5"><a class="footer-link" href="#!"><i class="ti ti-chevron-right fs-12 opacity-50 me-1"></i> Forum Diskusi</a></li>
-                                    <li class="nav-item mb-1.5"><a class="footer-link" href="#!"><i class="ti ti-chevron-right fs-12 opacity-50 me-1"></i> Events &amp; Meetups</a></li>
-                                    <li class="nav-item mb-1.5"><a class="footer-link" href="#!"><i class="ti ti-chevron-right fs-12 opacity-50 me-1"></i> Ambassadors</a></li>
-                                </ul>
-                            </div>
-                            <div class="col-6">
-                                <ul class="nav flex-column">
-                                    <li class="nav-item mb-1.5"><a class="footer-link" href="#!"><i class="ti ti-chevron-right fs-12 opacity-50 me-1"></i> Cerita Pengguna</a></li>
-                                    <li class="nav-item mb-1.5"><a class="footer-link" href="#!"><i class="ti ti-chevron-right fs-12 opacity-50 me-1"></i> Open Source</a></li>
-                                    <li class="nav-item mb-1.5"><a class="footer-link" href="#!"><i class="ti ti-chevron-right fs-12 opacity-50 me-1"></i> Panduan Komunitas</a></li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
+                    @endforeach
                 </div>
                 <!-- end row-->
             </div>

@@ -1,0 +1,32 @@
+.welcome-config-tabs {
+    position: sticky;
+    top: 1rem;
+}
+
+.welcome-config-tabs .nav-link {
+    color: #475569;
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    text-align: left;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.welcome-config-tabs .nav-link:hover {
+    color: #0f172a;
+    background-color: #e2e8f0;
+}
+
+.welcome-config-tabs .nav-link.active {
+    color: #fff !important;
+    background-color: #3b82f6 !important;
+    border-color: #3b82f6;
+    box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.35);
+}
+
+@media (max-width: 991.98px) {
+    .welcome-config-tabs {
+        position: static;
+    }
+}

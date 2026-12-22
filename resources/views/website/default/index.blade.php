@@ -1,21 +1,17 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{ $welcomeSettings->language ?? 'id' }}">
 
     <head>
         <meta charset="utf-8" />
-        <title>{{ $appProfil->app_name ?? 'REPALOGIC Dashboard' }} - Landing Page</title>
+        <title>{{ $welcomeSettings->page_title ?: (($appProfil->app_name ?? 'REPALOGIC Dashboard') . ' - Landing Page') }}</title>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="description"
-            content="{{ $appProfil->meta_description ?? 'Inspinia Admin Dashboard & Management System' }}" />
-        <meta name="keywords" content="{{ $appProfil->meta_keywords ?? 'admin, dashboard, repalogic, php, laravel' }}" />
-        <meta name="author" content="{{ $appProfil->meta_author ?? 'WebAppLayers' }}" />
+            content="{{ $welcomeSettings->meta_description ?: ($appProfil->meta_description ?? 'Inspinia Admin Dashboard & Management System') }}" />
+        <meta name="keywords" content="{{ $welcomeSettings->meta_keywords ?: ($appProfil->meta_keywords ?? 'admin, dashboard, repalogic, php, laravel') }}" />
+        <meta name="author" content="{{ $welcomeSettings->meta_author ?: ($appProfil->meta_author ?? 'WebAppLayers') }}" />
 
         <!-- App Favicon -->
-        @if ($appProfil && !empty($appProfil->favicon) && Storage::disk('public')->exists($appProfil->favicon))
-            <link rel="shortcut icon" href="{{ asset('storage/' . $appProfil->favicon) }}" />
-        @else
-            <link rel="shortcut icon" href="{{ asset('assets_default/images/favicon.ico') }}" />
-        @endif
+        <link rel="shortcut icon" href="{{ $welcomeSettings?->assetUrl('welcome_favicon', 'assets_default/images/favicon.ico') ?? asset('assets_default/images/favicon.ico') }}" />
 
         @include('website.default.partials._css')
     </head>
@@ -25,22 +21,21 @@
         @include('website.default.partials._header')
         <!-- Header END -->
 
-        <!-- Static landing sections from the Inspinia template -->
-        @include('website.default.section-hero')
-        @include('website.default.section-service')
-        @include('website.default.section-features')
-        @include('website.default.section-plans')
-        @include('website.default.section-cta')
-        @include('website.default.section-reviews')
-        @include('website.default.section-blog')
-        @include('website.default.section-contact')
+        <!-- Configurable order and visibility, using only built-in Inspinia sections -->
+        @foreach (($welcomeSections ?? collect()) as $welcomeSection)
+            @if ($welcomeSection->is_active && $welcomeSection->show_in_nav && view()->exists('website.default.' . $welcomeSection->section_file))
+                @include('website.default.' . $welcomeSection->section_file)
+            @endif
+        @endforeach
 
         <!-- Footer -->
         @include('website.default.partials._footer')
 
         @include('website.default.partials._js')
         @include('website.default.partials._back-to-top')
-        @include('website.partials.mobile-bottom-nav', ['navStyle' => 'default'])
+        @include('website.partials.mobile-bottom-nav', ['navStyle' => 'default', 'welcomeSections' => $welcomeSections ?? collect()])
+        <script src="{{ asset('assets_default/js/welcome-preview.js') }}"></script>
+        <script src="{{ asset('assets_default/js/welcome-i18n.js') }}?v={{ config('app.version') }}"></script>
     </body>
 
 </html>

@@ -1,12 +1,16 @@
 @php
     $navStyle = 'default';
-    $mobileWebsiteItems = [
-        ['title' => 'Home', 'icon' => 'ti ti-home', 'url' => '#hero', 'active' => true],
-        ['title' => 'Services', 'icon' => 'ti ti-settings', 'url' => '#services', 'active' => false],
-        ['title' => 'Features', 'icon' => 'ti ti-sparkles', 'url' => '#features', 'active' => false],
-        ['title' => 'Plans', 'icon' => 'ti ti-credit-card', 'url' => '#plans', 'active' => false],
-        ['title' => 'Contact', 'icon' => 'ti ti-mail', 'url' => '#contact', 'active' => false],
-    ];
+    $mobileWebsiteItems = ($welcomeSections ?? collect())
+        ->where('is_active', true)
+        ->where('show_in_nav', true)
+        ->sortBy('orders')
+        ->values()
+        ->map(fn ($section, $index) => [
+            'title' => $section->nav_title ?: $section->section_name,
+            'icon' => ['ti ti-home', 'ti ti-settings', 'ti ti-sparkles', 'ti ti-credit-card', 'ti ti-star', 'ti ti-news', 'ti ti-mail'][$index % 7],
+            'url' => '#' . $section->section_key,
+            'active' => $index === 0,
+        ])->values()->all();
 
     $loginItem = [
         'title' => auth()->check() ? 'Dashboard' : 'Login',

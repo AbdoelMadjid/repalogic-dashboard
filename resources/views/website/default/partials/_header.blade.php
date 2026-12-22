@@ -4,18 +4,10 @@
         <div class="container">
             <div class="auth-brand mb-0">
                 <a href="/" class="logo-dark">
-                    @if ($appProfil && !empty($appProfil->logo_lg) && Storage::disk('public')->exists($appProfil->logo_lg))
-                        <img src="{{ asset('storage/' . $appProfil->logo_lg) }}" alt="{{ $appProfil->app_name }}" height="32" style="object-fit: contain;" />
-                    @else
-                        <img src="{{ asset('assets_default/images/logo-black.png') }}" alt="dark logo" height="32" />
-                    @endif
+                    <img src="{{ $welcomeSettings?->assetUrl('header_logo_dark', 'assets_default/images/logo-black.png') ?? asset('assets_default/images/logo-black.png') }}" alt="{{ $appProfil->app_name ?? config('app.name') }}" height="32" style="object-fit: contain;" />
                 </a>
                 <a href="/" class="logo-light">
-                    @if ($appProfil && !empty($appProfil->logo_lg) && Storage::disk('public')->exists($appProfil->logo_lg))
-                        <img src="{{ asset('storage/' . $appProfil->logo_lg) }}" alt="{{ $appProfil->app_name }}" height="32" style="object-fit: contain;" />
-                    @else
-                        <img src="{{ asset('assets_default/images/logo.png') }}" alt="logo" height="32" />
-                    @endif
+                    <img src="{{ $welcomeSettings?->assetUrl('header_logo_light', 'assets_default/images/logo.png') ?? asset('assets_default/images/logo.png') }}" alt="{{ $appProfil->app_name ?? config('app.name') }}" height="32" style="object-fit: contain;" />
                 </a>
             </div>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
@@ -26,13 +18,13 @@
 
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
                 <ul class="navbar-nav fw-medium gap-2 fs-sm mx-auto mt-2 mt-lg-0" id="navbar-example">
-                    <li class="nav-item"><a class="nav-link active" href="#hero">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#plans">Plans</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#reviews">Reviews</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#blog">Blog</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                    @foreach (($welcomeSections ?? collect())->where('is_active', true)->where('show_in_nav', true)->sortBy('orders') as $welcomeNavSection)
+                        <li class="nav-item">
+                            <a class="nav-link {{ $loop->first ? 'active' : '' }}" href="#{{ $welcomeNavSection->section_key }}">
+                                {{ $welcomeNavSection->nav_title ?: $welcomeNavSection->section_name }}
+                            </a>
+                        </li>
+                    @endforeach
                 </ul>
 
                 <div>

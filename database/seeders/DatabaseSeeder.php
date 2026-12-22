@@ -64,5 +64,8 @@ class DatabaseSeeder extends Seeder
         // 7. Seed Pengaturan Sistem Aplikasi
         $this->call(AppSettingSeeder::class);
 
+        // 8. Seed default landing welcome without overwriting administrator configuration
+        $this->call(WelcomeLandingSeeder::class);
+
     }
 }

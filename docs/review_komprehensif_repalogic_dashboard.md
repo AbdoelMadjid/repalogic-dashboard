@@ -213,8 +213,9 @@
 - **Secret cloud:** View hanya menerima penanda secret terkonfigurasi, bukan nilai secret S3 atau kredensial service account Google Drive. Backup lokal tetap perlu dilindungi lewat permission filesystem dan prosedur retensi/pemulihan deployment.
 
 ### 6.6 Landing Page Publik
-- Halaman utama `/` menggunakan landing page statis bawaan Inspinia pada `resources/views/website/default/index.blade.php`.
-- Modul konfigurasi tema dan halaman Education telah dihapus pada rilis `v3.7.6`.
+- Halaman utama `/` menggunakan landing page Inspinia pada `resources/views/website/default/index.blade.php`.
+- Administrator mengatur menu dan section terkait dengan satu sakelar visibilitas serta satu urutan bersama untuk desktop, mobile, dan halaman welcome.
+- Tema multi-website dan halaman Education telah dihapus pada `v3.7.6`; konfigurasi welcome Inspinia tersedia kembali pada `v3.7.7`.
 
 ---
 

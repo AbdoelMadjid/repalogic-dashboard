@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\DukunganAplikasi\FiturAplikasiController;
 use App\Http\Controllers\Admin\DukunganAplikasi\MenuController;
 use App\Http\Controllers\Admin\DukunganAplikasi\ProfilAplikasiController;
 use App\Http\Controllers\Admin\DukunganAplikasi\TranslationController;
+use App\Http\Controllers\Admin\DukunganAplikasi\WelcomeConfigurationController;
 use App\Http\Controllers\Admin\FriendshipController;
 use App\Http\Controllers\Admin\ManajemenPengguna\ActivityLogController;
 use App\Http\Controllers\Admin\ManajemenPengguna\AksesRoleController;
@@ -84,6 +85,14 @@ Route::middleware(['web', 'auth'])->prefix('admin')->name('admin.')->group(funct
     Route::prefix('dukunganaplikasi')->name('dukunganaplikasi.')->group(function () {
         Route::get('profil-aplikasi', [ProfilAplikasiController::class, 'index'])->name('profil-aplikasi.index');
         Route::post('profil-aplikasi', [ProfilAplikasiController::class, 'update'])->name('profil-aplikasi.update');
+        Route::get('konfigurasi-website', [WelcomeConfigurationController::class, 'index'])->name('konfigurasi-website.index');
+        Route::post('konfigurasi-website/sections', [WelcomeConfigurationController::class, 'storeSection'])->name('konfigurasi-website.sections.store');
+        Route::put('konfigurasi-website/branding', [WelcomeConfigurationController::class, 'updateBranding'])->name('konfigurasi-website.branding.update');
+        Route::put('konfigurasi-website/identity-hero', [WelcomeConfigurationController::class, 'updateIdentityAndHero'])->name('konfigurasi-website.identity-hero.update');
+        Route::post('konfigurasi-website/footer/groups', [WelcomeConfigurationController::class, 'storeFooterGroup'])->name('konfigurasi-website.footer-groups.store');
+        Route::post('konfigurasi-website/footer/links', [WelcomeConfigurationController::class, 'storeFooterLink'])->name('konfigurasi-website.footer-links.store');
+        Route::put('konfigurasi-website/footer', [WelcomeConfigurationController::class, 'updateFooter'])->name('konfigurasi-website.footer.update');
+        Route::put('konfigurasi-website', [WelcomeConfigurationController::class, 'update'])->name('konfigurasi-website.update');
 
         Route::get('fitur-aplikasi', [FiturAplikasiController::class, 'index'])->name('fitur-aplikasi.index');
         Route::post('fitur-aplikasi', [FiturAplikasiController::class, 'store'])->name('fitur-aplikasi.store');

@@ -2,8 +2,8 @@
 
 > **Lokasi File:** `docs/riwayat_release_dan_tag.md`  
 > **Aplikasi:** REPALOGIC Dashboard  
-> **Versi Terbaru:** `v3.7.6`
-> **Terakhir Diperbarui:** 22 Desember 2026 17:00 WIB
+> **Versi Terbaru:** `v3.10.0`
+> **Terakhir Diperbarui:** 22 Desember 2026 18:48 WIB
 
 ---
 
@@ -31,6 +31,69 @@ Setiap tag rilis pada **REPALOGIC Dashboard** mengikuti format penomoran baku **
   <tbody>
     <tr>
       <td align="center">1</td>
+      <td align="center"><strong><code>v3.10.0</code></strong></td>
+      <td align="center"><span style="color:#0284c7;font-weight:600;">🔵 Minor (Fitur Tambahan)</span></td>
+      <td align="center"><code>2026-12-22 18:48 WIB</code></td>
+      <td>Penerapan Pilihan Bahasa Welcome untuk Teks Template Indonesia dan Inggris</td>
+    </tr>
+    <tr>
+      <td align="center">1</td>
+      <td align="center"><strong><code>v3.9.2</code></strong></td>
+      <td align="center"><span style="color:#16a34a;font-weight:600;">🟢 Patch (Perbaikan)</span></td>
+      <td align="center"><code>2026-12-22 18:41 WIB</code></td>
+      <td>Nilai Default Welcome Seeder untuk Logo, Favicon, Identitas, dan Konten Hero agar Form Tidak Kosong</td>
+    </tr>
+    <tr>
+      <td align="center">1</td>
+      <td align="center"><strong><code>v3.9.1</code></strong></td>
+      <td align="center"><span style="color:#16a34a;font-weight:600;">🟢 Patch (Perbaikan)</span></td>
+      <td align="center"><code>2026-12-22 18:36 WIB</code></td>
+      <td>Perbaikan Logo Footer Duplikat dan Tata Letak Dua Kolom pada Tautan Grup Footer</td>
+    </tr>
+    <tr>
+      <td align="center">1</td>
+      <td align="center"><strong><code>v3.9.0</code></strong></td>
+      <td align="center"><span style="color:#0284c7;font-weight:600;">🔵 Minor (Fitur Tambahan)</span></td>
+      <td align="center"><code>2026-12-22 18:30 WIB</code></td>
+      <td>Pratinjau Landing Welcome Sebelum Simpan serta Upload Ilustrasi Hero dengan Teks Alternatif</td>
+    </tr>
+    <tr>
+      <td align="center">1</td>
+      <td align="center"><strong><code>v3.8.2</code></strong></td>
+      <td align="center"><span style="color:#16a34a;font-weight:600;">🟢 Patch (Perbaikan)</span></td>
+      <td align="center"><code>2026-12-22 18:15 WIB</code></td>
+      <td>Pengelompokan Konfigurasi Welcome dalam Tab Vertikal dengan Pemulihan Tab Aktif</td>
+    </tr>
+    <tr>
+      <td align="center">1</td>
+      <td align="center"><strong><code>v3.8.1</code></strong></td>
+      <td align="center"><span style="color:#16a34a;font-weight:600;">🟢 Patch (Perbaikan)</span></td>
+      <td align="center"><code>2026-12-22 18:09 WIB</code></td>
+      <td>Seeder Idempoten Welcome Landing yang Mengisi Default Tanpa Menimpa Pengaturan dan Konten Admin</td>
+    </tr>
+    <tr>
+      <td align="center">1</td>
+      <td align="center"><strong><code>v3.8.0</code></strong></td>
+      <td align="center"><span style="color:#0284c7;font-weight:600;">🔵 Minor (Fitur Tambahan)</span></td>
+      <td align="center"><code>2026-12-22 18:00 WIB</code></td>
+      <td>Identitas Welcome Terpisah (Judul, SEO, Favicon, Bahasa) serta Pengaturan Teks dan Tautan Tombol Hero</td>
+    </tr>
+    <tr>
+      <td align="center">1</td>
+      <td align="center"><strong><code>v3.7.8</code></strong></td>
+      <td align="center"><span style="color:#16a34a;font-weight:600;">🟢 Patch (Perbaikan)</span></td>
+      <td align="center"><code>2026-12-22 17:18 WIB</code></td>
+      <td>Penghapusan Tombol Simpan Duplikat, Sinkronisasi Visibilitas Menu dan Section dengan Urutan Bersama, serta Pendaftaran Section Kustom dari Partial Blade Inspinia</td>
+    </tr>
+    <tr>
+      <td align="center">2</td>
+      <td align="center"><strong><code>v3.7.7</code></strong></td>
+      <td align="center"><span style="color:#16a34a;font-weight:600;">🟢 Patch (Perbaikan)</span></td>
+      <td align="center"><code>2026-12-22 18:00 WIB</code></td>
+      <td>Konfigurasi Welcome Inspinia: Pengaturan Visibilitas dan Urutan Section Bawaan serta Label dan Visibilitas Menu Desktop/Mobile</td>
+    </tr>
+    <tr>
+      <td align="center">2</td>
       <td align="center"><strong><code>v3.7.6</code></strong></td>
       <td align="center"><span style="color:#16a34a;font-weight:600;">🟢 Patch (Perbaikan)</span></td>
       <td align="center"><code>2026-12-22 17:00 WIB</code></td>

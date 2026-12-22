@@ -9,7 +9,7 @@
         <div class="row">
             <div class="col-lg-8 mx-auto text-center">
                 <!-- Pre Info Text -->
-                <span class="fw-semibold text-muted fst-italic">Trusted by 50k+ happy customers</span>
+                <span class="fw-semibold text-muted fst-italic">{{ $welcomeSettings->hero_eyebrow ?: 'Trusted by 50k+ happy customers' }}</span>
 
                 <!-- Avatar Group -->
                 <div class="avatar-group avatar-group-sm justify-content-center mt-2">
@@ -37,23 +37,20 @@
 
                 <!-- Hero Title -->
                 <h1 class="my-4 fs-36 fw-bold lh-base">
-                    The #1 <span class="text-primary">Admin Dashboard</span> Template on WrapBootstrap –
-                    <span class="fst-italic text-muted">Trusted by Thousands</span>
+                    {{ $welcomeSettings->hero_title ?: 'The #1 Admin Dashboard Template on WrapBootstrap – Trusted by Thousands' }}
                 </h1>
 
                 <!-- Hero Description -->
                 <p class="mb-4 fs-sm text-muted lh-lg">
-                    Build powerful, modern web applications with our top-rated Admin Dashboard Template. Designed
-                    for performance, flexibility, and ease of customization, it’s the perfect solution for startups,
-                    agencies, and enterprise teams.
+                    {{ $welcomeSettings->hero_description ?: 'Build powerful, modern web applications with our top-rated Admin Dashboard Template. Designed for performance, flexibility, and ease of customization, it’s the perfect solution for startups, agencies, and enterprise teams.' }}
                 </p>
 
                 <!-- Call to Action Buttons -->
                 <div class="d-flex gap-1 gap-sm-2 flex-wrap justify-content-center">
-                    <a class="btn btn-secondary py-2 fw-semibold" href="#"> <i
-                            class="ti ti-basket fs-xl me-2"></i>Buy Now! </a>
-                    <a class="btn btn-light py-2 fw-semibold" href="https://wrapbootstrap.com/user/WebAppLayers/message"
-                        target="_blank"> <i class="ti ti-confetti fs-xl me-2"></i>Contact Us </a>
+                    <a class="btn btn-secondary py-2 fw-semibold" href="{{ $welcomeSettings->hero_primary_url ?: '#' }}"> <i
+                            class="ti ti-basket fs-xl me-2"></i>{{ $welcomeSettings->hero_primary_label ?: 'Buy Now!' }} </a>
+                    <a class="btn btn-light py-2 fw-semibold" href="{{ $welcomeSettings->hero_secondary_url ?: 'https://wrapbootstrap.com/user/WebAppLayers/message' }}"
+                        target="_blank" rel="noopener noreferrer"> <i class="ti ti-confetti fs-xl me-2"></i>{{ $welcomeSettings->hero_secondary_label ?: 'Contact Us' }} </a>
                 </div>
             </div>
         </div>
@@ -81,8 +78,8 @@
                     </figure>
 
                     <!-- Hero Main Image -->
-                    <img src="{{ asset('assets_default/images/dashboard-1.png') }}"
-                        class="rounded-top-4 shadow-lg img-fluid mt-5" alt="saas-img" />
+                    <img src="{{ $welcomeSettings?->assetUrl('hero_image', 'assets_default/images/dashboard-1.png') ?? asset('assets_default/images/dashboard-1.png') }}"
+                        class="rounded-top-4 shadow-lg img-fluid mt-5" alt="{{ $welcomeSettings->hero_image_alt ?: 'Ilustrasi Hero welcome' }}" />
                 </div>
             </div>
         </div>

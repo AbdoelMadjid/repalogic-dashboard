@@ -168,6 +168,244 @@
                 </div>
                 <div class="card-body p-4">
                     <div class="timeline timeline-icon-bordered">
+                        <!-- Version 3.10.0 -->
+                        <div class="timeline-item d-flex align-items-stretch">
+                            <div class="timeline-dot"><i class="ti ti-language fs-xl text-primary"></i></div>
+                            <div class="timeline-content ps-3 pb-4 w-100">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
+                                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                                        <h5 class="fw-bold mb-0">v3.10.0</h5>
+                                        <span class="badge bg-success-subtle text-success fw-semibold fs-xs">Latest Release</span>
+                                        <span class="badge bg-info-subtle text-info border border-info-subtle fw-semibold fs-xs"><i class="ti ti-sparkles me-1"></i>Minor Release (Bilingual Welcome)</span>
+                                        <span class="badge bg-secondary-subtle text-dark font-monospace fs-xs">Build: v3.10.0</span>
+                                    </div>
+                                    <span class="text-muted fs-13"><i class="ti ti-clock me-1"></i> 2026-12-22 18:48 WIB</span>
+                                </div>
+                                <h6 class="fw-semibold text-dark mb-2">Terjemahan Landing Welcome Berdasarkan Bahasa Terpilih</h6>
+                                <ul class="text-muted fs-14 mb-3 ps-3">
+                                    <li>Menerapkan pilihan bahasa Indonesia atau Inggris pada navigasi, teks template section, formulir kontak, dan footer bawaan.</li>
+                                    <li>Menjaga konten khusus yang tidak memiliki padanan di kamus tetap tampil sesuai nilai konfigurasi.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Version 3.9.2 -->
+                        <div class="timeline-item d-flex align-items-stretch">
+                            <div class="timeline-dot"><i class="ti ti-settings fs-xl text-primary"></i></div>
+                            <div class="timeline-content ps-3 pb-4 w-100">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
+                                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                                        <h5 class="fw-bold mb-0">v3.9.2</h5>
+                                        <span class="badge bg-success-subtle text-success fw-semibold fs-xs">Latest Release</span>
+                                        <span class="badge bg-success-subtle text-success border border-success-subtle fw-semibold fs-xs"><i class="ti ti-tool me-1"></i>Patch Release (Default Welcome)</span>
+                                        <span class="badge bg-secondary-subtle text-dark font-monospace fs-xs">Build: v3.9.2</span>
+                                    </div>
+                                    <span class="text-muted fs-13"><i class="ti ti-clock me-1"></i> 2026-12-22 18:41 WIB</span>
+                                </div>
+                                <h6 class="fw-semibold text-dark mb-2">Default Logo dan Konten Welcome Terisi dari Seeder</h6>
+                                <ul class="text-muted fs-14 mb-3 ps-3">
+                                    <li>Mengisi logo Inspinia, favicon, metadata, teks dan tombol Hero, serta ilustrasi bawaan dalam <code>WelcomeLandingSeeder</code>.</li>
+                                    <li>Menampilkan preview logo, favicon, dan gambar Hero bawaan di halaman konfigurasi.</li>
+                                    <li>Seeder hanya mengisi field kosong dan mempertahankan nilai konfigurasi admin yang sudah ada.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Version 3.9.1 -->
+                        <div class="timeline-item d-flex align-items-stretch">
+                            <div class="timeline-dot"><i class="ti ti-layout-bottombar fs-xl text-primary"></i></div>
+                            <div class="timeline-content ps-3 pb-4 w-100">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
+                                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                                        <h5 class="fw-bold mb-0">v3.9.1</h5>
+                                        <span class="badge bg-success-subtle text-success fw-semibold fs-xs">Latest Release</span>
+                                        <span class="badge bg-success-subtle text-success border border-success-subtle fw-semibold fs-xs"><i class="ti ti-tool me-1"></i>Patch Release (Perbaikan Footer)</span>
+                                        <span class="badge bg-secondary-subtle text-dark font-monospace fs-xs">Build: v3.9.1</span>
+                                    </div>
+                                    <span class="text-muted fs-13"><i class="ti ti-clock me-1"></i> 2026-12-22 18:36 WIB</span>
+                                </div>
+                                <h6 class="fw-semibold text-dark mb-2">Logo Tunggal dan Link Footer Dua Kolom</h6>
+                                <ul class="text-muted fs-14 mb-3 ps-3">
+                                    <li>Mencegah logo footer terang dan gelap tampil bersamaan; footer kini memilih satu logo valid.</li>
+                                    <li>Membagi daftar tautan setiap grup footer menjadi dua kolom.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Version 3.9.0 -->
+                        <div class="timeline-item d-flex align-items-stretch">
+                            <div class="timeline-dot"><i class="ti ti-eye fs-xl text-primary"></i></div>
+                            <div class="timeline-content ps-3 pb-4 w-100">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
+                                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                                        <h5 class="fw-bold mb-0">v3.9.0</h5>
+                                        <span class="badge bg-success-subtle text-success fw-semibold fs-xs">Latest Release</span>
+                                        <span class="badge bg-info-subtle text-info border border-info-subtle fw-semibold fs-xs"><i class="ti ti-sparkles me-1"></i>Minor Release (Fitur Tambahan)</span>
+                                        <span class="badge bg-secondary-subtle text-dark font-monospace fs-xs">Build: v3.9.0</span>
+                                    </div>
+                                    <span class="text-muted fs-13"><i class="ti ti-clock me-1"></i> 2026-12-22 18:30 WIB</span>
+                                </div>
+                                <h6 class="fw-semibold text-dark mb-2">Pratinjau Welcome dan Gambar Hero</h6>
+                                <ul class="text-muted fs-14 mb-3 ps-3">
+                                    <li>Menambahkan pratinjau landing di tab baru dengan nilai identitas dan Hero yang belum disimpan.</li>
+                                    <li>Menambahkan upload gambar Hero dan teks alternatif, dengan fallback ke ilustrasi Inspinia.</li>
+                                    <li>File gambar baru dapat dipratinjau di browser sebelum disimpan ke server.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Version 3.8.2 -->
+                        <div class="timeline-item d-flex align-items-stretch">
+                            <div class="timeline-dot"><i class="ti ti-layout-sidebar-left fs-xl text-primary"></i></div>
+                            <div class="timeline-content ps-3 pb-4 w-100">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
+                                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                                        <h5 class="fw-bold mb-0">v3.8.2</h5>
+                                        <span class="badge bg-success-subtle text-success fw-semibold fs-xs">Latest Release</span>
+                                        <span class="badge bg-success-subtle text-success border border-success-subtle fw-semibold fs-xs"><i class="ti ti-tool me-1"></i>Patch Release (Tata Letak Konfigurasi)</span>
+                                        <span class="badge bg-secondary-subtle text-dark font-monospace fs-xs">Build: v3.8.2</span>
+                                    </div>
+                                    <span class="text-muted fs-13"><i class="ti ti-clock me-1"></i> 2026-12-22 18:15 WIB</span>
+                                </div>
+                                <h6 class="fw-semibold text-dark mb-2">Konfigurasi Welcome dengan Tab Vertikal</h6>
+                                <ul class="text-muted fs-14 mb-3 ps-3">
+                                    <li>Mengelompokkan Logo, Identitas &amp; Hero, Menu &amp; Section, serta Footer dalam tab vertikal di sisi halaman.</li>
+                                    <li>Mengingat tab aktif setelah form disimpan agar admin kembali ke bagian yang sedang dikerjakan.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Version 3.8.1 -->
+                        <div class="timeline-item d-flex align-items-stretch">
+                            <div class="timeline-dot"><i class="ti ti-database fs-xl text-primary"></i></div>
+                            <div class="timeline-content ps-3 pb-4 w-100">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
+                                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                                        <h5 class="fw-bold mb-0">v3.8.1</h5>
+                                        <span class="badge bg-success-subtle text-success fw-semibold fs-xs">Latest Release</span>
+                                        <span class="badge bg-success-subtle text-success border border-success-subtle fw-semibold fs-xs"><i class="ti ti-tool me-1"></i>Patch Release (Seeder Welcome)</span>
+                                        <span class="badge bg-secondary-subtle text-dark font-monospace fs-xs">Build: v3.8.1</span>
+                                    </div>
+                                    <span class="text-muted fs-13"><i class="ti ti-clock me-1"></i> 2026-12-22 18:09 WIB</span>
+                                </div>
+                                <h6 class="fw-semibold text-dark mb-2">Seeder Landing Welcome yang Aman Dijalankan Ulang</h6>
+                                <ul class="text-muted fs-14 mb-3 ps-3">
+                                    <li>Menambahkan <code>WelcomeLandingSeeder</code> untuk data awal section, setting, grup footer, dan tautan bawaan.</li>
+                                    <li>Seeder hanya membuat data yang belum ada dan tidak menimpa konfigurasi yang sudah disimpan administrator.</li>
+                                    <li>Seeder dapat dijalankan sendiri atau melalui <code>DatabaseSeeder</code>.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Version 3.8.0 -->
+                        <div class="timeline-item d-flex align-items-stretch">
+                            <div class="timeline-dot"><i class="ti ti-world-www fs-xl text-primary"></i></div>
+                            <div class="timeline-content ps-3 pb-4 w-100">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
+                                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                                        <h5 class="fw-bold mb-0">v3.8.0</h5>
+                                        <span class="badge bg-secondary-subtle text-secondary fw-semibold fs-xs">Previous Release</span>
+                                        <span class="badge bg-info-subtle text-info border border-info-subtle fw-semibold fs-xs"><i class="ti ti-sparkles me-1"></i>Minor Release (Fitur Tambahan)</span>
+                                        <span class="badge bg-secondary-subtle text-dark font-monospace fs-xs">Build: v3.8.0</span>
+                                    </div>
+                                    <span class="text-muted fs-13"><i class="ti ti-clock me-1"></i> 2026-12-22 18:00 WIB</span>
+                                </div>
+                                <h6 class="fw-semibold text-dark mb-2">Identitas Welcome dan Konten Hero</h6>
+                                <ul class="text-muted fs-14 mb-3 ps-3">
+                                    <li>Menambahkan judul halaman, metadata SEO, favicon, dan pilihan bahasa yang terpisah dari Profil Aplikasi Dashboard.</li>
+                                    <li>Menambahkan konfigurasi eyebrow, judul, deskripsi, label, dan URL tombol pada Hero welcome.</li>
+                                    <li>Menambahkan migration agar seluruh konfigurasi tersedia setelah clone dan migrate.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Version 3.7.9 -->
+                        <div class="timeline-item d-flex align-items-stretch">
+                            <div class="timeline-dot"><i class="ti ti-layout-navbar fs-xl text-primary"></i></div>
+                            <div class="timeline-content ps-3 pb-4 w-100">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
+                                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                                        <h5 class="fw-bold mb-0">v3.7.9</h5>
+                                        <span class="badge bg-secondary-subtle text-secondary fw-semibold fs-xs">Previous Release</span>
+                                        <span class="badge bg-success-subtle text-success border border-success-subtle fw-semibold fs-xs"><i class="ti ti-tool me-1"></i>Patch Release (Konfigurasi Welcome)</span>
+                                        <span class="badge bg-secondary-subtle text-dark font-monospace fs-xs">Build: v3.7.9</span>
+                                    </div>
+                                    <span class="text-muted fs-13"><i class="ti ti-clock me-1"></i> 2026-12-22 17:35 WIB</span>
+                                </div>
+                                <h6 class="fw-semibold text-dark mb-2">Logo Terpisah dan Footer Welcome Dinamis</h6>
+                                <ul class="text-muted fs-14 mb-3 ps-3">
+                                    <li>Memisahkan logo welcome header/footer untuk mode terang dan gelap dari logo dashboard Profil Aplikasi.</li>
+                                    <li>Menambahkan pengelolaan grup sosial, Company, Community, tautan, ikon, urutan, dan visibilitas footer.</li>
+                                    <li>Menambahkan migration konfigurasi branding dan konten footer bawaan agar siap digunakan setelah clone dan migrate.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Version 3.7.8 -->
+                        <div class="timeline-item d-flex align-items-stretch">
+                            <div class="timeline-dot"><i class="ti ti-files fs-xl text-primary"></i></div>
+                            <div class="timeline-content ps-3 pb-4 w-100">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
+                                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                                        <h5 class="fw-bold mb-0">v3.7.8</h5>
+                                        <span class="badge bg-secondary-subtle text-secondary fw-semibold fs-xs">Previous Release</span>
+                                        <span class="badge bg-success-subtle text-success border border-success-subtle fw-semibold fs-xs"><i class="ti ti-tool me-1"></i>Patch Release (Section Partial Blade)</span>
+                                        <span class="badge bg-secondary-subtle text-dark font-monospace fs-xs">Build: v3.7.8</span>
+                                    </div>
+                                    <span class="text-muted fs-13"><i class="ti ti-clock me-1"></i> 2026-12-22 17:18 WIB</span>
+                                </div>
+                                <h6 class="fw-semibold text-dark mb-2">Pendaftaran Section Kustom dari File Partial Blade</h6>
+                                <ul class="text-muted fs-14 mb-3 ps-3">
+                                    <li>Menghapus tombol simpan duplikat dari bagian atas konfigurasi welcome.</li>
+                                    <li>Menghubungkan visibilitas menu dan section dengan satu sakelar serta memakai satu urutan untuk navigasi desktop/mobile dan section.</li>
+                                    <li>Menambahkan pendeteksian dan pendaftaran file <code>welcome-section-*.blade.php</code> dari partials Inspinia.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Version 3.7.7 -->
+                        <div class="timeline-item d-flex align-items-stretch">
+                            <div class="timeline-dot"><i class="ti ti-adjustments-horizontal fs-xl text-primary"></i></div>
+                            <div class="timeline-content ps-3 pb-4 w-100">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
+                                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                                        <h5 class="fw-bold mb-0">v3.7.7</h5>
+                                        <span class="badge bg-secondary-subtle text-secondary fw-semibold fs-xs">Previous Release</span>
+                                        <span class="badge bg-success-subtle text-success border border-success-subtle fw-semibold fs-xs"><i class="ti ti-tool me-1"></i>Patch Release (Konfigurasi Landing Page)</span>
+                                        <span class="badge bg-secondary-subtle text-dark font-monospace fs-xs">Build: v3.7.7</span>
+                                    </div>
+                                    <span class="text-muted fs-13"><i class="ti ti-clock me-1"></i> 2026-12-22 18:00 WIB</span>
+                                </div>
+                                <h6 class="fw-semibold text-dark mb-2">Konfigurasi Section dan Navigasi Welcome Inspinia</h6>
+                                <ul class="text-muted fs-14 mb-3 ps-3">
+                                    <li>Mengaktifkan kembali menu Konfigurasi Website khusus welcome Inspinia.</li>
+                                    <li>Menambahkan pengaturan urutan dan visibilitas section bawaan serta label dan visibilitas menu desktop/mobile.</li>
+                                    <li>Menambahkan migration dan konfigurasi awal untuk section Hero, Services, Features, Plans, CTA, Reviews, Blog, dan Contact.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Version 3.7.6 -->
+                        <div class="timeline-item d-flex align-items-stretch">
+                            <div class="timeline-dot"><i class="ti ti-world-off fs-xl text-primary"></i></div>
+                            <div class="timeline-content ps-3 pb-4 w-100">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
+                                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                                        <h5 class="fw-bold mb-0">v3.7.6</h5>
+                                        <span class="badge bg-success-subtle text-success border border-success-subtle fw-semibold fs-xs"><i class="ti ti-bug me-1"></i>Patch Release (Perbaikan &amp; Penghapusan Modul)</span>
+                                        <span class="badge bg-secondary-subtle text-dark font-monospace fs-xs">Build: v3.7.6</span>
+                                    </div>
+                                    <span class="text-muted fs-13"><i class="ti ti-clock me-1"></i> 2026-12-22 17:00 WIB</span>
+                                </div>
+                                <h6 class="fw-semibold text-dark mb-2">Landing Page Default Inspinia dan Penghapusan Modul Education</h6>
+                                <ul class="text-muted fs-14 mb-3 ps-3">
+                                    <li>Route utama langsung memuat Blade landing page default Inspinia dengan section dan navigasi statis.</li>
+                                    <li>Menghapus route admin konfigurasi website, tema Education, controller, view, aset, seeder, model, dan kamus terjemahan terkait.</li>
+                                    <li>Menambahkan migration untuk menghapus tabel tema dan seksi website beserta upload background yang sudah tidak digunakan.</li>
+                                </ul>
+                            </div>
+                        </div>
+
                         <!-- Version 3.7.5 -->
                         <div class="timeline-item d-flex align-items-stretch">
                             <div class="timeline-dot">
@@ -190,28 +428,6 @@
                             </div>
                         </div>
 
-                        <!-- Version 3.7.6 -->
-                        <div class="timeline-item d-flex align-items-stretch">
-                            <div class="timeline-dot"><i class="ti ti-world-off fs-xl text-primary"></i></div>
-                            <div class="timeline-content ps-3 pb-4 w-100">
-                                <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
-                                    <div class="d-flex align-items-center gap-2 flex-wrap">
-                                        <h5 class="fw-bold mb-0">v3.7.6</h5>
-                                        <span class="badge bg-success-subtle text-success fw-semibold fs-xs">Latest Release</span>
-                                        <span class="badge bg-success-subtle text-success border border-success-subtle fw-semibold fs-xs"><i class="ti ti-bug me-1"></i>Patch Release (Perbaikan &amp; Penghapusan Modul)</span>
-                                        <span class="badge bg-secondary-subtle text-dark font-monospace fs-xs">Build: v3.7.6</span>
-                                    </div>
-                                    <span class="text-muted fs-13"><i class="ti ti-clock me-1"></i> 2026-12-22 17:00 WIB</span>
-                                </div>
-                                <h6 class="fw-semibold text-dark mb-2">Landing Page Default Inspinia dan Penghapusan Modul Education</h6>
-                                <ul class="text-muted fs-14 mb-3 ps-3">
-                                    <li>Route utama langsung memuat Blade landing page default Inspinia dengan section dan navigasi statis.</li>
-                                    <li>Menghapus route admin konfigurasi website, tema Education, controller, view, aset, seeder, model, dan kamus terjemahan terkait.</li>
-                                    <li>Menambahkan migration untuk menghapus tabel tema dan seksi website beserta upload background yang sudah tidak digunakan.</li>
-                                </ul>
-                            </div>
-                        </div>
-
                         <!-- Version 3.7.4 -->
                         <div class="timeline-item d-flex align-items-stretch">
                             <div class="timeline-dot">
@@ -221,7 +437,6 @@
                                 <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
                                     <div class="d-flex align-items-center gap-2 flex-wrap">
                                         <h5 class="fw-bold mb-0">v3.7.4</h5>
-                                        <span class="badge bg-success-subtle text-success fw-semibold fs-xs">Latest Release</span>
                                         <span class="badge bg-success-subtle text-success border border-success-subtle fw-semibold fs-xs"><i class="ti ti-bug me-1"></i>Patch Release (Perbaikan Bug &amp; Optimasi)</span>
                                         <span class="badge bg-secondary-subtle text-dark font-monospace fs-xs">Build: v3.7.4</span>
                                     </div>
