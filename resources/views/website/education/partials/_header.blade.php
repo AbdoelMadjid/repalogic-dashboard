@@ -13,12 +13,12 @@
     <div class="g-bg-main">
       <div class="container g-py-5">
         <ul class="list-inline d-flex align-items-center g-mb-0">
-          <li class="list-inline-item d-none d-lg-inline-block">
+          <li class="list-inline-item d-none d-lg-inline-block text-nowrap">
             <a class="u-link-v5 g-brd-around g-brd-white-opacity-0_2 g-color-white-opacity-0_7 g-color-white--hover g-font-size-12 g-rounded-20 text-uppercase g-px-20 g-py-10" href="{{ route('education.apply') }}" data-lang="education-apply-fall">Apply for Fall intake</a>
           </li>
 
           <!-- Language -->
-          <li class="list-inline-item g-pos-rel ml-lg-auto" id="education-language-selector">
+          <li class="list-inline-item g-pos-rel ml-lg-auto text-nowrap" id="education-language-selector">
             <a id="language-dropdown-invoker" class="d-none d-sm-flex align-items-center u-link-v5 g-color-white-opacity-0_7 g-color-white--hover g-font-size-12 text-uppercase g-pl-0 g-pl-10--lg g-pr-10 g-py-15" href="javascript:void(0);"
                aria-controls="language-dropdown"
                aria-haspopup="true"
@@ -115,34 +115,31 @@
           <!-- End Jump To -->
 
           <!-- Links -->
-          <li class="list-inline-item d-none d-lg-inline-block">
+          <li class="list-inline-item d-none d-lg-inline-block text-nowrap">
             <a class="u-link-v5 g-color-white-opacity-0_7 g-color-white--hover g-font-size-12 text-uppercase g-px-10 g-py-15" href="{{ route('education.campus-life') }}" data-lang="education-campus-life">Campus Life</a>
           </li>
-          <li class="list-inline-item d-none d-lg-inline-block">
+          <li class="list-inline-item d-none d-lg-inline-block text-nowrap">
             <a class="u-link-v5 g-color-white-opacity-0_7 g-color-white--hover g-font-size-12 text-uppercase g-px-10 g-py-15" href="{{ route('education.research') }}" data-lang="education-research">Research</a>
           </li>
-          <li class="list-inline-item d-none d-lg-inline-block">
+          <li class="list-inline-item d-none d-lg-inline-block text-nowrap">
             <a class="u-link-v5 g-color-white-opacity-0_7 g-color-white--hover g-font-size-12 text-uppercase g-px-10 g-py-15" href="{{ route('education.help') }}" data-lang="education-help">Help</a>
           </li>
-          <li class="list-inline-item d-none d-lg-inline-block">
+          <li class="list-inline-item d-none d-lg-inline-block text-nowrap">
             <a class="u-link-v5 g-color-white-opacity-0_7 g-color-white--hover g-font-size-12 text-uppercase g-px-10 g-py-15" href="{{ route('education.contacts') }}" data-lang="education-contacts">Contacts</a>
           </li>
-          <li class="list-inline-item d-none d-lg-inline-block">
+          <li class="list-inline-item d-none d-lg-inline-block text-nowrap">
             @if (Route::has('login'))
                 @auth
                     <a class="u-link-v5 u-shadow-v19 g-color-white--hover g-bg-white g-bg-primary--hover g-font-size-12 text-uppercase g-rounded-20 g-px-18 g-py-8 g-ml-10" href="{{ url('/dashboard') }}" data-lang="education-dashboard">Dashboard</a>
                 @else
                     <a class="u-link-v5 u-shadow-v19 g-color-white--hover g-bg-white g-bg-primary--hover g-font-size-12 text-uppercase g-rounded-20 g-px-18 g-py-8 g-ml-10" href="{{ route('login') }}" data-lang="education-sign-in">Sign in</a>
-                    @if (Route::has('register'))
-                        <a class="u-link-v5 u-shadow-v19 g-color-white g-bg-primary g-bg-primary-light-v1--hover g-font-size-12 text-uppercase g-rounded-20 g-px-18 g-py-8 g-ml-5" href="{{ route('register') }}" data-lang="education-register">Register</a>
-                    @endif
                 @endauth
             @endif
           </li>
           <!-- End Links -->
 
           <!-- Search -->
-          <li class="list-inline-item g-ml-15--lg ml-auto">
+          <li class="list-inline-item g-ml-15--lg ml-auto" style="flex: 0 1 200px; min-width: 150px;">
             <form id="searchform-1" class="input-group u-shadow-v19 g-brd-primary--focus g-rounded-20">
               <input class="form-control g-brd-none g-bg-white g-font-size-12 text-uppercase g-rounded-left-20 g-pl-20 g-py-9" type="text" placeholder="Search here ..." data-lang-placeholder="education-search-placeholder">
               <button class="btn input-group-addon d-flex align-items-center g-brd-none g-color-white g-bg-primary g-bg-primary-light-v1--hover g-font-size-13 g-rounded-right-20 g-transition-0_2" type="button">
