@@ -8,6 +8,7 @@ use App\Models\UserDetail;
 use App\Traits\HasNotification;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\Storage;
 
 class ProfilPenggunaController extends Controller
@@ -66,6 +67,7 @@ class ProfilPenggunaController extends Controller
         }
 
         $user->save();
+        $user->detail()->updateOrCreate([], ['nama_ktp' => $user->name]);
 
         // Handle Master Original Photo & Crop Coordinates in UserConfig Settings
         $config = \App\Models\UserConfig::firstOrNew(['user_id' => $user->id]);
@@ -109,6 +111,8 @@ class ProfilPenggunaController extends Controller
         $user = auth()->user();
 
         $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($user->id)],
             'nik' => 'nullable|string|max:20',
             'telepon' => 'nullable|string|max:30',
             'nama_ktp' => 'nullable|string|max:255',
@@ -130,11 +134,59 @@ class ProfilPenggunaController extends Controller
             'provinsi' => 'nullable|string|max:255',
             'kode_pos' => 'nullable|string|max:10',
             'foto_ktp' => 'nullable|image|mimes:jpeg,jpg,png,webp|max:2048',
+            'avatar' => 'nullable|image|mimes:jpeg,jpg,png,gif,svg,webp|max:5120',
+            'avatar_original' => 'nullable|image|mimes:jpeg,jpg,png,gif,svg,webp|max:10240',
+            'avatar_crop_data' => 'nullable|string|max:1000',
         ]);
 
         $detail = UserDetail::firstOrNew(['user_id' => $user->id]);
 
-        $detail->fill($validated);
+        $user->name = $validated['name'];
+        $user->email = $validated['email'];
+        $user->save();
+
+        $detailFields = collect($validated)->except(['name', 'email', 'avatar', 'avatar_original', 'avatar_crop_data'])->all();
+        $detailFields['nama_ktp'] = $user->name;
+        $detail->fill($detailFields);
+
+        if ($request->hasFile('avatar')) {
+            if (!empty($user->avatar) && Storage::disk('public')->exists($user->avatar)) {
+                Storage::disk('public')->delete($user->avatar);
+            }
+            $user->avatar = $request->file('avatar')->store('avatars', 'public');
+            $user->save();
+            \App\Models\UserMediaHistory::create([
+                'user_id' => $user->id,
+                'media_type' => 'avatar',
+                'file_path' => $user->avatar,
+                'file_name' => $request->file('avatar')->getClientOriginalName(),
+                'description' => 'Pembaruan Foto Avatar Profil',
+                'meta_data' => ['source' => 'profil_pengguna', 'updated_at' => now()->toDateTimeString()],
+            ]);
+        }
+
+        $config = \App\Models\UserConfig::firstOrNew(['user_id' => $user->id]);
+        $settings = $config->settings ?? [];
+        $settingsUpdated = false;
+        if ($request->hasFile('avatar_original')) {
+            $oldOriginal = $settings['avatar_original'] ?? null;
+            if (!empty($oldOriginal) && Storage::disk('public')->exists($oldOriginal)) {
+                Storage::disk('public')->delete($oldOriginal);
+            }
+            $settings['avatar_original'] = $request->file('avatar_original')->store('avatars/originals', 'public');
+            $settingsUpdated = true;
+        }
+        if ($request->filled('avatar_crop_data')) {
+            $cropData = json_decode($request->input('avatar_crop_data'), true);
+            if (is_array($cropData)) {
+                $settings['avatar_crop_data'] = $cropData;
+                $settingsUpdated = true;
+            }
+        }
+        if ($settingsUpdated) {
+            $config->settings = $settings;
+            $config->save();
+        }
 
         // Handle Foto KTP File Upload
         if ($request->hasFile('foto_ktp')) {
@@ -148,9 +200,77 @@ class ProfilPenggunaController extends Controller
 
         $detail->save();
 
-        $this->notifySuccess('Kelengkapan data KTP & Alamat berhasil disimpan.', 'Berhasil!');
+        $this->notifySuccess('Identitas akun dan kelengkapan data KTP & alamat berhasil disimpan.', 'Berhasil!');
 
         return redirect()->route('admin.profil-pengguna.index');
+    }
+
+    public function updatePassword(Request $request)
+    {
+        $validated = $request->validate([
+            'current_password' => ['required', 'string'],
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
+        ], [
+            'password.confirmed' => 'Konfirmasi password baru tidak cocok.',
+            'password.min' => 'Password baru minimal 8 karakter.',
+        ]);
+
+        $user = $request->user();
+        if (!Hash::check($validated['current_password'], $user->password)) {
+            return back()->withErrors(['current_password' => 'Password saat ini tidak benar.'])->withInput($request->except('current_password', 'password', 'password_confirmation'));
+        }
+
+        $user->password = Hash::make($validated['password']);
+        $user->save();
+        $this->notifySuccess('Password akun berhasil diperbarui.', 'Berhasil!');
+
+        return redirect()->route('admin.profil-pengguna.index');
+    }
+
+    public function updateAvatar(Request $request)
+    {
+        $validated = $request->validate([
+            'avatar' => 'required|image|mimes:jpeg,jpg,png,webp|max:5120',
+            'avatar_original' => 'nullable|image|mimes:jpeg,jpg,png,gif,svg,webp|max:10240',
+            'avatar_crop_data' => 'nullable|string|max:1000',
+        ]);
+
+        $user = $request->user();
+        $oldAvatar = $user->avatar;
+        $user->avatar = $request->file('avatar')->store('avatars', 'public');
+        $user->save();
+        if (!empty($oldAvatar) && Storage::disk('public')->exists($oldAvatar)) {
+            Storage::disk('public')->delete($oldAvatar);
+        }
+
+        \App\Models\UserMediaHistory::create([
+            'user_id' => $user->id,
+            'media_type' => 'avatar',
+            'file_path' => $user->avatar,
+            'file_name' => $request->file('avatar')->getClientOriginalName(),
+            'description' => 'Pembaruan Foto Avatar Profil',
+            'meta_data' => ['source' => 'profil_pengguna', 'updated_at' => now()->toDateTimeString()],
+        ]);
+
+        $config = \App\Models\UserConfig::firstOrNew(['user_id' => $user->id]);
+        $settings = $config->settings ?? [];
+        if ($request->hasFile('avatar_original')) {
+            $oldOriginal = $settings['avatar_original'] ?? null;
+            $settings['avatar_original'] = $request->file('avatar_original')->store('avatars/originals', 'public');
+            if (!empty($oldOriginal) && Storage::disk('public')->exists($oldOriginal)) {
+                Storage::disk('public')->delete($oldOriginal);
+            }
+        }
+        if (!empty($validated['avatar_crop_data'])) {
+            $cropData = json_decode($validated['avatar_crop_data'], true);
+            if (is_array($cropData)) {
+                $settings['avatar_crop_data'] = $cropData;
+            }
+        }
+        $config->settings = $settings;
+        $config->save();
+
+        return response()->json(['success' => true, 'avatar_url' => $user->fresh()->avatar_url]);
     }
 
     /**

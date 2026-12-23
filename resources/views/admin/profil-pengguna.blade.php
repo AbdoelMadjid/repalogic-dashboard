@@ -10,7 +10,8 @@
             const tabParamMap = {
                 'ktp': '#tab-ktp',
                 'identitas': '#tab-ktp',
-                'quick-edit': '#tab-quick-edit',
+                'quick-edit': '#tab-password',
+                'password': '#tab-password',
                 'cover-theme': '#tab-cover-theme',
                 'motto': '#tab-motto',
                 'konfigurasi': '#tab-konfigurasi',
@@ -23,7 +24,7 @@
                     window.history.replaceState(null, '', cleanUrl);
                 }
             }
-            if (['#tab-ktp', '#tab-quick-edit', '#tab-cover-theme', '#tab-motto', '#tab-konfigurasi', '#tab-chat-settings', '#tab-notifications', '#tab-privacy-security', '#tab-activity-logs'].includes(localStorage.getItem('repalogic_active_profile_tab'))) {
+            if (['#tab-ktp', '#tab-password', '#tab-quick-edit', '#tab-cover-theme', '#tab-motto', '#tab-konfigurasi', '#tab-chat-settings', '#tab-notifications', '#tab-privacy-security', '#tab-activity-logs'].includes(localStorage.getItem('repalogic_active_profile_tab'))) {
                 document.documentElement.classList.add('profile-tab-restore-pending');
             }
         } catch (error) {}
@@ -48,8 +49,8 @@
             <!-- Tab Content Panels -->
             <div class="tab-content" id="profileTabsContent">
                 @include('admin.profil-pengguna.partials.tab-identitas-dan-ktp')
-                <div class="tab-pane fade" id="tab-quick-edit" role="tabpanel" aria-labelledby="tab-quick-edit-btn">
-                    @include('admin.profil-pengguna.partials.card-edit-profil-singkat')
+                <div class="tab-pane fade" id="tab-password" role="tabpanel" aria-labelledby="tab-password-btn">
+                    @include('admin.profil-pengguna.partials.card-edit-password')
                 </div>
                 @include('admin.profil-pengguna.partials.tab-sampul-dan-tema')
                 <div class="tab-pane fade" id="tab-motto" role="tabpanel" aria-labelledby="tab-motto-btn">
@@ -72,12 +73,13 @@
                         '#tab-privacy-security': '#tab-konfigurasi'
                     };
                     const activeTarget = targetAliases[savedTarget] || savedTarget;
-                    const allowedTargets = ['#tab-ktp', '#tab-quick-edit', '#tab-cover-theme', '#tab-motto', '#tab-konfigurasi', '#tab-activity-logs'];
-                    if (allowedTargets.includes(activeTarget)) {
+                    const allowedTargets = ['#tab-ktp', '#tab-password', '#tab-quick-edit', '#tab-cover-theme', '#tab-motto', '#tab-konfigurasi', '#tab-activity-logs'];
+                    const restoredTarget = activeTarget === '#tab-quick-edit' ? '#tab-password' : activeTarget;
+                    if (allowedTargets.includes(restoredTarget)) {
                         const buttons = document.querySelectorAll('#profileTabs button[data-bs-toggle="tab"]');
                         const panes = document.querySelectorAll('#profileTabsContent .tab-pane');
-                        const activeButton = Array.from(buttons).find(button => button.getAttribute('data-bs-target') === activeTarget);
-                        const activePane = document.querySelector(activeTarget);
+                        const activeButton = Array.from(buttons).find(button => button.getAttribute('data-bs-target') === restoredTarget);
+                        const activePane = document.querySelector(restoredTarget);
 
                         if (activeButton && activePane) {
                             buttons.forEach(button => {
@@ -90,7 +92,7 @@
                                 pane.classList.toggle('active', active);
                                 pane.classList.toggle('show', active);
                             });
-                            localStorage.setItem('repalogic_active_profile_tab', activeTarget);
+                            localStorage.setItem('repalogic_active_profile_tab', restoredTarget);
                         }
                     }
                 } catch (error) {}
@@ -123,6 +125,7 @@
                 twoFactorRecoveryCodes: "{{ route('admin.profil-pengguna.two-factor.recovery-codes') }}",
                 twoFactorRegenerateRecoveryCodes: "{{ route('admin.profil-pengguna.two-factor.regenerate-recovery-codes') }}",
                 updateSettings: "{{ route('admin.profil-pengguna.update-settings') }}",
+                updateAvatar: "{{ route('admin.profil-pengguna.update-avatar') }}",
             },
             csrfToken: "{{ csrf_token() }}"
         };

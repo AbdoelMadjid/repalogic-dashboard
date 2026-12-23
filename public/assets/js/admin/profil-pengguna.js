@@ -56,6 +56,11 @@ function initProfilPengguna() {
         const btnReCropCurrent = document.getElementById('btn-re-crop-current');
         if (btnReCropCurrent) {
             btnReCropCurrent.addEventListener('click', function() {
+                // Ini adalah edit posisi foto yang sudah tersimpan. Jangan kirim
+                // kembali file asli dari proses pilih foto sebelumnya.
+                selectedRawFile = null;
+                if (modalAvatarOriginalInput) modalAvatarOriginalInput.value = '';
+
                 const isDefaultAvatar = (src) => !src || src.includes('user-default.jpg') || src.includes('default-avatar.svg');
                 const sourceToUse = currentMasterDataUrl ||
                                     window.ProfilPenggunaConfig?.avatarOriginalUrl ||
@@ -205,12 +210,39 @@ function initProfilPengguna() {
                     mainHeaderAvatar.src = croppedDataUrl;
                 }
 
-                // D. Tutup Modal & Beri Notifikasi
-                cropModal.hide();
+                // Simpan avatar langsung setelah hasil crop siap.
+                const formData = new FormData();
+                if (modalAvatarInput?.files?.[0]) formData.append('avatar', modalAvatarInput.files[0]);
+                if (modalAvatarOriginalInput?.files?.[0]) formData.append('avatar_original', modalAvatarOriginalInput.files[0]);
+                formData.append('avatar_crop_data', JSON.stringify(cropData));
 
-                if (window.showToast) {
-                    window.showToast('Foto avatar berhasil dipotong presisi! Klik "Simpan Perubahan Profil" untuk menyimpan.', 'success', 4000);
-                }
+                btnApplyCrop.disabled = true;
+                fetch(window.ProfilPenggunaConfig?.routes?.updateAvatar, {
+                    method: 'POST',
+                    headers: {
+                        'X-CSRF-TOKEN': window.ProfilPenggunaConfig?.csrfToken || '',
+                        'Accept': 'application/json'
+                    },
+                    body: formData
+                }).then(async function(response) {
+                    const data = await response.json();
+                    if (!response.ok || !data.success) throw new Error(data.message || 'Foto profil gagal disimpan.');
+
+                    if (data.avatar_url) {
+                        if (modalAvatarPreview) modalAvatarPreview.src = data.avatar_url;
+                        document.querySelectorAll(
+                            '.profile-account-avatar img, #active-profile-avatar, #user-profile-settings img, #simple-user-dropdown img, #lock-screen-modal img'
+                        ).forEach(function(img) {
+                            img.src = data.avatar_url;
+                        });
+                    }
+                    cropModal.hide();
+                    if (window.showToast) window.showToast('Foto profil berhasil dipotong dan disimpan.', 'success', 4000);
+                }).catch(function(error) {
+                    if (window.showToast) window.showToast(error.message || 'Foto profil gagal disimpan.', 'error', 5000);
+                }).finally(function() {
+                    btnApplyCrop.disabled = false;
+                });
             }, 'image/jpeg', 0.92);
         });
     }

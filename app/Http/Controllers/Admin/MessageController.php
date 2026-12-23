@@ -153,10 +153,12 @@ class MessageController extends Controller
         return response()->json([
             'success' => true,
             'current_user_avatar' => $currentUser->avatar_url,
+            'current_user_name' => $currentUser->name,
+            'current_user_email' => $currentUser->email,
             'contacts' => $contacts,
             'recent_count' => $recentCount,
             'other_count' => $otherCount,
-        ]);
+        ])->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
     }
 
     /**

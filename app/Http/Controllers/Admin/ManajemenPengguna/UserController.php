@@ -10,7 +10,6 @@ use App\Traits\AuthorizesMenuPermissions;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Storage;
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\PermissionRegistrar;
@@ -209,21 +208,17 @@ class UserController extends Controller
         return redirect()->route('admin.manajemenpengguna.users.index');
     }
 
-    /** Send a secure password-reset link without assigning a shared default password. */
+    /** Reset the requested user's password to the administrator-provided default. */
     public function resetPassword($id)
     {
         $this->authorizeMenuPermission('update', 'manajemenpengguna/users');
         $user = User::findOrFail($id);
 
-        $status = Password::sendResetLink(['email' => $user->email]);
-
-        if ($status !== Password::RESET_LINK_SENT) {
-            $this->notifyError('Tautan reset kata sandi tidak dapat dikirim. Periksa konfigurasi email atau coba lagi nanti.');
-            return redirect()->route('admin.manajemenpengguna.users.index');
-        }
-
-        $user->update(['password_reset_requested_at' => null]);
-        $this->notifySuccess("Tautan reset kata sandi telah dikirim ke alamat email pengguna \"{$user->name}\".");
+        $user->forceFill([
+            'password' => Hash::make('password*'),
+            'password_reset_requested_at' => null,
+        ])->save();
+        $this->notifySuccess("Password pengguna \"{$user->name}\" berhasil direset. Password baru: password*.");
 
         return redirect()->route('admin.manajemenpengguna.users.index');
     }

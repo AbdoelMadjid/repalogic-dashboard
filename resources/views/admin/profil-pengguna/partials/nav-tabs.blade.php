@@ -4,9 +4,9 @@
         <i class="ti ti-id fs-18 me-2"></i>
         <span>Identitas & KTP</span>
     </button>
-    <button type="button" class="nav-link text-start fw-semibold d-flex align-items-center py-2 px-3" id="tab-quick-edit-btn" data-bs-toggle="tab" data-bs-target="#tab-quick-edit" role="tab" aria-controls="tab-quick-edit" aria-selected="false" title="Edit Profil Singkat">
-        <i class="ti ti-user-edit fs-18 me-2"></i>
-        <span>Edit Profil Singkat</span>
+    <button type="button" class="nav-link text-start fw-semibold d-flex align-items-center py-2 px-3" id="tab-password-btn" data-bs-toggle="tab" data-bs-target="#tab-password" role="tab" aria-controls="tab-password" aria-selected="false" title="Edit Password">
+        <i class="ti ti-lock fs-18 me-2"></i>
+        <span>Edit Password</span>
     </button>
     <button type="button" class="nav-link text-start fw-semibold d-flex align-items-center py-2 px-3" id="tab-cover-theme-btn" data-bs-toggle="tab" data-bs-target="#tab-cover-theme" role="tab" aria-controls="tab-cover-theme" aria-selected="false" title="Foto Sampul & Tampilan">
         <i class="ti ti-palette fs-18 me-2"></i>

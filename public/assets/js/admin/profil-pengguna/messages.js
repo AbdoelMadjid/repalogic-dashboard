@@ -365,6 +365,12 @@ document.addEventListener('DOMContentLoaded', function() {
 
         if (!userId || userId === activeUserId) return;
 
+        // Tutup daftar kontak setelah memilih percakapan di layar mobile.
+        const chatSidebar = document.getElementById('chatSidebaroffcanvas');
+        if (chatSidebar && window.matchMedia('(max-width: 991.98px)').matches && window.bootstrap?.Offcanvas) {
+            window.bootstrap.Offcanvas.getOrCreateInstance(chatSidebar).hide();
+        }
+
         // Mark active contact item instantly
         document.querySelectorAll('#chat-contacts-list .btn-select-chat').forEach(function(el) {
             el.classList.remove('active');
@@ -1415,6 +1421,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
         fetch('/admin/profil-pengguna/messages/poll-contacts', {
             method: 'GET',
+            cache: 'no-store',
             headers: {
                 'X-Requested-With': 'XMLHttpRequest',
                 'Accept': 'application/json'
@@ -1430,10 +1437,21 @@ document.addEventListener('DOMContentLoaded', function() {
             // Real-time update avatar user aktif jika berubah
             if (data.current_user_avatar && data.current_user_avatar !== currentUserAvatar) {
                 currentUserAvatar = data.current_user_avatar;
-                document.querySelectorAll('#chat-container .chat-avatar-sender').forEach(function(img) {
+                document.querySelectorAll('#chat-container .chat-avatar-sender, #user-profile-settings img, #simple-user-dropdown img, #lock-screen-modal img').forEach(function(img) {
                     if (img.src !== data.current_user_avatar) {
                         img.src = data.current_user_avatar;
                     }
+                });
+            }
+
+            if (data.current_user_name) {
+                document.querySelectorAll('#user-profile-settings .sidenav-user-name, #simple-user-dropdown h5').forEach(function(el) {
+                    el.textContent = data.current_user_name;
+                });
+            }
+            if (data.current_user_email) {
+                document.querySelectorAll('#user-profile-settings .text-muted').forEach(function(el) {
+                    if (el.closest('#user-profile-settings')) el.textContent = data.current_user_email;
                 });
             }
 
@@ -1449,6 +1467,13 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (!contactEl) return;
 
                 // Real-time update avatar & presence kontak di sidebar
+                contactEl.setAttribute('data-user-name', c.name || '');
+                contactEl.setAttribute('data-user-email', c.email || '');
+                const contactName = contactEl.querySelector('[data-chat-search-field]');
+                if (contactName && c.name) {
+                    contactName.textContent = c.name;
+                    contactName.setAttribute('title', c.name);
+                }
                 if (c.avatar) {
                     contactEl.setAttribute('data-user-avatar', c.avatar);
                     const contactImg = contactEl.querySelector('img');
@@ -1482,6 +1507,16 @@ document.addEventListener('DOMContentLoaded', function() {
 
                 // Real-time update avatar & status kehadiran header aktif
                 if (isContactActive) {
+                    if (activeChatName && c.name) activeChatName.textContent = c.name;
+                    const modalName = document.getElementById('modal-user-name');
+                    const modalEmail = document.getElementById('modal-user-email');
+                    const infoEmail = document.getElementById('modal-info-email');
+                    if (modalName && c.name) modalName.textContent = c.name;
+                    if (modalEmail && c.email) modalEmail.textContent = c.email;
+                    if (infoEmail && c.email) infoEmail.textContent = c.email;
+                    document.querySelectorAll('#chat-container [data-sender-name]').forEach(function(el) {
+                        if (el.getAttribute('data-sender-name') !== 'Anda') el.setAttribute('data-sender-name', c.name || '');
+                    });
                     if (c.avatar) {
                         const activeHeaderAvatar = document.getElementById('active-chat-avatar');
                         if (activeHeaderAvatar && activeHeaderAvatar.src !== c.avatar) {

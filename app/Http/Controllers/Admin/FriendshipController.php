@@ -144,7 +144,7 @@ class FriendshipController extends Controller
                 'total_users' => count($contactsData),
             ],
             'contacts' => $contactsData,
-        ]);
+        ])->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
     }
 
     /**

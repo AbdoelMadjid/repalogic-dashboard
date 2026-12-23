@@ -14,6 +14,20 @@
             <form action="{{ route('admin.profil-pengguna.update-detail') }}" method="POST" enctype="multipart/form-data" id="form-user-detail">
                 @csrf
 
+                <div class="mb-3 p-3 border rounded bg-light-subtle">
+                    <label class="form-label fw-semibold d-block">Foto Profil</label>
+                    <div class="d-flex align-items-center gap-3 flex-wrap">
+                        <img src="{{ $user->avatar_url }}" id="modal-avatar-preview" alt="Foto profil" class="rounded-circle img-thumbnail" style="width: 76px;height:76px;object-fit:cover;">
+                        <div class="d-flex gap-2 flex-wrap">
+                            <label for="modal-avatar-input" class="btn btn-sm btn-outline-primary mb-0"><i class="ti ti-camera me-1"></i>Pilih Foto</label>
+                            <button type="button" class="btn btn-sm btn-outline-secondary" id="btn-re-crop-current"><i class="ti ti-crop me-1"></i>Atur Posisi</button>
+                        </div>
+                        <input type="file" name="avatar" id="modal-avatar-input" class="d-none" accept="image/*">
+                        <input type="file" name="avatar_original" id="modal-avatar-original-input" class="d-none" accept="image/*">
+                        <input type="hidden" name="avatar_crop_data" id="modal-avatar-crop-data" value="">
+                    </div>
+                </div>
+
                 <div class="table-responsive">
                     <table class="table table-hover align-middle border mb-0">
                         <thead class="table-light align-middle text-center text-nowrap">
@@ -44,10 +58,17 @@
                             </tr>
                             <tr>
                                 <td class="fw-semibold text-dark text-nowrap align-middle">
-                                    <i class="ti ti-user me-1.5 text-muted"></i> Nama Lengkap (Sesuai KTP)
+                                    <i class="ti ti-user me-1.5 text-muted"></i> Nama Lengkap
                                 </td>
                                 <td>
-                                    <input type="text" class="form-control form-control-sm" id="nama_ktp" name="nama_ktp" value="{{ old('nama_ktp', $detail->nama_ktp ?? $user->name) }}" placeholder="Nama lengkap sesuai KTP">
+                                    <input type="text" class="form-control form-control-sm" id="nama_ktp" name="name" value="{{ old('name', $user->name) }}" placeholder="Nama lengkap sesuai KTP" maxlength="255" required>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="fw-semibold text-dark text-nowrap align-middle"><i class="ti ti-mail me-1.5 text-muted"></i> Email Akun</td>
+                                <td>
+                                    <input type="email" class="form-control form-control-sm" id="profile-email" name="email" value="{{ old('email', $user->email) }}" maxlength="255" required>
+                                    <small class="text-muted">Email ini digunakan untuk masuk ke akun.</small>
                                 </td>
                             </tr>
                             <tr>
@@ -243,7 +264,7 @@
 
                 <div class="text-end pt-3">
                     <button type="submit" class="btn btn-primary px-4 fw-semibold">
-                        <i class="ti ti-device-floppy me-1.5"></i> Simpan Kelengkapan Data KTP
+                        <i class="ti ti-device-floppy me-1.5"></i> Simpan Identitas & Data KTP
                     </button>
                 </div>
             </form>

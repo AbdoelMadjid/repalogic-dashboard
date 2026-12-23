@@ -44,6 +44,8 @@ Route::middleware(['web', 'auth'])->prefix('admin')->name('admin.')->group(funct
         Route::get('/', [ProfilPenggunaController::class, 'index'])->name('index');
         Route::post('update-quick', [ProfilPenggunaController::class, 'updateQuick'])->name('update-quick');
         Route::post('update-detail', [ProfilPenggunaController::class, 'updateDetail'])->name('update-detail');
+        Route::post('update-password', [ProfilPenggunaController::class, 'updatePassword'])->name('update-password');
+        Route::post('update-avatar', [ProfilPenggunaController::class, 'updateAvatar'])->name('update-avatar');
         Route::post('update-cover', [ProfilPenggunaController::class, 'updateCover'])->name('update-cover');
         Route::post('update-motto', [ProfilPenggunaController::class, 'updateMotto'])->name('update-motto');
         Route::post('update-settings', [ProfilPenggunaController::class, 'updateSettings'])->name('update-settings');

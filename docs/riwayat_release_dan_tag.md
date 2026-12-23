@@ -2,8 +2,8 @@
 
 > **Lokasi File:** `docs/riwayat_release_dan_tag.md`  
 > **Aplikasi:** REPALOGIC Dashboard  
-> **Versi Terbaru:** `v3.10.0`
-> **Terakhir Diperbarui:** 22 Desember 2026 18:48 WIB
+> **Versi Terbaru:** `v3.11.0`
+> **Terakhir Diperbarui:** 23 Desember 2026 15:16 WIB
 
 ---
 
@@ -29,6 +29,13 @@ Setiap tag rilis pada **REPALOGIC Dashboard** mengikuti format penomoran baku **
     </tr>
   </thead>
   <tbody>
+    <tr>
+      <td align="center">1</td>
+      <td align="center"><strong><code>v3.11.0</code></strong></td>
+      <td align="center"><span style="color:#0284c7;font-weight:600;">🔵 Minor (Fitur Tambahan)</span></td>
+      <td align="center"><code>2026-12-23 15:16 WIB</code></td>
+      <td>Penyatuan Nama Akun dan Nama KTP, Pengubahan Email di Identitas, Tab Edit Password, Simpan Crop Avatar Langsung, Sinkronisasi Realtime Avatar/Nama/Email di Dashboard dan Chat, Penutupan Offcanvas Kontak Mobile, serta Reset Password Admin Langsung ke <code>password*</code></td>
+    </tr>
     <tr>
       <td align="center">1</td>
       <td align="center"><strong><code>v3.10.0</code></strong></td>

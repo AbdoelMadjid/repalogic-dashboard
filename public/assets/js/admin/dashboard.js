@@ -1068,6 +1068,7 @@ document.addEventListener('DOMContentLoaded', function () {
         try {
             const res = await fetch(routes.pollDashboard, {
                 method: 'GET',
+                cache: 'no-store',
                 headers: {
                     'Accept': 'application/json',
                     'X-Requested-With': 'XMLHttpRequest'
