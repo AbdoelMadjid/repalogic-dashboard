@@ -2,8 +2,8 @@
 
 > **Lokasi File:** `docs/riwayat_release_dan_tag.md`  
 > **Aplikasi:** REPALOGIC Dashboard  
-> **Versi Terbaru:** `v3.11.1`
-> **Terakhir Diperbarui:** 23 Desember 2026 15:36 WIB
+> **Versi Terbaru:** `v3.12.0`
+> **Terakhir Diperbarui:** 23 Desember 2026 16:01 WIB
 
 ---
 
@@ -29,6 +29,13 @@ Setiap tag rilis pada **REPALOGIC Dashboard** mengikuti format penomoran baku **
     </tr>
   </thead>
   <tbody>
+    <tr>
+      <td align="center">1</td>
+      <td align="center"><strong><code>v3.12.0</code></strong></td>
+      <td align="center"><span style="color:#0284c7;font-weight:600;">🔵 Minor (Fitur Tambahan)</span></td>
+      <td align="center"><code>2026-12-23 16:01 WIB</code></td>
+      <td>Fitur Wajib Ganti Password Default &amp; Reset Admin (<code>must_change_password</code>), Redirect Login/2FA ke Tab Edit Password, dan Pengingat Navigasi Internal</td>
+    </tr>
     <tr>
       <td align="center">1</td>
       <td align="center"><strong><code>v3.11.1</code></strong></td>

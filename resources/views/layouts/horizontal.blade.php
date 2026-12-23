@@ -42,6 +42,7 @@
     </div>
 
     @include('layouts.partials.notifications')
+    @include('layouts.partials.password-change-guard-config')
     @include('layouts.partials.footer-scripts')
     @include('layouts.partials.lock-screen-modal')
     @include('layouts.partials.back-to-top')

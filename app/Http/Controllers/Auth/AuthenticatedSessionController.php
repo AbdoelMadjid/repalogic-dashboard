@@ -38,6 +38,9 @@ class AuthenticatedSessionController extends Controller
 
         if ($user = Auth::user()) {
             $user->recordLogin($request);
+            if ($user->must_change_password) {
+                return redirect()->route('admin.profil-pengguna.index', ['tab' => 'password']);
+            }
         }
 
         return redirect()->intended(route('dashboard', absolute: false));

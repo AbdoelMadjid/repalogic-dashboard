@@ -59,6 +59,7 @@ class UserController extends Controller
             'name' => trim($validated['name']),
             'email' => strtolower(trim($validated['email'])),
             'password' => Hash::make($validated['password']),
+            'must_change_password' => $validated['password'] === 'password*',
             'avatar' => $avatarPath,
             'status' => $validated['status'] ?? 'active',
             'approved_at' => ($validated['status'] ?? 'active') === 'active' ? now() : null,
@@ -152,6 +153,7 @@ class UserController extends Controller
 
         if (!empty($validated['password'])) {
             $userData['password'] = Hash::make($validated['password']);
+            $userData['must_change_password'] = true;
         }
 
         $user->update($userData);
@@ -216,6 +218,7 @@ class UserController extends Controller
 
         $user->forceFill([
             'password' => Hash::make('password*'),
+            'must_change_password' => true,
             'password_reset_requested_at' => null,
         ])->save();
         $this->notifySuccess("Password pengguna \"{$user->name}\" berhasil direset. Password baru: password*.");
@@ -794,6 +797,7 @@ class UserController extends Controller
                     ];
                     if (!empty($password)) {
                         $updatePayload['password'] = Hash::make($password);
+                        $updatePayload['must_change_password'] = true;
                     }
                     if ($status === 'active' && $existingUser->status === 'pending') {
                         $updatePayload['approved_at'] = now();
@@ -811,6 +815,7 @@ class UserController extends Controller
                 'name' => $name,
                 'email' => $email,
                 'password' => Hash::make($passwordVal),
+                'must_change_password' => $passwordVal === 'password*',
                 'status' => $status,
                 'approved_at' => $status === 'active' ? now() : null,
                 'approved_by' => $status === 'active' ? auth()->id() : null,

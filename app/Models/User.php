@@ -30,6 +30,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'must_change_password',
         'avatar',
         'status',
         'approved_at',
@@ -104,6 +105,7 @@ class User extends Authenticatable
             'two_factor_confirmed_at' => 'datetime',
             'login_count' => 'integer',
             'password' => 'hashed',
+            'must_change_password' => 'boolean',
         ];
     }
 

@@ -63,6 +63,7 @@ class RegisteredUserController extends Controller
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
+            'must_change_password' => $request->password === 'password*',
             'status' => $userStatus,
         ]);
 

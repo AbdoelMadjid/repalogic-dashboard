@@ -91,6 +91,10 @@ class TwoFactorAuthenticatedSessionController extends Controller
             logName: 'auth'
         );
 
+        if ($user->must_change_password) {
+            return redirect()->route('admin.profil-pengguna.index', ['tab' => 'password']);
+        }
+
         return redirect()->intended(route('dashboard', absolute: false));
     }
 }

@@ -42,6 +42,7 @@ class ProfilPenggunaController extends Controller
 
         if ($request->filled('password')) {
             $user->password = Hash::make($request->input('password'));
+            $user->must_change_password = false;
         }
 
         // Handle Cropped Avatar File Upload (True 1:1 Pixel-Perfect Square Avatar)
@@ -221,6 +222,7 @@ class ProfilPenggunaController extends Controller
         }
 
         $user->password = Hash::make($validated['password']);
+        $user->must_change_password = false;
         $user->save();
         $this->notifySuccess('Password akun berhasil diperbarui.', 'Berhasil!');
 
