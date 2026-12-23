@@ -2,8 +2,8 @@
 
 > **Lokasi File:** `docs/riwayat_release_dan_tag.md`  
 > **Aplikasi:** REPALOGIC Dashboard  
-> **Versi Terbaru:** `v3.11.0`
-> **Terakhir Diperbarui:** 23 Desember 2026 15:16 WIB
+> **Versi Terbaru:** `v3.11.1`
+> **Terakhir Diperbarui:** 23 Desember 2026 15:36 WIB
 
 ---
 
@@ -29,6 +29,13 @@ Setiap tag rilis pada **REPALOGIC Dashboard** mengikuti format penomoran baku **
     </tr>
   </thead>
   <tbody>
+    <tr>
+      <td align="center">1</td>
+      <td align="center"><strong><code>v3.11.1</code></strong></td>
+      <td align="center"><span style="color:#16a34a;font-weight:600;">🟢 Patch (Perbaikan)</span></td>
+      <td align="center"><code>2026-12-23 15:36 WIB</code></td>
+      <td>Penanda Garis Hitam Aktif pada Tab Backup Database, Penghilangan Garis Fokus pada Tab Tidak Aktif, serta Pemulihan State Tab yang Stabil</td>
+    </tr>
     <tr>
       <td align="center">1</td>
       <td align="center"><strong><code>v3.11.0</code></strong></td>

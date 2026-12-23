@@ -168,6 +168,27 @@
                 </div>
                 <div class="card-body p-4">
                     <div class="timeline timeline-icon-bordered">
+                        <!-- Version 3.11.1 -->
+                        <div class="timeline-item d-flex align-items-stretch">
+                            <div class="timeline-dot"><i class="ti ti-underline fs-xl text-primary"></i></div>
+                            <div class="timeline-content ps-3 pb-4 w-100">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
+                                    <div class="d-flex align-items-center gap-2 flex-wrap">
+                                        <h5 class="fw-bold mb-0">v3.11.1</h5>
+                                        <span class="badge bg-success-subtle text-success fw-semibold fs-xs">Latest Release</span>
+                                        <span class="badge bg-success-subtle text-success border border-success-subtle fw-semibold fs-xs"><i class="ti ti-tool me-1"></i>Patch Release (Indikator Tab)</span>
+                                        <span class="badge bg-secondary-subtle text-dark font-monospace fs-xs">Build: v3.11.1</span>
+                                    </div>
+                                    <span class="text-muted fs-13"><i class="ti ti-clock me-1"></i> 2026-12-23 15:36 WIB</span>
+                                </div>
+                                <h6 class="fw-semibold text-dark mb-2">Penanda Tab Aktif Backup Database yang Jelas dan Stabil</h6>
+                                <ul class="text-muted fs-14 mb-3 ps-3">
+                                    <li>Menampilkan garis hitam tegas di bawah tab backup yang aktif.</li>
+                                    <li>Mencegah garis fokus sementara muncul pada tab yang tidak aktif dan menstabilkan pemulihan tab tersimpan.</li>
+                                </ul>
+                            </div>
+                        </div>
+
                         <!-- Version 3.11.0 -->
                         <div class="timeline-item d-flex align-items-stretch">
                             <div class="timeline-dot"><i class="ti ti-user-cog fs-xl text-primary"></i></div>
@@ -175,7 +196,6 @@
                                 <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 gap-2">
                                     <div class="d-flex align-items-center gap-2 flex-wrap">
                                         <h5 class="fw-bold mb-0">v3.11.0</h5>
-                                        <span class="badge bg-success-subtle text-success fw-semibold fs-xs">Latest Release</span>
                                         <span class="badge bg-info-subtle text-info border border-info-subtle fw-semibold fs-xs"><i class="ti ti-sparkles me-1"></i>Minor Release (Profil &amp; Realtime)</span>
                                         <span class="badge bg-secondary-subtle text-dark font-monospace fs-xs">Build: v3.11.0</span>
                                     </div>

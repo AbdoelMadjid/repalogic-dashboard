@@ -12,24 +12,28 @@ document.addEventListener('DOMContentLoaded', function() {
     const tabButtons = document.querySelectorAll('#backupTab button[data-bs-toggle="tab"]');
     const STORAGE_TAB_KEY = 'repalogic_active_backup_tab';
 
-    // Restore active tab from localStorage if available
-    const savedTabTarget = localStorage.getItem(STORAGE_TAB_KEY);
-    if (savedTabTarget) {
-        const targetBtn = document.querySelector(`#backupTab button[data-bs-target="${savedTabTarget}"]`);
-        if (targetBtn && typeof bootstrap !== 'undefined' && bootstrap.Tab) {
-            const tabInstance = bootstrap.Tab.getOrCreateInstance(targetBtn);
-            tabInstance.show();
-        }
-    }
-
     tabButtons.forEach(btn => {
         btn.addEventListener('shown.bs.tab', function(e) {
             const target = e.target.getAttribute('data-bs-target');
             if (target) {
+                tabButtons.forEach(tabButton => {
+                    const active = tabButton === e.target;
+                    tabButton.classList.toggle('active', active);
+                    tabButton.setAttribute('aria-selected', String(active));
+                });
                 localStorage.setItem(STORAGE_TAB_KEY, target);
             }
         });
     });
+
+    // Restore active tab after the shown handler is ready.
+    const savedTabTarget = localStorage.getItem(STORAGE_TAB_KEY);
+    if (savedTabTarget) {
+        const targetBtn = document.querySelector(`#backupTab button[data-bs-target="${savedTabTarget}"]`);
+        if (targetBtn && typeof bootstrap !== 'undefined' && bootstrap.Tab) {
+            bootstrap.Tab.getOrCreateInstance(targetBtn).show();
+        }
+    }
 
     // =========================================================================
     // 2. Manual Backup Form Interactivity
